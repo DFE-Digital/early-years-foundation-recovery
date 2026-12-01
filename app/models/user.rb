@@ -356,14 +356,29 @@ class User < ApplicationRecord
     incomplete = attempts.incomplete.to_a
     return if incomplete.empty?
 
-    counts = responses.summative.where(assessment_id: incomplete.map(&:id)).group(:assessment_id).count
+    answered_completion_exists = attempts.complete
+      .joins(:responses)
+      .where(responses: { question_type: 'summative' })
+      .exists?
+    return if answered_completion_exists
+
+    counts = responses.summative
+      .where(assessment_id: incomplete.map(&:id))
+      .distinct
+      .pluck(:assessment_id, :question_name)
+      .each_with_object(Hash.new(0)) { |(assessment_id, _question_name), totals| totals[assessment_id] += 1 }
+
     answered = incomplete.select { |attempt| counts[attempt.id].to_i.positive? }
     return answered.max_by { |attempt| [counts[attempt.id], attempt.started_at.to_f] } if answered.any?
 
     last_completed_at = attempts.complete.maximum(:completed_at)
-    incomplete
-      .select { |attempt| last_completed_at.nil? || (attempt.started_at.present? && attempt.started_at > last_completed_at) }
-      .max_by { |attempt| attempt.started_at.to_f }
+    incomplete = incomplete.select do |attempt|
+      last_completed_at.nil? ||
+        (attempt.started_at.present? && attempt.started_at > last_completed_at)
+    end
+    return if incomplete.empty?
+
+    incomplete.max_by { |attempt| attempt.started_at.to_f }
   end
 
   # @return [Array<Training::Module>]

@@ -587,6 +587,52 @@ RSpec.describe User, type: :model do
       end
     end
 
+    context 'with duplicate responses in a partial summative attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-10') }
+      let!(:partial_attempt) { create :assessment, user: user, started_at: 2.minutes.ago }
+      let!(:full_attempt) { create :assessment, user: user, started_at: 1.minute.ago }
+
+      before do
+        9.times do |index|
+          question_name = "1-3-2-#{index + 1}"
+          create :response, user: user, assessment: partial_attempt, training_module: 'alpha',
+                            question_name: question_name, question_type: 'summative', answers: [3]
+        end
+        create :response, user: user, assessment: partial_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [3]
+
+        10.times do |index|
+          create :response, user: user, assessment: full_attempt, training_module: 'alpha',
+                            question_name: "1-3-2-#{index + 1}", question_type: 'summative', answers: [3]
+        end
+      end
+
+      it 'uses the attempt with the most distinct answered questions' do
+        expect(response.assessment_id).to eq full_attempt.id
+      end
+    end
+
+    context 'with a partial attempt started before a completed failed attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
+      let!(:partial_attempt) { create :assessment, user: user, started_at: 3.minutes.ago }
+      let!(:failed_attempt) do
+        create :assessment, :failed, user: user, started_at: 2.minutes.ago, completed_at: 1.minute.ago
+      end
+
+      before do
+        create :response, user: user, assessment: partial_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [3]
+        create :response, user: user, assessment: failed_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [2]
+      end
+
+      it 'ignores the stale partial attempt and creates a fresh attempt' do
+        expect(response.assessment_id).not_to eq partial_attempt.id
+        expect(response.assessment_id).not_to eq failed_attempt.id
+        expect(user.assessments.incomplete.where(training_module: 'alpha').count).to eq 2
+      end
+    end
+
     context 'with a summative question after a failed attempt' do
       let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-1') }
 
