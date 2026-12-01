@@ -159,4 +159,37 @@ RSpec.describe AssessmentProgress do
       expect(assessment).not_to be_complete
     end
   end
+
+  describe '#grade!' do
+    context 'with duplicate incomplete attempts' do
+      let(:questions) do
+        {
+          '1-3-2-1' => [1, 3],
+          '1-3-2-2' => [2, 3],
+          '1-3-2-3' => [3, 4],
+          '1-3-2-4' => [3],
+          '1-3-2-5' => [3],
+          '1-3-2-6' => [3],
+          '1-3-2-7' => [3],
+          '1-3-2-8' => [3],
+          '1-3-2-9' => [3],
+          '1-3-2-10' => [3],
+        }
+      end
+
+      before do
+        create :assessment, user: user, started_at: attempt.started_at + 0.005
+      end
+
+      it 'logs and reports the duplicate assessment IDs' do
+        allow(Rails.logger).to receive(:warn)
+        allow(Sentry).to receive(:capture_message)
+
+        assessment.grade!
+
+        expect(Rails.logger).to have_received(:warn).with(/Duplicate incomplete assessments/)
+        expect(Sentry).to have_received(:capture_message).with(/Duplicate incomplete assessments/, level: :warning)
+      end
+    end
+  end
 end

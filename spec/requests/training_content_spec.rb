@@ -68,6 +68,22 @@ RSpec.describe 'Training content', type: :request do
         expect(attempt.reload).to have_attributes(score: 100.0, passed: true)
       end
     end
+
+    context 'when only some summative questions were answered' do
+      before do
+        attempt.responses.destroy_all
+        alpha.summative_questions.first(3).each do |question|
+          create :response, user: user, assessment: attempt, training_module: 'alpha',
+                            question_name: question.name, question_type: 'summative',
+                            answers: question.correct_answers
+        end
+      end
+
+      it 'does not grade the partial attempt from the results page' do
+        get training_module_assessment_path(:alpha, alpha.assessment_results_page.name)
+        expect(attempt.reload).to have_attributes(score: nil, passed: nil, completed_at: nil)
+      end
+    end
   end
 
   describe 'taking the end of module test when a concurrent request creates a duplicate attempt' do
