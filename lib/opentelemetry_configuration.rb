@@ -65,6 +65,27 @@ module OpenTelemetryConfiguration
       ENV.fetch('OTEL_SERVICE_NAME', 'rails-app-dev')
     end
 
+    def telemetry_resource
+      resource = OpenTelemetry::SDK::Resources::Resource.default
+      unless resource_attributes.empty?
+        resource = resource.merge(
+          OpenTelemetry::SDK::Resources::Resource.create(resource_attributes),
+        )
+      end
+      resource.merge(
+        OpenTelemetry::SDK::Resources::Resource.create('service.name' => service_name), # rubocop:disable Rails/SaveBang
+      )
+    end
+
+    def resource_attributes
+      ENV['OTEL_RESOURCE_ATTRIBUTES'].to_s.split(',').each_with_object({}) do |attribute, attributes|
+        key, separator, value = attribute.partition('=')
+        key = key.strip
+        value = value.strip
+        attributes[key] = value unless separator.empty? || key.empty? || value.empty?
+      end
+    end
+
     def otlp_endpoint
       ENV['OTEL_EXPORTER_OTLP_ENDPOINT'].to_s.strip
     end
@@ -109,6 +130,7 @@ module OpenTelemetryConfiguration
 
       OpenTelemetry::SDK.configure do |c|
         c.service_name = service_name
+        c.resource = telemetry_resource
 
         exporter_configs.each do |config|
           c.add_span_processor(
@@ -132,8 +154,7 @@ module OpenTelemetryConfiguration
       exporter_configs = logs_exporter_configs
       return if exporter_configs.empty?
 
-      resource = OpenTelemetry::SDK::Resources::Resource.create('service.name' => service_name) # rubocop:disable Rails/SaveBang
-      resource = OpenTelemetry::SDK::Resources::Resource.default.merge(resource)
+      resource = telemetry_resource
       provider = OpenTelemetry::SDK::Logs::LoggerProvider.new(resource: resource)
       exporter_configs.each do |config|
         exporter = OpenTelemetry::Exporter::OTLP::Logs::LogsExporter.new(

@@ -182,6 +182,20 @@ RSpec.describe OpenTelemetryConfiguration do
       end
     end
 
+    it 'builds a shared resource with environment attributes and a service-name override' do
+      ENV['OTEL_RESOURCE_ATTRIBUTES'] = 'deployment.environment.name=Dev, custom.attribute=preserved,service.name=other-service'
+      ENV['OTEL_SERVICE_NAME'] = 'test-service'
+
+      resource = described_class.send(:telemetry_resource)
+      attributes = resource.attribute_enumerator.to_h
+
+      expect(attributes).to include(
+        'deployment.environment.name' => 'Dev',
+        'custom.attribute' => 'preserved',
+        'service.name' => 'test-service',
+      )
+    end
+
     it 'initializes the logger once when called concurrently' do
       telemetry_logger = Object.new
       calls = 0
@@ -240,11 +254,11 @@ RSpec.describe OpenTelemetryConfiguration do
       telemetry_logger = instance_double(OpenTelemetry::SDK::Logs::Logger)
       shutdown_callback = nil
 
-      allow(OpenTelemetry::SDK::Resources::Resource).to receive(:create)
-        .with('service.name' => 'test-service').and_return(resource)
       default_resource = instance_double(OpenTelemetry::SDK::Resources::Resource)
       allow(OpenTelemetry::SDK::Resources::Resource).to receive(:default).and_return(default_resource)
       allow(default_resource).to receive(:merge).with(resource).and_return(resource)
+      allow(OpenTelemetry::SDK::Resources::Resource).to receive(:create)
+        .with('service.name' => 'test-service').and_return(resource)
       allow(OpenTelemetry::SDK::Logs::LoggerProvider).to receive(:new)
         .with(resource: resource).and_return(provider)
       expect(OpenTelemetry::Exporter::OTLP::Logs::LogsExporter).to receive(:new)
@@ -279,8 +293,6 @@ RSpec.describe OpenTelemetryConfiguration do
       ENV['OTEL_SERVICE_NAME'] = 'test-service'
       ENV['OTEL_EXPORTER_OTLP_ENDPOINT'] = 'http://otel-collector:4318/v1/traces'
       described_class.instance_variable_set(:@logger, nil)
-      detected_resource = OpenTelemetry::SDK::Resources::Resource.telemetry_sdk
-      allow(OpenTelemetry::SDK::Resources::Resource).to receive(:default).and_return(detected_resource)
       provider = instance_double(OpenTelemetry::SDK::Logs::LoggerProvider).as_null_object
       allow(OpenTelemetry::SDK::Logs::LoggerProvider).to receive(:new).and_return(provider)
       processor = instance_double(OpenTelemetry::SDK::Logs::Export::BatchLogRecordProcessor)
