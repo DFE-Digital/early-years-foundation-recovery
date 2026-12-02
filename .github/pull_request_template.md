@@ -9,7 +9,7 @@ N/A
 ## Acceptance criteria
 
 - [ ] The PR title follows the procedure:
-  - Ticketed work: `EYCDT/XXXX - <summary>`
+  - Ticketed work: `EYCDT-XXXX/<summary>`
   - Work without a ticket: `tech-debt/`, `chore/`, `fix/`, or another agreed prefix
 - [ ] The milestone has been set appropriately
 
