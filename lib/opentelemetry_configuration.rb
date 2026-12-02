@@ -73,7 +73,7 @@ module OpenTelemetryConfiguration
         )
       end
       resource.merge(
-        OpenTelemetry::SDK::Resources::Resource.create('service.name' => service_name), # rubocop:disable Rails/SaveBang
+        OpenTelemetry::SDK::Resources::Resource.create('service.name' => service_name),
       )
     end
 
