@@ -665,5 +665,18 @@ RSpec.describe User, type: :model do
         expect { response }.to change(user.assessments, :count).by(1)
       end
     end
+
+    context 'with only a graded empty failed attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
+
+      let!(:failed_attempt) do
+        create :assessment, :failed, user: user, training_module: 'alpha'
+      end
+
+      it 'preserves the failed attempt for the retake link and result state' do
+        expect(user.current_assessment('alpha')).to eq failed_attempt
+        expect { response }.to change(user.assessments, :count).by(1)
+      end
+    end
   end
 end

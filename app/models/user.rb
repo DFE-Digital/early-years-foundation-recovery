@@ -341,13 +341,18 @@ class User < ApplicationRecord
   def current_assessment(mod_name)
     attempts = assessments.where(training_module: mod_name)
 
-    attempts.passed.order(:completed_at).last ||
-      open_assessment(mod_name) ||
-      attempts.complete
-        .joins(:responses)
-        .where(responses: { question_type: 'summative' })
-        .order(:completed_at)
-        .last
+    passed = attempts.passed.order(:completed_at).last
+    return passed if passed
+
+    open = open_assessment(mod_name)
+    return open if open
+
+    answered = attempts.complete
+      .joins(:responses)
+      .where(responses: { question_type: 'summative' })
+      .order(:completed_at)
+      .last
+    answered || attempts.complete.order(:completed_at).last
   end
 
   # Prefers the incomplete attempt with the most answers. An empty attempt
