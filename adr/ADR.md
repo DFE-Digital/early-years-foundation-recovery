@@ -39,6 +39,7 @@ This log lists the architectural decisions for EYFS Recovery
 * [ADR-0029](0029-asset-pipeline-static-paths.md) - Serve govuk-frontend assets statically and disable runtime asset compilation
 * [ADR-0030](0030-continue-module-reminder-timing.md) - Reduce Continue Module Reminder Delay To One Week
 * [ADR-0031](0031-azure-managed-redis-cache.md) - Use Azure Managed Redis For Distributed Application Caching
+* [ADR-0032](0032-ey-recovery-jump-box-vm-sizes.md) - Move EY Recovery Jump Boxes to v5 VM Sizes
 
 <!-- adrlogstop -->
 
