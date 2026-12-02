@@ -21,14 +21,21 @@ class AssessmentProgress
   #
   # @return [Assessment, nil]
   def grade!
-    return if assessment.nil? || graded?
+    attempt = assessment
+    return if attempt.nil?
 
-    report_duplicates
-    assessment.update(
-      score: score,
-      passed: passed?,
-      completed_at: Time.zone.now,
-    )
+    attempt.with_lock do
+      attempt.reload
+      next if attempt.graded?
+
+      attempt.responses.reset
+      attempt.update(
+        score: score,
+        passed: passed?,
+        completed_at: Time.zone.now,
+      )
+      report_duplicates
+    end
   end
 
   # @return [Boolean] every current summative question has a response

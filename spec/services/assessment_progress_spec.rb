@@ -218,5 +218,35 @@ RSpec.describe AssessmentProgress do
         expect(Sentry).to have_received(:capture_message).with(/Duplicate incomplete assessments/, level: :warning)
       end
     end
+
+    context 'with a stale service instance' do
+      let(:questions) do
+        {
+          '1-3-2-1' => [1, 3],
+          '1-3-2-2' => [2, 3],
+          '1-3-2-3' => [3, 4],
+          '1-3-2-4' => [3],
+          '1-3-2-5' => [3],
+          '1-3-2-6' => [3],
+          '1-3-2-7' => [3],
+          '1-3-2-8' => [3],
+          '1-3-2-9' => [3],
+          '1-3-2-10' => [3],
+        }
+      end
+
+      it 'does not overwrite an attempt graded by another instance' do
+        stale_assessment = described_class.new(user: user, mod: alpha)
+        stale_assessment.assessment
+        completed_at = Time.zone.local(2026, 12, 2, 9, 0, 0)
+
+        described_class.new(user: user, mod: alpha).grade!
+        attempt.update!(completed_at: completed_at)
+        stale_assessment.grade!
+
+        expect(attempt.reload.completed_at).to eq completed_at
+        expect(attempt.score).to eq 100.0
+      end
+    end
   end
 end
