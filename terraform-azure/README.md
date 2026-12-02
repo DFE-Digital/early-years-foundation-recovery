@@ -27,8 +27,8 @@ environment:
 | GitHub environment | Value |
 | --- | --- |
 | `development` | `deployment.environment.name=Dev` |
-| `staging` | `deployment.environment.name=Staging` |
-| `production` | `deployment.environment.name=Production` |
+| `test` | `deployment.environment.name=Staging` |
+| `prod` | `deployment.environment.name=Production` |
 
 Apply Terraform and redeploy workers to pick up changes to the environment label.
 

@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     env:
-      OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=Staging
+      OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=Test
 
     steps:
       # Checkout the repository to the GitHub Actions runner
