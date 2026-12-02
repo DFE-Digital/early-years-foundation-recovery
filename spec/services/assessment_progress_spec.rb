@@ -69,6 +69,33 @@ RSpec.describe AssessmentProgress do
       end
     end
 
+    context 'with duplicate responses for a question' do
+      let(:questions) do
+        {
+          '1-3-2-1' => [1, 3],
+          '1-3-2-2' => [2, 3],
+          '1-3-2-3' => [3, 4],
+          '1-3-2-4' => [3],
+          '1-3-2-5' => [3],
+          '1-3-2-6' => [3],
+          '1-3-2-7' => [3],
+          '1-3-2-8' => [3],
+          '1-3-2-9' => [3],
+          '1-3-2-10' => [3],
+        }
+      end
+
+      before do
+        create :response, user: user, assessment: attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative',
+                          answers: [5], correct: false
+      end
+
+      it 'uses the latest response for a duplicate question' do
+        expect(assessment.score).to eq 90.0
+      end
+    end
+
     context 'with some correct answers' do
       let(:questions) do
         {

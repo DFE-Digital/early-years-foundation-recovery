@@ -343,7 +343,11 @@ class User < ApplicationRecord
 
     attempts.passed.order(:completed_at).last ||
       open_assessment(mod_name) ||
-      attempts.complete.order(:completed_at).last
+      attempts.complete
+        .joins(:responses)
+        .where(responses: { question_type: 'summative' })
+        .order(:completed_at)
+        .last
   end
 
   # Prefers the incomplete attempt with the most answers. An empty attempt
@@ -356,11 +360,16 @@ class User < ApplicationRecord
     incomplete = attempts.incomplete.to_a
     return if incomplete.empty?
 
-    answered_completion_exists = attempts.complete
+    latest_answered_completion_at = attempts.complete
       .joins(:responses)
       .where(responses: { question_type: 'summative' })
-      .exists?
-    return if answered_completion_exists
+      .maximum(:completed_at)
+
+    incomplete = incomplete.select do |attempt|
+      latest_answered_completion_at.nil? ||
+        (attempt.started_at.present? && attempt.started_at > latest_answered_completion_at)
+    end
+    return if incomplete.empty?
 
     counts = responses.summative
       .where(assessment_id: incomplete.map(&:id))

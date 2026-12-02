@@ -84,7 +84,10 @@ class AssessmentProgress
   # @note #correct? validates against current question options
   # @return [Array<Response>] safe accessor; empty when no assessment exists
   def assessment_responses
-    assessment&.responses || []
+    assessment&.responses
+      &.order(created_at: :desc, id: :desc)
+      &.to_a
+      &.uniq(&:question_name) || []
   end
 
   # @return [Array<Response>]

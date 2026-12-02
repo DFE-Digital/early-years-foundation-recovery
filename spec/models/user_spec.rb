@@ -633,6 +633,26 @@ RSpec.describe User, type: :model do
       end
     end
 
+    context 'with a retake started after a completed failed attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
+      let!(:failed_attempt) do
+        create :assessment, :failed, user: user, started_at: 3.minutes.ago, completed_at: 2.minutes.ago
+      end
+      let!(:retake_attempt) { create :assessment, user: user, started_at: 1.minute.ago }
+
+      before do
+        create :response, user: user, assessment: failed_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [3]
+        create :response, user: user, assessment: retake_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [1, 3]
+      end
+
+      it 'reuses the retake instead of creating another attempt' do
+        expect { response }.not_to change(user.assessments, :count)
+        expect(response.assessment_id).to eq retake_attempt.id
+      end
+    end
+
     context 'with a summative question after a failed attempt' do
       let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-1') }
 
