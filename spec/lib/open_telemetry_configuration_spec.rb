@@ -168,6 +168,7 @@ RSpec.describe OpenTelemetryConfiguration do
         SPLUNK_OTEL_EXPORTER_OTLP_ENDPOINT
         SPLUNK_OTEL_EXPORTER_OTLP_HEADERS
         OTEL_SERVICE_NAME
+        OTEL_RESOURCE_ATTRIBUTES
       ]
       original_environment.merge!(environment_keys.index_with { |key| ENV[key] })
       environment_keys.each { |key| ENV.delete(key) }
@@ -179,6 +180,20 @@ RSpec.describe OpenTelemetryConfiguration do
       original_environment.each do |key, value|
         value.nil? ? ENV.delete(key) : ENV[key] = value
       end
+    end
+
+    it 'builds a shared resource with environment attributes and a service-name override' do
+      ENV['OTEL_RESOURCE_ATTRIBUTES'] = 'deployment.environment.name=Dev, custom.attribute=preserved,service.name=other-service'
+      ENV['OTEL_SERVICE_NAME'] = 'test-service'
+
+      resource = described_class.send(:telemetry_resource)
+      attributes = resource.attribute_enumerator.to_h
+
+      expect(attributes).to include(
+        'deployment.environment.name' => 'Dev',
+        'custom.attribute' => 'preserved',
+        'service.name' => 'test-service',
+      )
     end
 
     it 'initializes the logger once when called concurrently' do
@@ -239,6 +254,9 @@ RSpec.describe OpenTelemetryConfiguration do
       telemetry_logger = instance_double(OpenTelemetry::SDK::Logs::Logger)
       shutdown_callback = nil
 
+      default_resource = instance_double(OpenTelemetry::SDK::Resources::Resource)
+      allow(OpenTelemetry::SDK::Resources::Resource).to receive(:default).and_return(default_resource)
+      allow(default_resource).to receive(:merge).with(resource).and_return(resource)
       allow(OpenTelemetry::SDK::Resources::Resource).to receive(:create)
         .with('service.name' => 'test-service').and_return(resource)
       allow(OpenTelemetry::SDK::Logs::LoggerProvider).to receive(:new)
@@ -268,6 +286,28 @@ RSpec.describe OpenTelemetryConfiguration do
       expect(shutdown_callback).to be_a(Proc)
       shutdown_callback.call
       expect(provider).to have_received(:shutdown)
+    end
+
+    it 'includes environment resource attributes in logs without overriding the service name' do
+      ENV['OTEL_RESOURCE_ATTRIBUTES'] = 'deployment.environment.name=Dev,custom.attribute=preserved,service.name=other-service'
+      ENV['OTEL_SERVICE_NAME'] = 'test-service'
+      ENV['OTEL_EXPORTER_OTLP_ENDPOINT'] = 'http://otel-collector:4318/v1/traces'
+      described_class.instance_variable_set(:@logger, nil)
+      provider = instance_double(OpenTelemetry::SDK::Logs::LoggerProvider).as_null_object
+      allow(OpenTelemetry::SDK::Logs::LoggerProvider).to receive(:new).and_return(provider)
+      processor = instance_double(OpenTelemetry::SDK::Logs::Export::BatchLogRecordProcessor)
+      allow(OpenTelemetry::SDK::Logs::Export::BatchLogRecordProcessor).to receive(:new).and_return(processor)
+      allow(described_class).to receive(:at_exit)
+
+      described_class.configure_logging!
+
+      expect(OpenTelemetry::SDK::Logs::LoggerProvider).to have_received(:new) do |resource:|
+        expect(resource.attribute_enumerator.to_h).to include(
+          'deployment.environment.name' => 'Dev',
+          'custom.attribute' => 'preserved',
+          'service.name' => 'test-service',
+        )
+      end
     end
   end
 
