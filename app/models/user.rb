@@ -318,11 +318,11 @@ class User < ApplicationRecord
   # @return [Response]
   def response_for(content)
     if content.summative_question?
-      # creates new assessment on first summative_question
-      assessment =
+      assessment = with_lock do
         assessments.where(training_module: content.parent.name).passed.order(:completed_at).last ||
-        open_assessment(content.parent.name) ||
-        assessments.create(training_module: content.parent.name, started_at: Time.zone.now)
+          open_assessment(content.parent.name) ||
+          assessments.create!(training_module: content.parent.name, started_at: Time.zone.now)
+      end
     end
 
     responses.order('created_at DESC').find_or_initialize_by(

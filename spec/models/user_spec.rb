@@ -591,6 +591,20 @@ RSpec.describe User, type: :model do
       end
     end
 
+    context 'when concurrent first responses select an attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-1') }
+
+      it 'serializes selection and creation and reuses the incomplete attempt' do
+        expect(user).to receive(:with_lock).twice.and_call_original
+
+        first_response = user.response_for(question)
+        second_response = user.response_for(question)
+
+        expect(first_response.assessment_id).to eq second_response.assessment_id
+        expect(user.assessments.incomplete.where(training_module: 'alpha').count).to eq 1
+      end
+    end
+
     context 'with multiple passed summative attempts' do
       let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
       let!(:older_attempt) do
