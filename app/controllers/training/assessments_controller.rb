@@ -12,7 +12,13 @@ module Training
 
     layout 'hero'
 
-    def show; end
+    def show
+      # Self-heal attempts whose final submission was lost or blocked
+      if assessment.complete? && !assessment.graded?
+        session.delete(:form_nonce)
+        assessment.grade!
+      end
+    end
 
   private
 

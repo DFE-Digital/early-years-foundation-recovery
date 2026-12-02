@@ -36,4 +36,88 @@ RSpec.describe 'Training content', type: :request do
       end
     end
   end
+
+  describe 'GET /modules/:training_module_id/assessment-result/:id' do
+    let(:user) { create(:user, :registered) }
+    let(:alpha) { Training::Module.by_name(:alpha) }
+    let(:attempt) { create :assessment, user: user, started_at: 1.minute.ago }
+
+    before do
+      sign_in user
+      alpha.summative_questions.each do |question|
+        create :response, user: user, assessment: attempt, training_module: 'alpha',
+                          question_name: question.name, question_type: 'summative',
+                          answers: question.correct_answers
+      end
+    end
+
+    context 'when the final submission was lost' do
+      it 'grades the completed attempt' do
+        get training_module_assessment_path(:alpha, alpha.assessment_results_page.name)
+        expect(attempt.reload).to have_attributes(score: 100.0, passed: true)
+      end
+
+      it 'consumes the stale final submission nonce' do
+        get training_module_question_path(:alpha, alpha.summative_questions.first.name)
+
+        get training_module_assessment_path(:alpha, alpha.assessment_results_page.name)
+
+        expect(session[:form_nonce]).to be_nil
+      end
+    end
+
+    context 'when an empty duplicate was graded at 0%' do
+      before do
+        create :assessment, :failed, user: user, started_at: attempt.started_at + 0.005
+      end
+
+      it 'grades the answered attempt instead' do
+        get training_module_assessment_path(:alpha, alpha.assessment_results_page.name)
+        expect(attempt.reload).to have_attributes(score: 100.0, passed: true)
+      end
+    end
+
+    context 'when only some summative questions were answered' do
+      before do
+        attempt.responses.destroy_all
+        alpha.summative_questions.first(3).each do |question|
+          create :response, user: user, assessment: attempt, training_module: 'alpha',
+                            question_name: question.name, question_type: 'summative',
+                            answers: question.correct_answers
+        end
+      end
+
+      it 'does not grade the partial attempt from the results page' do
+        get training_module_assessment_path(:alpha, alpha.assessment_results_page.name)
+        expect(attempt.reload).to have_attributes(score: nil, passed: nil, completed_at: nil)
+      end
+    end
+  end
+
+  describe 'taking the end of module test when a concurrent request creates a duplicate attempt' do
+    let(:user) { create(:user, :registered) }
+    let(:alpha) { Training::Module.by_name(:alpha) }
+
+    before do
+      sign_in user
+      get training_module_question_path(:alpha, alpha.summative_questions.first.name)
+      create :assessment, user: user, started_at: Time.zone.now
+
+      alpha.summative_questions.each do |question|
+        get training_module_question_path(:alpha, question.name)
+        patch training_module_response_path(:alpha, question.name), params: {
+          response: { answers: question.correct_answers, submission_nonce: session[:form_nonce] },
+        }
+      end
+    end
+
+    it 'scores the answers the user gave' do
+      expect(AssessmentProgress.new(user: user, mod: alpha)).to have_attributes(score: 100.0, passed?: true)
+    end
+
+    it 'shows the result' do
+      get training_module_assessment_path(:alpha, alpha.assessment_results_page.name)
+      expect(response).to have_http_status(:success)
+    end
+  end
 end

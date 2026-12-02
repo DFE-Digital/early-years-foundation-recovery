@@ -575,5 +575,141 @@ RSpec.describe User, type: :model do
         expect(response.answers).to eq [1]
       end
     end
+
+    context 'with a summative question and a stray empty attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
+      let!(:attempt) { create :assessment, user: user, started_at: 1.minute.ago }
+
+      before do
+        create :response, user: user, assessment: attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [1, 3]
+        create :assessment, user: user, started_at: Time.zone.now
+      end
+
+      it 'uses the answered attempt' do
+        expect(response.assessment_id).to eq attempt.id
+      end
+    end
+
+    context 'with multiple passed summative attempts' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
+      let!(:older_attempt) do
+        create :assessment, :passed, user: user, started_at: 5.minutes.ago, completed_at: 4.minutes.ago
+      end
+      let!(:latest_attempt) do
+        create :assessment, :passed, user: user, started_at: 2.minutes.ago, completed_at: 1.minute.ago
+      end
+
+      it 'uses the latest passed attempt' do
+        expect(response.assessment_id).to eq latest_attempt.id
+        expect(response.assessment_id).not_to eq older_attempt.id
+      end
+    end
+
+    context 'with a passed attempt in another module' do
+      let(:question) { Training::Module.by_name('bravo').page_by_name('1-3-2-1') }
+
+      before do
+        create :assessment, :passed, user: user, training_module: 'alpha',
+                                     started_at: 5.minutes.ago, completed_at: 4.minutes.ago
+      end
+
+      it 'creates a new attempt for the current module' do
+        expect(response.assessment_id).not_to be_nil
+        expect(Assessment.find(response.assessment_id).training_module).to eq 'bravo'
+      end
+    end
+
+    context 'with duplicate responses in a partial summative attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-10') }
+      let!(:partial_attempt) { create :assessment, user: user, started_at: 2.minutes.ago }
+      let!(:full_attempt) { create :assessment, user: user, started_at: 1.minute.ago }
+
+      before do
+        9.times do |index|
+          question_name = "1-3-2-#{index + 1}"
+          create :response, user: user, assessment: partial_attempt, training_module: 'alpha',
+                            question_name: question_name, question_type: 'summative', answers: [3]
+        end
+        create :response, user: user, assessment: partial_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [3]
+
+        10.times do |index|
+          create :response, user: user, assessment: full_attempt, training_module: 'alpha',
+                            question_name: "1-3-2-#{index + 1}", question_type: 'summative', answers: [3]
+        end
+      end
+
+      it 'uses the attempt with the most distinct answered questions' do
+        expect(response.assessment_id).to eq full_attempt.id
+      end
+    end
+
+    context 'with a partial attempt started before a completed failed attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
+      let!(:partial_attempt) { create :assessment, user: user, started_at: 3.minutes.ago }
+      let!(:failed_attempt) do
+        create :assessment, :failed, user: user, started_at: 2.minutes.ago, completed_at: 1.minute.ago
+      end
+
+      before do
+        create :response, user: user, assessment: partial_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [3]
+        create :response, user: user, assessment: failed_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [2]
+      end
+
+      it 'ignores the stale partial attempt and creates a fresh attempt' do
+        expect(response.assessment_id).not_to eq partial_attempt.id
+        expect(response.assessment_id).not_to eq failed_attempt.id
+        expect(user.assessments.incomplete.where(training_module: 'alpha').count).to eq 2
+      end
+    end
+
+    context 'with a retake started after a completed failed attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
+      let!(:failed_attempt) do
+        create :assessment, :failed, user: user, started_at: 3.minutes.ago, completed_at: 2.minutes.ago
+      end
+      let!(:retake_attempt) { create :assessment, user: user, started_at: 1.minute.ago }
+
+      before do
+        create :response, user: user, assessment: failed_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [3]
+        create :response, user: user, assessment: retake_attempt, training_module: 'alpha',
+                          question_name: '1-3-2-1', question_type: 'summative', answers: [1, 3]
+      end
+
+      it 'reuses the retake instead of creating another attempt' do
+        expect { response }.not_to change(user.assessments, :count)
+        expect(response.assessment_id).to eq retake_attempt.id
+      end
+    end
+
+    context 'with a summative question after a failed attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-1') }
+
+      before do
+        create :assessment, user: user, started_at: 2.minutes.ago
+        create :assessment, :failed, user: user, started_at: 2.minutes.ago, completed_at: 1.minute.ago
+      end
+
+      it 'starts a fresh attempt instead of reusing the stale empty one' do
+        expect { response }.to change(user.assessments, :count).by(1)
+      end
+    end
+
+    context 'with only a graded empty failed attempt' do
+      let(:question) { Training::Module.by_name('alpha').page_by_name('1-3-2-2') }
+
+      let!(:failed_attempt) do
+        create :assessment, :failed, user: user, training_module: 'alpha'
+      end
+
+      it 'preserves the failed attempt for the retake link and result state' do
+        expect(user.current_assessment('alpha')).to eq failed_attempt
+        expect { response }.to change(user.assessments, :count).by(1)
+      end
+    end
   end
 end
