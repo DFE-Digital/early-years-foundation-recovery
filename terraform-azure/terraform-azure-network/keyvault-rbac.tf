@@ -11,8 +11,6 @@ terraform {
   }
 }
 
-data "azurerm_client_config" "az_config" {}
-
 # Create Key Vault with rbac
 
 resource "azurerm_key_vault" "rbackv" {
@@ -92,11 +90,11 @@ resource "azurerm_role_assignment" "kv_officer" {
   skip_service_principal_aad_check = true
 }
 
-resource "azurerm_role_assignment" "kv_app_service_secrets_user" {
+resource "azurerm_role_assignment" "kv_app_service_certificate_user" {
   provider = azurerm.keyvault_rbac
 
   scope                            = azurerm_key_vault.rbackv.id
-  role_definition_name             = "Key Vault Secrets User"
+  role_definition_name             = "Key Vault Certificate User"
   principal_id                     = var.as_service_principal_object_id
   skip_service_principal_aad_check = true
 }
