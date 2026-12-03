@@ -83,6 +83,11 @@ variable "kv_certificate_subject" {
   type        = string
 }
 
+variable "as_service_principal_object_id" {
+  description = "Object ID of the App Service platform service principal"
+  type        = string
+  sensitive   = true
+}
 
 
 # Key Vault role assignments are deferred until the principals are available.

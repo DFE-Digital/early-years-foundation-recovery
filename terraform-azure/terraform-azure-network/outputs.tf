@@ -39,18 +39,13 @@ output "agw_pip_id" {
 }
 
 output "kv_id" {
-  description = "ID of the Key Vault"
-  value       = var.environment != "development" ? azurerm_key_vault.kv[0].id : null
+  description = "ID of the RBAC Key Vault"
+  value       = azurerm_key_vault.rbackv.id
 }
 
 output "kv_cert_secret_id" {
-  description = "SSL certificate Secret ID"
-  value       = var.environment != "development" ? azurerm_key_vault_certificate.kv_cert[0].secret_id : null
-}
-
-output "kv_mi_id" {
-  description = "ID of the Managed Identity for the Key Vault"
-  value       = var.environment != "development" ? azurerm_user_assigned_identity.kv_mi[0].id : null
+  description = "RBAC Key Vault SSL certificate versionless secret ID, so renewed versions are picked up automatically"
+  value       = var.environment != "development" ? azurerm_key_vault_certificate.rbackv_cert[0].versionless_secret_id : null
 }
 
 output "kv_reader_identity_id" {
