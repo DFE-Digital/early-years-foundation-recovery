@@ -1,8 +1,7 @@
 locals {
-  key_vault_monitoring_targets = merge(
-    { rbac = azurerm_key_vault.rbackv.id },
-    var.environment != "development" ? { legacy = azurerm_key_vault.kv[0].id } : {}
-  )
+  key_vault_monitoring_targets = {
+    rbac = azurerm_key_vault.rbackv.id
+  }
 }
 
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
