@@ -32,21 +32,57 @@ services:
       # GOV.UK One Login (points at local simulator by default in dev).
       - GOV_ONE_BASE_URI=${GOV_ONE_BASE_URI:-http://localhost:4000}
       - GOV_ONE_CLIENT_ID=${GOV_ONE_CLIENT_ID:-cdt-local-dev}
-      - GOV_ONE_PRIVATE_KEY_PATH=${GOV_ONE_PRIVATE_KEY_PATH:-/srv/config/gov_one/dev_private_key.pem}
+      - GOV_ONE_PRIVATE_KEY_PATH=/run/gov-one/private.pem
 
     depends_on:
+      gov-one-keygen:
+        condition: service_completed_successfully
       gov-one-simulator:
         condition: service_healthy
     volumes:
       - .:/srv
+      - gov_one_private_key:/run/gov-one:ro
     tty: true
     stdin_open: true
+    networks:
+      - recovery
+
+  gov-one-keygen:
+    image: ghcr.io/govuk-one-login/simulator:latest
+    user: "0:0"
+    command:
+      - sh
+      - -ec
+      - |
+        if [ -s /private/private.pem ] &&
+           [ -s /public/public.pem ] &&
+           openssl pkey -in /private/private.pem -pubout -out /tmp/public.pem &&
+           cmp -s /tmp/public.pem /public/public.pem; then
+          exit 0
+        fi
+
+        umask 077
+        openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out /private/private.pem.tmp
+        openssl pkey -in /private/private.pem.tmp -pubout -out /public/public.pem.tmp
+        chmod 600 /private/private.pem.tmp
+        chmod 644 /public/public.pem.tmp
+        mv /private/private.pem.tmp /private/private.pem
+        mv /public/public.pem.tmp /public/public.pem
+    volumes:
+      - gov_one_private_key:/private
+      - gov_one_public_key:/public
     networks:
       - recovery
 
   gov-one-simulator:
     container_name: recovery_gov_one_simulator
     image: ghcr.io/govuk-one-login/simulator:latest
+    command:
+      - sh
+      - -ec
+      - |
+        export PUBLIC_KEY="$(cat /run/gov-one/public.pem)"
+        exec npm start
     ports:
       - "4000:4000"
     environment:
@@ -57,16 +93,11 @@ services:
       POST_LOGOUT_REDIRECT_URLS: http://localhost:3000/users/sign_out
       SCOPES: openid,email
       ID_TOKEN_SIGNING_ALGORITHM: ES256
-      PUBLIC_KEY: |-
-        -----BEGIN PUBLIC KEY-----
-        MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmXXR3EsRvUMVhEJMtQ1w
-        exJjfQ00Q0MQ7ARfShN53BnOQEPFnS/I8ntBddkKdE3q+vMTI72w6Fv3SsMM+ciR
-        2LIHdEQfKgsLt6PGNcV1kG6GG/3nSW3psW8w65Q3fmy81P1748qezDrVfaGrF4PD
-        XALzX1ph+nz8mpKmck6aY6LEUJ4B+TIfYzlKmmwFe3ri0spSW+J5wE9mmT3VkR2y
-        SuHRYHQlxlF9dfX7ltOTsbgJFzN6TO01ZQDhY0iLwzdGwhSxO6R6N/ZINYHCKFPa
-        QD+tdKsrw7QDIYnx0IiXFnkGnizl3UtqSmXAaceTvPM2Pz84x2JiwHrp2Sml6RYL
-        CQIDAQAB
-        -----END PUBLIC KEY-----
+    volumes:
+      - gov_one_public_key:/run/gov-one:ro
+    depends_on:
+      gov-one-keygen:
+        condition: service_completed_successfully
     networks:
       - recovery
     healthcheck:
@@ -137,3 +168,7 @@ services:
 
 networks:
   recovery:
+
+volumes:
+  gov_one_private_key:
+  gov_one_public_key:
