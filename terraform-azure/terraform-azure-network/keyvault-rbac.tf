@@ -144,6 +144,8 @@ resource "azurerm_key_vault_certificate_issuer" "rbackv_ca" {
     last_name     = var.kv_certificate_authority_admin_last_name
     phone         = var.kv_certificate_authority_admin_phone_no
   }
+
+  depends_on = [azurerm_role_assignment.kv_certificate_officer]
 }
 
 resource "azurerm_key_vault_certificate" "rbackv_cert" {
@@ -187,7 +189,10 @@ resource "azurerm_key_vault_certificate" "rbackv_cert" {
     }
   }
 
-  depends_on = [azurerm_key_vault_certificate_issuer.rbackv_ca]
+  depends_on = [
+    azurerm_key_vault_certificate_issuer.rbackv_ca,
+    azurerm_role_assignment.kv_certificate_officer,
+  ]
 }
 
 # Secrets
