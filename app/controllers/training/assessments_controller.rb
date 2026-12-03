@@ -17,7 +17,7 @@ module Training
       if assessment.complete? && !assessment.graded?
         session.delete(:form_nonce)
         assessment.grade!
-      elsif (unanswered_question = assessment.first_unanswered_question)
+      elsif !assessment.graded? && (unanswered_question = assessment.first_unanswered_question)
         redirect_to training_module_question_path(mod.name, unanswered_question.name)
       end
     end

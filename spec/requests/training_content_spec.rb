@@ -94,6 +94,19 @@ RSpec.describe 'Training content', type: :request do
         expect(attempt.reload).to have_attributes(score: nil, passed: nil, completed_at: nil)
       end
     end
+
+    context 'when a graded attempt has fewer responses than questions' do
+      before do
+        attempt.responses.destroy_all
+        attempt.update!(score: 100.0, passed: true, completed_at: Time.zone.now)
+      end
+
+      it 'shows the result instead of redirecting' do
+        get training_module_assessment_path(:alpha, alpha.assessment_results_page.name)
+
+        expect(response).to have_http_status(:success)
+      end
+    end
   end
 
   describe 'submitting the final assessment response with missing answers' do
