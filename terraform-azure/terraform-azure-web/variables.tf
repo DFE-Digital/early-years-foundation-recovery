@@ -18,12 +18,6 @@ variable "resource_name_prefix" {
   type        = string
 }
 
-variable "as_service_principal_object_id" {
-  description = "Object ID of the service principal for App Service"
-  type        = string
-  sensitive   = true
-}
-
 variable "asp_sku" {
   description = "SKU name for the App Service Plan"
   type        = string
@@ -118,18 +112,8 @@ variable "agw_pip_id" {
   type        = string
 }
 
-variable "kv_id" {
-  description = "ID of the Key Vault"
-  type        = string
-}
-
 variable "kv_cert_secret_id" {
   description = "SSL certificate Secret ID"
-  type        = string
-}
-
-variable "kv_mi_id" {
-  description = "ID of the Managed Identity for the Key Vault"
   type        = string
 }
 
