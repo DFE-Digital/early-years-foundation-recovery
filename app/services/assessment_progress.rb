@@ -42,10 +42,15 @@ class AssessmentProgress
 
   # @return [Boolean] every current summative question has a response
   def complete?
-    return false if assessment.nil?
+    assessment.present? && first_unanswered_question.nil?
+  end
+
+  # @return [Training::Question, nil]
+  def first_unanswered_question
+    return if assessment.nil?
 
     answered = assessment.responses.pluck(:question_name)
-    mod.summative_questions.all? { |question| answered.include?(question.name) }
+    mod.summative_questions.find { |question| !answered.include?(question.name) }
   end
 
   # @see ContentHelper#assessment_banner

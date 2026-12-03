@@ -45,7 +45,14 @@ module Training
   private
 
     def redirect
-      assessment.grade! if content.last_assessment?
+      if content.last_assessment?
+        assessment.grade!
+        unanswered_question = assessment.first_unanswered_question
+        if unanswered_question
+          redirect_to training_module_question_path(mod.name, unanswered_question.name)
+          return
+        end
+      end
 
       if content.formative_question?
         redirect_to training_module_question_path(mod.name, content.name)

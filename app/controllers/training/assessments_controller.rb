@@ -17,6 +17,8 @@ module Training
       if assessment.complete? && !assessment.graded?
         session.delete(:form_nonce)
         assessment.grade!
+      elsif (unanswered_question = assessment.first_unanswered_question)
+        redirect_to training_module_question_path(mod.name, unanswered_question.name)
       end
     end
 
@@ -32,7 +34,7 @@ module Training
     # Record the attempt result unless already passed
     # @return [Event, nil]
     def track_events
-      return unless assessment.attempted? && assessment_pass_untracked?
+      return unless assessment.graded? && assessment.attempted? && assessment_pass_untracked?
 
       track('summative_assessment_complete',
             type: 'summative_assessment',

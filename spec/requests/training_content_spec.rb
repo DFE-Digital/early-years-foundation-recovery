@@ -87,10 +87,39 @@ RSpec.describe 'Training content', type: :request do
         end
       end
 
-      it 'does not grade the partial attempt from the results page' do
+      it 'redirects to the first unanswered question without grading the partial attempt' do
         get training_module_assessment_path(:alpha, alpha.assessment_results_page.name)
+
+        expect(response).to redirect_to training_module_question_path(:alpha, alpha.summative_questions[3].name)
         expect(attempt.reload).to have_attributes(score: nil, passed: nil, completed_at: nil)
       end
+    end
+  end
+
+  describe 'submitting the final assessment response with missing answers' do
+    let(:user) { create(:user, :registered) }
+    let(:alpha) { Training::Module.by_name(:alpha) }
+    let(:attempt) { create :assessment, user: user, started_at: 1.minute.ago }
+    let(:unanswered_question) { alpha.summative_questions.first }
+    let(:final_question) { alpha.summative_questions.last }
+
+    before do
+      sign_in user
+      alpha.summative_questions[1...-1].each do |question|
+        create :response, user: user, assessment: attempt, training_module: 'alpha',
+                          question_name: question.name, question_type: 'summative',
+                          answers: question.correct_answers
+      end
+      get training_module_question_path(:alpha, final_question.name)
+    end
+
+    it 'redirects to the first unanswered question instead of the results page' do
+      patch training_module_response_path(:alpha, final_question.name), params: {
+        response: { answers: final_question.correct_answers, submission_nonce: session[:form_nonce] },
+      }
+
+      expect(response).to redirect_to training_module_question_path(:alpha, unanswered_question.name)
+      expect(attempt.reload).to have_attributes(score: nil, passed: nil, completed_at: nil)
     end
   end
 
