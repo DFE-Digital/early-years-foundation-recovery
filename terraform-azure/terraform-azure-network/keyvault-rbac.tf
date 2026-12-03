@@ -45,6 +45,8 @@ resource "azurerm_key_vault" "rbackv" {
     # ip_rules are managed temporarily by the deploy workflow
     ignore_changes = [tags, network_acls[0].ip_rules]
   }
+
+  #checkov:skip=CKV_AZURE_189:Firewalled (default Deny); public endpoint needed for trusted services and the deploy runner to manage the TLS certificate
 }
 
 resource "azurerm_private_endpoint" "rbackv" {
