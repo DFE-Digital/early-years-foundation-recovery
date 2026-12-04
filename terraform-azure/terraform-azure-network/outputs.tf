@@ -44,8 +44,8 @@ output "kv_id" {
 }
 
 output "kv_cert_secret_id" {
-  description = "SSL certificate Secret ID"
-  value       = var.environment != "development" ? azurerm_key_vault_certificate.kv_cert[0].secret_id : null
+  description = "SSL certificate Secret ID (versionless, so the App Gateway follows renewals)"
+  value       = var.environment != "development" ? azurerm_key_vault_certificate.kv_cert[0].versionless_secret_id : null
 }
 
 output "kv_mi_id" {
