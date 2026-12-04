@@ -515,6 +515,13 @@ class User < ApplicationRecord
   end
 
   # @return [Boolean]
+  def training_emails
+    return false if registration_complete && self[:training_emails].nil?
+
+    self[:training_emails]
+  end
+
+  # @return [Boolean]
   def research_participant?
     !!research_participant
   end
