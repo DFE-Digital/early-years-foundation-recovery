@@ -332,6 +332,15 @@ resource "azurerm_monitor_autoscale_setting" "asp_as" {
   }
 }
 
+# Enable Microsoft Defender for App Service for the subscription (EYCDT-341)
+resource "azurerm_security_center_subscription_pricing" "app_services_defender" {
+  # Defender is only enabled for the Test and Production subscription
+  count = var.environment != "development" ? 1 : 0
+
+  resource_type = "AppServices"
+  tier          = "Standard"
+}
+
 # Create Custom Domain Name
 resource "azurerm_app_service_custom_hostname_binding" "webapp_custom_domain" {
   # Custom hostname only deployed to the Test and Production subscription

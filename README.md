@@ -360,13 +360,15 @@ The app reads its GOV.UK One Login configuration with env-var-first precedence
 | -------------------------- | ------------------------------------------------ |
 | `GOV_ONE_BASE_URI`         | `http://localhost:4000`                          |
 | `GOV_ONE_CLIENT_ID`        | `cdt-local-dev`                                  |
-| `GOV_ONE_PRIVATE_KEY_PATH` | `/srv/config/gov_one/dev_private_key.pem`        |
+| `GOV_ONE_PRIVATE_KEY_PATH` | `/run/gov-one/private.pem`                       |
 
-The committed `config/gov_one/dev_private_key.pem` is the publicly-documented
-default keypair from the GOV.UK simulator docs — **development only, never used
-in any deployed environment**. The matching public key is pinned on the
-simulator service in `docker-compose.dev.yml` so signature validation works
-regardless of any future change to the simulator image's bundled defaults.
+When the development stack starts, a one-shot `gov-one-keygen` service creates
+an RSA keypair in Docker named volumes. The app mounts only the private key and
+the simulator mounts only the public key. The keypair is reused across container
+restarts so both services continue to use matching keys. To generate a new
+pair, stop the stack and remove its `gov_one_private_key` and
+`gov_one_public_key` volumes; leave the database volume intact. This keypair is
+for local development only.
 
 ### Account Registration
 

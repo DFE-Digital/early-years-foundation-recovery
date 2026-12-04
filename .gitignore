@@ -61,8 +61,6 @@ coverage
 
 # Self-signed certificates
 *.pem
-# Ignore private keys for GOV.UK One login, but keep the dev private key
-!config/gov_one/dev_private_key.pem
 
 # Yarn files
 .yarn/*
