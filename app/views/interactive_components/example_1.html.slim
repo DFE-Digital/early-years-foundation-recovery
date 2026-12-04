@@ -9,13 +9,17 @@
 
     h2.govuk-heading-m Check your understanding
 
-    .flip-card-grid
+    ol.flip-card-grid role="list" aria-label="Questions"
       = render 'flip_card',
+          position: 1,
+          total: 2,
           id: 'example-1-brain-development',
           question: 'What happens to babies in the sensorimotor stage?',
           answer: 'In this stage, 0 to 2 year olds use their senses to explore and grow'
 
       = render 'flip_card',
+          position: 2,
+          total: 2,
           id: 'example-1-learning',
           question: 'What does Piaget mean by object permanence?',
           answer: 'Object permanence is the ability to mentally picture an item even when it was no longer there.'

@@ -4,7 +4,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 400px));
   gap: govuk-spacing(4);
-  margin-bottom: govuk-spacing(6);
+  margin: 0 0 govuk-spacing(6);
+  padding: 0;
+  list-style: none;
   justify-content: start;
 
 }
