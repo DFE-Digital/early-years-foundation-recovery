@@ -35,7 +35,7 @@ module Learning
 
   # @return [AssessmentProgress]
   def assessment
-    helpers.assessment_progress_service(mod)
+    @assessment ||= helpers.assessment_progress_service(mod)
   end
 
   # @return [ModuleProgress]
