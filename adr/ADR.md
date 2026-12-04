@@ -40,6 +40,7 @@ This log lists the architectural decisions for EYFS Recovery
 * [ADR-0030](0030-continue-module-reminder-timing.md) - Reduce Continue Module Reminder Delay To One Week
 * [ADR-0031](0031-azure-managed-redis-cache.md) - Use Azure Managed Redis For Distributed Application Caching
 * [ADR-0032](0032-ey-recovery-jump-box-vm-sizes.md) - Move EY Recovery Jump Boxes to v5 VM Sizes
+* [ADR-0033](0033-redirect-incomplete-assessments.md) - Redirect Incomplete Assessments To The First Unanswered Question
 
 <!-- adrlogstop -->
 
