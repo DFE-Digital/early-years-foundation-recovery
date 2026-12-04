@@ -130,6 +130,22 @@ jobs:
       - name: Terraform Format
         run: terraform fmt -check
 
+      # The RBAC Key Vault is firewalled; allow this runner so Terraform can manage the TLS certificate
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Allow runner IP on Key Vault
+        id: kv-allow
+        run: |
+          ip=$(curl -s https://api.ipify.org)
+          echo "ip=$ip" >> $GITHUB_OUTPUT
+          az keyvault network-rule add --name "${{ vars.RESOURCE_NAME_PREFIX }}-rbkv" --resource-group "${{ vars.RESOURCE_NAME_PREFIX }}-rg" --ip-address "$ip" --only-show-errors
+          sleep 30
+
       # Generates an execution plan for Terraform
       # An exit code of 0 indicated no changes, 1 a terraform failure, 2 there are pending changes.
       - name: Terraform Plan
@@ -151,3 +167,7 @@ jobs:
       - name: Terraform Apply
         if: ${{ inputs.action == 'plan and apply' }}
         run: terraform apply -auto-approve tfplan
+
+      - name: Remove runner IP from Key Vault
+        if: ${{ always() && steps.kv-allow.outputs.ip != '' }}
+        run: az keyvault network-rule remove --name "${{ vars.RESOURCE_NAME_PREFIX }}-rbkv" --resource-group "${{ vars.RESOURCE_NAME_PREFIX }}-rg" --ip-address "${{ steps.kv-allow.outputs.ip }}" --only-show-errors
