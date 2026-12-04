@@ -72,7 +72,11 @@ module LinkHelper
 
   # @return [Boolean] a real role (and therefore experience) was collected
   def registration_experience_step?
-    current_user.early_years_experience.present?
+    role = current_user.role_type
+
+    role.present? &&
+      role != I18n.t(:na) &&
+      current_user.early_years_experience.present?
   end
 
   # @return [String] the page preceding the email preferences step

@@ -36,6 +36,28 @@ RSpec.describe 'Registration custom settings', type: :request do
         update_user
         expect(response).to redirect_to edit_registration_training_emails_path
       end
+
+      context 'when the user lives in England' do
+        subject(:user) { create :user, :named, country: 'England' }
+
+        it 'records experience as not applicable and skips the question' do
+          update_user
+
+          expect(user.reload.early_years_experience).to eq 'na'
+          expect(response).to redirect_to edit_registration_training_emails_path
+        end
+      end
+
+      context 'when the user lives outside England' do
+        subject(:user) { create :user, :named, country: 'Scotland', early_years_experience: 'na' }
+
+        it 'clears experience so the user must choose an answer after their role' do
+          update_user
+
+          expect(user.reload.early_years_experience).to be_nil
+          expect(response).to redirect_to edit_registration_role_type_path
+        end
+      end
     end
   end
 end
