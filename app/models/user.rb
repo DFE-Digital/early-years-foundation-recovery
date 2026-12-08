@@ -166,8 +166,14 @@ class User < ApplicationRecord
   scope :last_visit_1_week_ago, -> { where(id: week_old_visits).where.not(id: visits_within_week) }
 
   # emails
-  scope :training_email_recipients, -> { order(:id).where(training_emails: [true, nil]).distinct }
-  scope :complete_registration_mail_job_recipients, -> { training_email_recipients.month_old_confirmation.registration_incomplete.distinct }
+  scope :training_email_recipients, -> { order(:id).where(training_emails: true).distinct }
+  scope :complete_registration_mail_job_recipients, lambda {
+    order(:id)
+      .where(training_emails: [true, nil])
+      .month_old_confirmation
+      .registration_incomplete
+      .distinct
+  }
   scope :start_training_mail_job_recipients, lambda {
     training_email_recipients.week_old_confirmation.registration_complete.not_started_training
       .where.not(id: with_start_training_mail_events)
@@ -237,7 +243,8 @@ class User < ApplicationRecord
   }
 
   scope :email_status, lambda { |status|
-    training_email_recipients.where('notify_callback @> ?', { notification_type: 'email', status: status }.to_json).distinct
+    where(training_emails: [true, nil])
+      .where('notify_callback @> ?', { notification_type: 'email', status: status }.to_json).distinct
   }
   scope :email_delivered_days_ago, lambda { |num|
     email_status('delivered').where("CAST(notify_callback ->> 'sent_at' AS DATE) = CURRENT_DATE - #{num.to_i}")

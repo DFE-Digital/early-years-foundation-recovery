@@ -410,10 +410,10 @@ RSpec.describe User, type: :model do
         expect(recipients).not_to include(user)
       end
 
-      it 'includes users with no email preference set' do
+      it 'does not include users with no email preference set' do
         user.update!(training_emails: nil)
 
-        expect(recipients).to include(user)
+        expect(recipients).not_to include(user)
       end
 
       it 'excludes users who opted out' do
