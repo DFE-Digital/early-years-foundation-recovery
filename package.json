@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@floating-ui/dom": "1.8.0",
-    "puppeteer": "25.19.0"
+    "puppeteer": "26.0.0"
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
