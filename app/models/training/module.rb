@@ -148,7 +148,9 @@ module Training
 
     # @return [Boolean] incomplete content will not be deemed 'available'
     def draft?
-      @draft ||= !data.valid?
+      return @draft if defined?(@draft)
+
+      @draft = !data.valid?
     end
 
     # @return [Boolean]

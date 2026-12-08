@@ -12,6 +12,28 @@ RSpec.describe Training::Module, type: :model do
     end
   end
 
+  describe '#draft?' do
+    before do
+      described_class.cache.clear
+    end
+
+    after do
+      described_class.cache.clear
+    end
+
+    it 'validates only once when the module is not a draft' do
+      expect(mod.data).to receive(:valid?).once.and_return(true)
+
+      2.times { expect(mod.draft?).to be false }
+    end
+
+    it 'validates only once when the module is a draft' do
+      expect(mod.data).to receive(:valid?).once.and_return(false)
+
+      2.times { expect(mod.draft?).to be true }
+    end
+  end
+
   describe '#content' do
     it 'does not include interruption the page' do
       expect(mod.content.map(&:page_type)).not_to include 'interruption_page'
