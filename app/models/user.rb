@@ -552,7 +552,7 @@ class User < ApplicationRecord
 
   # @return [Boolean]
   def email_preferences_complete?
-    !training_emails.nil?
+    !self[:training_emails].nil?
   end
 
   # @return [Hash{Symbol => Integer}]

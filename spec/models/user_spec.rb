@@ -784,4 +784,62 @@ RSpec.describe User, type: :model do
       end
     end
   end
+
+  describe '#email_preferences_complete?' do
+    context 'when registration is complete' do
+      let(:user) { create :user, :registered, training_emails: training_emails }
+
+      context 'and training_emails is nil' do
+        let(:training_emails) { nil }
+
+        it 'returns false' do
+          expect(user.email_preferences_complete?).to be false
+        end
+      end
+
+      context 'and training_emails is true' do
+        let(:training_emails) { true }
+
+        it 'returns true' do
+          expect(user.email_preferences_complete?).to be true
+        end
+      end
+
+      context 'and training_emails is false' do
+        let(:training_emails) { false }
+
+        it 'returns false' do
+          expect(user.email_preferences_complete?).to be true
+        end
+      end
+    end
+
+    context 'when registration is not complete' do
+      let(:user) { create :user, :named, training_emails: training_emails }
+
+      context 'and training_emails is nil' do
+        let(:training_emails) { nil }
+
+        it 'returns false' do
+          expect(user.email_preferences_complete?).to be false
+        end
+      end
+
+      context 'and training_emails is true' do
+        let(:training_emails) { true }
+
+        it 'returns true' do
+          expect(user.email_preferences_complete?).to be true
+        end
+      end
+
+      context 'and training_emails is false' do
+        let(:training_emails) { false }
+
+        it 'returns true' do
+          expect(user.email_preferences_complete?).to be true
+        end
+      end
+    end
+  end
 end
