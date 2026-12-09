@@ -1,8 +1,8 @@
 module ApplicationHelper
   CONFIG_SUMMARY = [
-    ['Rails version', Rails.version],
-    ['Ruby version', RUBY_VERSION],
-    ['GOV.UK Frontend', JSON.parse(File.read(Rails.root.join('package.json'))).dig('devDependencies', 'govuk-frontend').tr('^', '')],
+    ["Rails version", Rails.version],
+    ["Ruby version", RUBY_VERSION],
+    ["GOV.UK Frontend", JSON.parse(File.read(Rails.root.join("package.json"))).dig("devDependencies", "govuk-frontend").tr("^", "")],
   ].freeze
 
   # @return [String]
@@ -11,30 +11,30 @@ module ApplicationHelper
     render(HeaderComponent.new) do |header|
       if user_signed_in?
         unless incomplete
-          header.with_action_link(text: t('my_account.title'), href: user_path, options: { inverse: true })
+          header.with_action_link(text: t("my_account.title"), href: user_path, options: { inverse: true })
         end
-        header.with_action_link(text: 'Sign out', href: destroy_user_session_path, options: { id: 'sign-out-desktop', class: 'training-signout-link', data: { turbo_method: :get }, inverse: true })
+        header.with_action_link(text: "Sign out", href: destroy_user_session_path, options: { id: "sign-out-desktop", class: "training-signout-link", data: { turbo_method: :get }, inverse: true })
       else
         # Only show "Sign in" if not already on the sign-in page
-        unless controller_name == 'sessions' && action_name == 'new'
-          header.with_action_link(text: t('account_login.title'), href: new_user_session_path, options: { inverse: true })
+        unless controller_name == "sessions" && action_name == "new"
+          header.with_action_link(text: t("account_login.title"), href: new_user_session_path, options: { inverse: true })
         end
       end
 
       header.with_service_navigation(
         service_name: service_name,
         service_url: incomplete ? nil : root_path,
-        classes: 'noprint',
+        classes: "noprint",
       ) do |navigation|
         unless incomplete
-          navigation.with_navigation_item(text: 'Home', href: root_path, current: current_page?(root_path))
+          navigation.with_navigation_item(text: "Home", href: root_path, current: current_page?(root_path))
           unless user_signed_in?
-            navigation.with_navigation_item(text: 'Modules', href: course_overview_path, current: current_page?(course_overview_path))
+            navigation.with_navigation_item(text: "Modules", href: course_overview_path, current: current_page?(course_overview_path))
           end
         end
         if user_signed_in? && !incomplete
-          navigation.with_navigation_item(text: t('my_learning.title'), href: my_modules_path, current: current_page?(my_modules_path))
-          navigation.with_navigation_item(text: t('my_learning_log.title'), href: user_notes_path, current: controller_path == 'training/notes')
+          navigation.with_navigation_item(text: t("my_learning.title"), href: my_modules_path, current: current_page?(my_modules_path))
+          navigation.with_navigation_item(text: t("my_learning_log.title"), href: user_notes_path, current: controller_path == "training/notes")
         end
       end
     end
@@ -63,18 +63,18 @@ module ApplicationHelper
 
   # @return [Boolean]
   def track_analytics?
-    !Rails.application.config.review_app && cookies[:track_analytics_v2] == 'true'
+    !Rails.application.config.review_app && cookies[:track_analytics_v2] == "true"
   end
 
   # @return [Boolean]
   def show_important_banner?
-    ENV['SHOW_IMPORTANT_BANNER'] == 'true'
+    ENV["SHOW_IMPORTANT_BANNER"] == "true"
   end
 
   # @param parts [Array<String>]
   # @return [String]
   def html_title(*parts)
-    [service_name, *parts].join(' : ')
+    [service_name, *parts].join(" : ")
   end
 
   # @return [String]

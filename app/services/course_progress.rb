@@ -99,7 +99,7 @@ private
     when :upcoming  then Training::Module.ordered.select { |mod| upcoming?(mod) }
     when :completed then Training::Module.ordered.select { |mod| completed?(mod) }
     else
-      raise 'CourseProgress#by_state can query either :active, :upcoming or :completed modules'
+      raise "CourseProgress#by_state can query either :active, :upcoming or :completed modules"
     end
   end
 

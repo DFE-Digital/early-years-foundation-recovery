@@ -9,7 +9,7 @@ module Registration
         setting = form.setting_type
         user = current_user
 
-        track('user_setting_type_other_change', success: true)
+        track("user_setting_type_other_change", success: true)
 
         if reviewing?
           redirect_to resume_registration_path
@@ -23,7 +23,7 @@ module Registration
           redirect_to edit_registration_training_emails_path
         end
       else
-        track('user_setting_type_other_change', success: false)
+        track("user_setting_type_other_change", success: false)
         render :edit, status: :unprocessable_content
       end
     end
@@ -47,7 +47,7 @@ module Registration
     # @return [Boolean]
     def england_selected?
       country = current_user.country.to_s
-      country.blank? || country.casecmp('England').zero?
+      country.blank? || country.casecmp("England").zero?
     end
   end
 end

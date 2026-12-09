@@ -32,7 +32,7 @@ private
 
   # @return [String]
   def api
-    ContentfulModel.use_preview_api ? 'preview' : 'delivery'
+    ContentfulModel.use_preview_api ? "preview" : "delivery"
   end
 end
 # :nocov:

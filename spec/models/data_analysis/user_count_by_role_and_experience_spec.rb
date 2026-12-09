@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::UserCountByRoleAndExperience do
   let(:headers) do
@@ -12,13 +12,13 @@ RSpec.describe DataAnalysis::UserCountByRoleAndExperience do
   let(:rows) do
     [
       {
-        role_type: 'Childminder',
-        experience: '0-2',
+        role_type: "Childminder",
+        experience: "0-2",
         count: 2,
       },
       {
-        role_type: 'Childminder',
-        experience: '6-9',
+        role_type: "Childminder",
+        experience: "6-9",
         count: 1,
       },
     ]
@@ -30,5 +30,5 @@ RSpec.describe DataAnalysis::UserCountByRoleAndExperience do
     create :user, :independent_childminder
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

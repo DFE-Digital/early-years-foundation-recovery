@@ -5,11 +5,11 @@ class PagesController < ApplicationController
 
   def show
     if page.blank? || !page
-      return render('errors/not_found', status: :not_found) if request.format.html?
+      return render("errors/not_found", status: :not_found) if request.format.html?
 
       return head :not_found
     end
-    track 'static_page'
+    track "static_page"
     log_caching { render :show }
   end
 

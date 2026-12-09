@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Response, type: :model do
   subject(:response) { user.response_for(question) }
@@ -9,7 +9,7 @@ RSpec.describe Response, type: :model do
 
   let(:user) { create :user }
   let(:question) do
-    Training::Module.by_name('alpha').page_by_name('1-1-4-1')
+    Training::Module.by_name("alpha").page_by_name("1-1-4-1")
   end
   let(:headers) do
     %w[
@@ -29,5 +29,5 @@ RSpec.describe Response, type: :model do
   end
   let(:rows) { [response] }
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

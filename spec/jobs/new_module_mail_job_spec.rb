@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe NewModuleMailJob do
   let!(:included) do
@@ -15,53 +15,53 @@ RSpec.describe NewModuleMailJob do
   # Create records for the previously released modules completed by the recipients
   # Each `module_release` must have a corresponding `release` record
   before do
-    create :release, id: 1, name: 'first', time: '2023-03-16 13:00:00'
-    create :module_release, release_id: 1, module_position: 1, name: 'alpha', contentful_entry_id: '6EczqUOpieKis8imYPc6mG'
+    create :release, id: 1, name: "first", time: "2023-03-16 13:00:00"
+    create :module_release, release_id: 1, module_position: 1, name: "alpha", contentful_entry_id: "6EczqUOpieKis8imYPc6mG"
 
     Training::Module.reset_cache_key!
 
-    create :release, id: 2, name: 'second'
-    create :module_release, release_id: 1, module_position: 2, name: 'bravo', contentful_entry_id: '4u49zTRJzYAWsBI6CitwN4'
+    create :release, id: 2, name: "second"
+    create :module_release, release_id: 1, module_position: 2, name: "bravo", contentful_entry_id: "4u49zTRJzYAWsBI6CitwN4"
 
     modules = Training::Module.live
 
     modules.each do |mod|
       allow(mod).to receive(:release_email_requested?)
-        .and_return(mod.name == 'charlie')
+        .and_return(mod.name == "charlie")
     end
 
     allow(Training::Module).to receive(:live).and_return(modules)
   end
 
-  it_behaves_like 'an email prompt', 2, Training::Module.by_name(:charlie) do
+  it_behaves_like "an email prompt", 2, Training::Module.by_name(:charlie) do
     let(:recipient_args) { [Training::Module.by_name(:charlie).id] }
   end
 
-  it 'resets cache' do
-    expect(Training::Module.cache_key).to eq '16-03-2023-13-00-1'
+  it "resets cache" do
+    expect(Training::Module.cache_key).to eq "16-03-2023-13-00-1"
     freeze_time do
       described_class.run(*job_vars)
       expect(Training::Module.cache_key).to eq "#{Time.zone.now.strftime('%d-%m-%Y-%H-%M')}-2"
     end
   end
 
-  it 'returns early when the release cannot be found' do
+  it "returns early when the release cannot be found" do
     allow(Release).to receive(:find).with(*job_vars)
       .and_raise(ActiveRecord::RecordNotFound)
 
     expect(described_class.new({}).run(*job_vars)).to eq :no_new_module_release
   end
 
-  describe 'release email controls' do
+  describe "release email controls" do
     let(:mod) do
-      Training::Module.live.find { |training_module| training_module.name == 'charlie' }
+      Training::Module.live.find { |training_module| training_module.name == "charlie" }
     end
 
     def release_record
       ModuleRelease.find_by!(contentful_entry_id: mod.id)
     end
 
-    it 'records publication without sending an email when the flag is off' do
+    it "records publication without sending an email when the flag is off" do
       allow(mod).to receive(:release_email_requested?).and_return(false)
       expect(NotifyMailer).not_to receive(:new_module)
 
@@ -75,7 +75,7 @@ RSpec.describe NewModuleMailJob do
       expect(release_record.release_email_queued_at).to be_nil
     end
 
-    it 'sends an email and records the timestamp when the flag is on' do
+    it "sends an email and records the timestamp when the flag is on" do
       expect(NotifyMailer)
         .to receive(:new_module)
         .with(included.first, mod)
@@ -89,7 +89,7 @@ RSpec.describe NewModuleMailJob do
       end
     end
 
-    it 'does not announce the module again on a later run' do
+    it "does not announce the module again on a later run" do
       described_class.run(*job_vars)
       original_timestamp = release_record.release_email_queued_at
       expect(original_timestamp).to be_present
@@ -103,7 +103,7 @@ RSpec.describe NewModuleMailJob do
       end
     end
 
-    it 'does not announce or record the module again after its position changes' do
+    it "does not announce or record the module again after its position changes" do
       described_class.run(*job_vars)
       original_release = release_record
       expect(original_release.release_email_queued_at).to be_present
@@ -122,7 +122,7 @@ RSpec.describe NewModuleMailJob do
         .to eq original_release.release_email_queued_at
     end
 
-    it 'rolls back queued emails when processing fails' do
+    it "rolls back queued emails when processing fails" do
       create :user, :registered
 
       allow(described_class).to receive(:enqueue?).and_return(true)
@@ -134,14 +134,14 @@ RSpec.describe NewModuleMailJob do
 
       allow(NotifyMailer).to receive(:new_module).and_wrap_original do |original, *args|
         calls += 1
-        raise 'Simulated failure' if calls == 2
+        raise "Simulated failure" if calls == 2
 
         original.call(*args)
       end
 
       expect {
         described_class.run(*job_vars)
-      }.to raise_error(RuntimeError, 'Simulated failure')
+      }.to raise_error(RuntimeError, "Simulated failure")
 
       expect(calls).to eq 2
       expect(release_record.release_email_queued_at).to be_nil

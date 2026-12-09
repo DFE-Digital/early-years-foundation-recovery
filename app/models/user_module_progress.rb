@@ -1,5 +1,5 @@
 class UserModuleProgress < ApplicationRecord
-  self.table_name = 'user_module_progress'
+  self.table_name = "user_module_progress"
 
   belongs_to :user
 
@@ -15,7 +15,7 @@ class UserModuleProgress < ApplicationRecord
     where(updated_at: target_day)
       .where.not(
         user_id: UserModuleProgress
-          .where('updated_at > ?', target_day.end)
+          .where("updated_at > ?", target_day.end)
           .select(:user_id),
       )
   }
@@ -85,13 +85,13 @@ class UserModuleProgress < ApplicationRecord
     progress = find_or_initialize_by(user: user, module_name: module_name)
 
     start_event = user.events
-      .where(name: 'module_start')
+      .where(name: "module_start")
       .where_properties(training_module_id: module_name)
       .order(:time)
       .first
 
     complete_event = user.events
-      .where(name: 'module_complete')
+      .where(name: "module_complete")
       .where_properties(training_module_id: module_name)
       .order(:time)
       .first
@@ -105,7 +105,7 @@ class UserModuleProgress < ApplicationRecord
 
     visited = {}
     page_events.each do |event|
-      page_name = event.properties['id']
+      page_name = event.properties["id"]
       visited[page_name] ||= event.time&.iso8601 if page_name.present?
     end
 
@@ -121,7 +121,7 @@ class UserModuleProgress < ApplicationRecord
     end
 
     if progress.last_page.blank? && page_events.any?
-      progress.last_page = page_events.last&.properties&.dig('id')
+      progress.last_page = page_events.last&.properties&.dig("id")
     end
 
     progress.save!

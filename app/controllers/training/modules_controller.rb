@@ -9,10 +9,10 @@ module Training
                   :module_progress,
                   :module_table
 
-    layout 'hero'
+    layout "hero"
 
     def show
-      track('module_overview_page', mod_uid: mod.id)
+      track("module_overview_page", mod_uid: mod.id)
 
       redirect_to my_modules_path if redirect?
     end

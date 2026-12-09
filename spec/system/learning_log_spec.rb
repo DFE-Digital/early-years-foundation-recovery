@@ -1,29 +1,29 @@
-require 'rails_helper'
+require "rails_helper"
 
-RSpec.describe 'Learning log', type: :system do
-  include_context 'with user'
-  include_context 'with progress'
+RSpec.describe "Learning log", type: :system do
+  include_context "with user"
+  include_context "with progress"
 
-  describe 'navigation menu' do
-    context 'when training has not started' do
+  describe "navigation menu" do
+    context "when training has not started" do
       before do
-        visit '/'
+        visit "/"
       end
 
-      it 'shows learning log' do
-        expect(page).to have_link 'Learning log', href: user_notes_path
+      it "shows learning log" do
+        expect(page).to have_link "Learning log", href: user_notes_path
       end
     end
   end
 
-  context 'when training starts' do
+  context "when training starts" do
     before do
       start_module(alpha)
-      visit '/'
+      visit "/"
     end
 
-    it 'shows learning log' do
-      expect(page).to have_link 'Learning log', href: user_notes_path
+    it "shows learning log" do
+      expect(page).to have_link "Learning log", href: user_notes_path
     end
   end
 end

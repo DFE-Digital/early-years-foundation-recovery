@@ -20,19 +20,19 @@ class Response < ApplicationRecord
   scope :ungraded, -> { where(graded: false) }
   scope :graded, -> { where(graded: true) }
 
-  scope :formative, -> { where(question_type: 'formative') }
-  scope :summative, -> { where(question_type: 'summative') }
-  scope :confidence, -> { where(question_type: 'confidence') }
-  scope :pre_confidence, -> { where(question_type: 'pre_confidence') }
-  scope :pre_and_post_confidence, -> { where(question_type: 'pre_confidence').or(where(question_type: 'confidence')) }
-  scope :feedback, -> { where(question_type: 'feedback') }
-  scope :course_feedback, -> { feedback.where(training_module: 'course') }
+  scope :formative, -> { where(question_type: "formative") }
+  scope :summative, -> { where(question_type: "summative") }
+  scope :confidence, -> { where(question_type: "confidence") }
+  scope :pre_confidence, -> { where(question_type: "pre_confidence") }
+  scope :pre_and_post_confidence, -> { where(question_type: "pre_confidence").or(where(question_type: "confidence")) }
+  scope :feedback, -> { where(question_type: "feedback") }
+  scope :course_feedback, -> { feedback.where(training_module: "course") }
 
   delegate :to_partial_path, :legend, :description, to: :question
 
   # @return [Training::Module, Course]
   def mod
-    if training_module.eql?('course')
+    if training_module.eql?("course")
       Course.config
     else
       Training::Module.by_name(training_module)
@@ -122,7 +122,7 @@ class Response < ApplicationRecord
 
   # @return [String, nil]
   def banner_style
-    'govuk-notification-banner--success' if correct?
+    "govuk-notification-banner--success" if correct?
   end
 
   # @return [String]

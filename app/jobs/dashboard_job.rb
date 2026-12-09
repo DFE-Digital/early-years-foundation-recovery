@@ -20,7 +20,7 @@ private
 
   # @return [Pathname]
   def build_dir
-    Rails.root.join('tmp')
+    Rails.root.join("tmp")
   end
 end
 # :nocov:

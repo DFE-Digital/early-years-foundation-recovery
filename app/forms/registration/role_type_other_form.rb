@@ -8,7 +8,7 @@ module Registration
     def save
       return false unless valid?
 
-      user.update!(role_type: 'other', role_type_other: role_type_other)
+      user.update!(role_type: "other", role_type_other: role_type_other)
     end
   end
 end

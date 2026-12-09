@@ -6,8 +6,8 @@ module DataAnalysis
       # @return [String]
       def column_names
         [
-          'Local Authority',
-          'Users',
+          "Local Authority",
+          "Users",
         ]
       end
 

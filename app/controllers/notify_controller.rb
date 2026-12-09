@@ -6,16 +6,16 @@ class NotifyController < WebhookController
     if recipient
       recipient.update!(notify_callback: payload)
       mail_event.update!(callback: payload) if mail_event
-      render json: { status: 'callback received' }, status: :ok
+      render json: { status: "callback received" }, status: :ok
     else
-      render json: { status: 'callback received' }, status: :not_modified
+      render json: { status: "callback received" }, status: :not_modified
     end
   end
 
 private
 
   def webhook_auth_scope
-    'notify-webhook'
+    "notify-webhook"
   end
 
   def webhook_token?
@@ -27,16 +27,16 @@ private
   end
 
   def bearer_token
-    request.authorization.to_s.split(' ', 2).last.to_s
+    request.authorization.to_s.split(" ", 2).last.to_s
   end
 
   # @return [User, nil]
   def recipient
-    User.find_by(email: payload['to'])
+    User.find_by(email: payload["to"])
   end
 
   # @return [MailEvent, nil]
   def mail_event
-    recipient.mail_events.where(template: payload['template_id'], callback: nil).last
+    recipient.mail_events.where(template: payload["template_id"], callback: nil).last
   end
 end

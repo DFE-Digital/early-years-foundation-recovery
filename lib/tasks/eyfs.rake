@@ -2,9 +2,9 @@
 #
 namespace :eyfs do
   # curl -H "BOT: #{ENV['BOT_TOKEN']}" http://localhost:3000/audit
-  desc 'Generate secure bot user'
+  desc "Generate secure bot user"
   task bot: :environment do
-    bot_token = ENV.fetch('BOT_TOKEN', SecureRandom.hex(12))
+    bot_token = ENV.fetch("BOT_TOKEN", SecureRandom.hex(12))
 
     unless User.find_by(email: "#{bot_token}@example.com")
       User.create!(
@@ -12,13 +12,13 @@ namespace :eyfs do
         password: Rails.configuration.user_password,
         confirmed_at: Time.zone.now,
         terms_and_conditions_agreed_at: Time.zone.now,
-        first_name: 'Bot',
-        last_name: 'User',
-        setting_type_id: 'other',
-        setting_type_other: 'Childminder',
-        local_authority: 'Lewisham',
-        role_type: 'other',
-        role_type_other: 'Childminder',
+        first_name: "Bot",
+        last_name: "User",
+        setting_type_id: "other",
+        setting_type_other: "Childminder",
+        local_authority: "Lewisham",
+        role_type: "other",
+        role_type_other: "Childminder",
         registration_complete: true,
         display_whats_new: false,
       )
@@ -34,7 +34,7 @@ namespace :eyfs do
     #   $ rake 'eyfs:jobs:dashboard[upload]'
     #   $ rake eyfs:jobs:dashboard
     #
-    desc 'Update dashboard data sources (optional upload)'
+    desc "Update dashboard data sources (optional upload)"
     task :dashboard, [:upload] => :environment do |_task, upload: false|
       DashboardJob.enqueue(upload: upload.present?)
     end
@@ -70,12 +70,12 @@ namespace :eyfs do
   end
 
   # FIXME: not suitable for running on a deployment outside a worker job
-  desc 'Fake completed course for an existing user'
+  desc "Fake completed course for an existing user"
   task :state, [:email] => :environment do |_task, args|
-    require 'content_seed'
+    require "content_seed"
 
-    email = args[:email] || ENV['STATE_USER_EMAIL']
-    raise ArgumentError, 'Provide a user email as eyfs:state[email] or STATE_USER_EMAIL' if email.blank?
+    email = args[:email] || ENV["STATE_USER_EMAIL"]
+    raise ArgumentError, "Provide a user email as eyfs:state[email] or STATE_USER_EMAIL" if email.blank?
 
     user = User.find_by!(email: email)
 
@@ -85,7 +85,7 @@ namespace :eyfs do
   end
 
   namespace :dashboard do
-    desc 'Summarise the dashboard datasets'
+    desc "Summarise the dashboard datasets"
     task summary: :environment do |_task, _args|
       Dashboard::DATA_SOURCES.map do |source|
         name = source[:model]

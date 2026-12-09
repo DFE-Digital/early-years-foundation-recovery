@@ -10,7 +10,7 @@ module Training
                   :section_bar,
                   :assessment
 
-    layout 'hero'
+    layout "hero"
 
     def show
       # Self-heal attempts whose final submission was lost or blocked
@@ -26,7 +26,7 @@ module Training
 
     # @return [Boolean] pass not yet recorded
     def assessment_pass_untracked?
-      untracked?('summative_assessment_complete',
+      untracked?("summative_assessment_complete",
                  training_module_id: mod.name,
                  success: true)
     end
@@ -36,8 +36,8 @@ module Training
     def track_events
       return unless assessment.graded? && assessment.attempted? && assessment_pass_untracked?
 
-      track('summative_assessment_complete',
-            type: 'summative_assessment',
+      track("summative_assessment_complete",
+            type: "summative_assessment",
             uid: content.id,
             mod_uid: mod.id,
             score: assessment.score,

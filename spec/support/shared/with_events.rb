@@ -1,4 +1,4 @@
-RSpec.shared_context 'with events' do
+RSpec.shared_context "with events" do
   let(:user) { create(:user, :registered) }
   let(:user_one) { create(:user, :registered) }
   let(:user_two) { create(:user, :registered) }
@@ -17,12 +17,12 @@ RSpec.shared_context 'with events' do
     progress.visited_pages ||= {}
 
     case name
-    when 'module_start'
+    when "module_start"
       progress.started_at ||= time
-    when 'module_complete'
+    when "module_complete"
       progress.started_at ||= time
       progress.completed_at ||= time
-    when 'module_content_page', 'page_view'
+    when "module_content_page", "page_view"
       progress.started_at ||= time
       progress.visited_pages[id] ||= time&.iso8601 if id.present?
       progress.last_page = id if id.present?

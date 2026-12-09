@@ -6,12 +6,12 @@ module DataAnalysis
       # @return [Array<String>]
       def column_names
         [
-          'Month',
-          'Module',
-          'Pass Percentage',
-          'Pass Count',
-          'Fail Percentage',
-          'Fail Count',
+          "Month",
+          "Module",
+          "Pass Percentage",
+          "Pass Count",
+          "Fail Percentage",
+          "Fail Count",
         ]
       end
 
@@ -31,7 +31,7 @@ module DataAnalysis
       # @return [Hash]
       def assessments_by_month
         Assessment.complete.group_by do |assessment|
-          assessment.completed_at.strftime('%B %Y')
+          assessment.completed_at.strftime("%B %Y")
         end
       end
 

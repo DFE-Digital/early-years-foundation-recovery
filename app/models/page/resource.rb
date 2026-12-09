@@ -8,7 +8,7 @@ class Page::Resource < ContentfulModel::Base
 
   # @return [String]
   def self.content_type_id
-    'resource'
+    "resource"
   end
 
   # @param name [String]

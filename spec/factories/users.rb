@@ -17,11 +17,11 @@ FactoryBot.define do
 
     trait :registered do
       named
-      setting_type_id { 'other' }
+      setting_type_id { "other" }
       setting_type { nil }
-      setting_type_other { 'DfE' }
-      role_type { 'other' }
-      role_type_other { 'Developer' }
+      setting_type_other { "DfE" }
+      role_type { "other" }
+      role_type_other { "Developer" }
       local_authority { nil }
       training_emails { true }
       registration_complete { true }
@@ -29,33 +29,33 @@ FactoryBot.define do
 
     trait :closed do
       registered
-      closed_at { '2024-01-08 10:23:40' }
-      closed_reason { 'other' }
-      closed_reason_custom { 'I did not find the training useful' }
+      closed_at { "2024-01-08 10:23:40" }
+      closed_reason { "other" }
+      closed_reason_custom { "I did not find the training useful" }
     end
 
     # Personas -----------------------------------------------------------------
 
     trait :agency_childminder do
       registered
-      setting_type_id { 'childminder_agency' }
-      setting_type { 'Childminder as part of an agency' }
+      setting_type_id { "childminder_agency" }
+      setting_type { "Childminder as part of an agency" }
       setting_type_other { nil }
-      role_type { 'Childminder' }
+      role_type { "Childminder" }
       role_type_other { nil }
-      early_years_experience { '6-9' }
-      local_authority { 'Hertfordshire' }
+      early_years_experience { "6-9" }
+      local_authority { "Hertfordshire" }
     end
 
     trait :independent_childminder do
       registered
-      setting_type_id { 'childminder_independent' }
-      setting_type { 'Independent childminder' }
+      setting_type_id { "childminder_independent" }
+      setting_type { "Independent childminder" }
       setting_type_other { nil }
-      role_type { 'Childminder' }
+      role_type { "Childminder" }
       role_type_other { nil }
-      early_years_experience { '0-2' }
-      local_authority { 'Leeds' }
+      early_years_experience { "0-2" }
+      local_authority { "Leeds" }
     end
 
     trait :team_member do

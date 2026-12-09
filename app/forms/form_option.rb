@@ -9,11 +9,11 @@ class FormOption
 
   # @!attribute [r] field
   #   @return [Symbol]
-  param :field, Dry::Types['strict.symbol'], reader: :private
+  param :field, Dry::Types["strict.symbol"], reader: :private
 
   # @!attribute [r] choice
   #   @return [Boolean]
-  option :choice, Dry::Types['strict.bool'], default: -> { true }, reader: :private
+  option :choice, Dry::Types["strict.bool"], default: -> { true }, reader: :private
 
   # @param field [Symbol]
   # @return [Array<FormOption>]

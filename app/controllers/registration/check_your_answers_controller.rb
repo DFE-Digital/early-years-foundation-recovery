@@ -6,7 +6,7 @@ module Registration
     end
 
     def update
-      track('user_check_your_answers', success: true)
+      track("user_check_your_answers", success: true)
 
       if current_user.registration_complete?
         redirect_to user_path, notice: helpers.m(:details_updated)

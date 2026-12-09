@@ -1,7 +1,7 @@
 class Users::SessionsController < Devise::SessionsController
-  layout 'hero'
+  layout "hero"
 
   def new
-    render 'gov_one'
+    render "gov_one"
   end
 end

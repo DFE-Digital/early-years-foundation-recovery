@@ -6,9 +6,9 @@ module DataAnalysis
       # @return [Array<String>]
       def column_names
         [
-          'Module Name',
-          'Completed Count',
-          'Completed Percentage',
+          "Module Name",
+          "Completed Count",
+          "Completed Percentage",
         ]
       end
 

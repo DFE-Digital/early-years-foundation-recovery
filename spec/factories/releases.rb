@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :release do
-    name { 'alpha' }
+    name { "alpha" }
     time { Time.zone.now }
   end
 end

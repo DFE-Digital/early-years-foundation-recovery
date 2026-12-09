@@ -30,7 +30,7 @@ class PreviousPageDecorator
 
   # @return [String]
   def style
-    content_section? ? 'section-intro-previous-button' : 'govuk-button--secondary'
+    content_section? ? "section-intro-previous-button" : "govuk-button--secondary"
   end
 
   # @see [Pagination]
@@ -70,7 +70,7 @@ private
 
   # @return [Boolean]
   def skip_pre_confidence_section?
-    content.submodule_intro? && !answered?(previous_item) && previous_item.pre_confidence_question? && ENV['DISABLE_PRE_CONFIDENCE_CHECK'] == 'false'
+    content.submodule_intro? && !answered?(previous_item) && previous_item.pre_confidence_question? && ENV["DISABLE_PRE_CONFIDENCE_CHECK"] == "false"
   end
 
   # @return [Training::Page, Training::Question, Training::Video]
@@ -80,7 +80,7 @@ private
 
   # @return [Training::Page, Training::Question, Training::Video]
   def previous_item
-    if ENV['DISABLE_PRE_CONFIDENCE_CHECK'] == 'true' && content.name == mod.content_start.name
+    if ENV["DISABLE_PRE_CONFIDENCE_CHECK"] == "true" && content.name == mod.content_start.name
       # Ensure correct page is shown in this scenario when previous button is clicked
       mod.interruption_page
     else

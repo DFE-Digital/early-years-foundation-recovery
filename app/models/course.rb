@@ -10,17 +10,17 @@ class Course < ContentfulModel::Base
 
   # @return [String]
   def self.content_type_id
-    'course'
+    "course"
   end
 
   # @return [Course]
   def self.config
-    fetch_or_store(to_key('course')) { first }
+    fetch_or_store(to_key("course")) { first }
   end
 
   # @return [String] mod.name
   def name
-    'course'
+    "course"
   end
 
   # @return [Array] mod.content_sections

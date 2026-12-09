@@ -6,7 +6,7 @@ module Registration
       form.early_years_experience = user_params[:early_years_experience]
 
       if form.save
-        track('user_early_years_experience_change', success: true)
+        track("user_early_years_experience_change", success: true)
         if reviewing?
           redirect_to resume_registration_path
         elsif current_user.registration_complete?
@@ -15,7 +15,7 @@ module Registration
           redirect_to edit_registration_training_emails_path
         end
       else
-        track('user_early_years_experience_change', success: false)
+        track("user_early_years_experience_change", success: false)
         render :edit, status: :unprocessable_content
       end
     end

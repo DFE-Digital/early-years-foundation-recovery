@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe FormBuilder do
   let(:assigns) { {} }
@@ -9,29 +9,29 @@ RSpec.describe FormBuilder do
   let(:object_name) { :user }
   let(:builder) { described_class.new(object_name, object, helper, {}) }
 
-  describe '#select_trainee_setting' do
+  describe "#select_trainee_setting" do
     subject(:output) { builder.select_trainee_setting }
 
-    it 'element' do
+    it "element" do
       expect(output).to include '<div class="govuk-form-group"'
       expect(output).to include 'name="user[setting_type_id]"'
     end
 
-    it 'accessible label' do
-      expect(output).to include 'Setting type'
+    it "accessible label" do
+      expect(output).to include "Setting type"
     end
 
-    it 'auto complete' do
-      expect(output).to include 'No setting found'
+    it "auto complete" do
+      expect(output).to include "No setting found"
     end
 
-    it 'hint' do
-      expect(output).to include 'Search and select the most relevant setting'
+    it "hint" do
+      expect(output).to include "Search and select the most relevant setting"
     end
 
-    it 'options' do
-      options = YAML.load_file Rails.root.join('data/setting-type.yml')
-      expect(output).to include(*options.map { |s| s['name'] })
+    it "options" do
+      options = YAML.load_file Rails.root.join("data/setting-type.yml")
+      expect(output).to include(*options.map { |s| s["name"] })
     end
   end
 end

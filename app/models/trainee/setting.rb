@@ -1,4 +1,4 @@
-require 'ostruct'
+require "ostruct"
 
 module Trainee
   class Setting < ContentfulModel::Base
@@ -11,7 +11,7 @@ module Trainee
 
     # @return [String]
     def self.content_type_id
-      'userSetting'
+      "userSetting"
     end
 
     # @return [Array<Trainee::Setting>]
@@ -28,7 +28,7 @@ module Trainee
 
     # @return [Trainee::Setting, OpenStruct]
     def self.by_name(name)
-      return OpenStruct.new(local_authority?: true, has_role?: true) if name.eql?('other')
+      return OpenStruct.new(local_authority?: true, has_role?: true) if name.eql?("other")
 
       fetch_or_store to_key(name) do
         find_by(name: name).first
@@ -52,13 +52,13 @@ module Trainee
     def self.valid_types
       return [] if Rails.application.config.contentful_space.nil?
 
-      active.map(&:name).push('other')
+      active.map(&:name).push("other")
     end
 
     # @param name [String]
     # @return [Boolean]
     def self.allowed_name?(name)
-      return true if name.eql?('other')
+      return true if name.eql?("other")
 
       all.any? { |setting| setting.name == name }
     end
@@ -70,7 +70,7 @@ module Trainee
 
     # @return [Boolean] childminder, other
     def has_role?
-      role_type != 'none'
+      role_type != "none"
     end
 
     # @return [Boolean]

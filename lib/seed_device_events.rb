@@ -2,7 +2,7 @@
 # Usage:
 #   rails runner lib/seed_device_events.rb
 
-require 'ostruct'
+require "ostruct"
 
 class SeedDeviceEvents
   DEVICE_TYPES = %w[Desktop Mobile Tablet].freeze
@@ -53,9 +53,9 @@ private
 
   def fallback_modules
     [
-      OpenStruct.new(name: 'alpha'),
-      OpenStruct.new(name: 'bravo'),
-      OpenStruct.new(name: 'charlie'),
+      OpenStruct.new(name: "alpha"),
+      OpenStruct.new(name: "bravo"),
+      OpenStruct.new(name: "charlie"),
     ]
   end
 
@@ -63,11 +63,11 @@ private
     @modules.each do |mod|
       puts "\nModule: #{mod.name}"
 
-      create_device_cohort(mod, 'Desktop', completers: 15, non_completers: 3)
+      create_device_cohort(mod, "Desktop", completers: 15, non_completers: 3)
 
-      create_device_cohort(mod, 'Mobile', completers: 8, non_completers: 5)
+      create_device_cohort(mod, "Mobile", completers: 8, non_completers: 5)
 
-      create_device_cohort(mod, 'Tablet', completers: 6, non_completers: 2)
+      create_device_cohort(mod, "Tablet", completers: 6, non_completers: 2)
     end
   end
 
@@ -98,7 +98,7 @@ private
     create_event(
       user: user,
       visit: visit,
-      name: 'module_start',
+      name: "module_start",
       module_name: mod.name,
       time: start_time,
     )
@@ -106,7 +106,7 @@ private
     create_event(
       user: user,
       visit: visit,
-      name: 'module_complete',
+      name: "module_complete",
       module_name: mod.name,
       time: complete_time,
     )
@@ -118,7 +118,7 @@ private
     create_event(
       user: user,
       visit: visit,
-      name: 'module_start',
+      name: "module_start",
       module_name: mod.name,
       time: random_past_time,
     )
@@ -127,8 +127,8 @@ private
   def create_user(email_suffix)
     user = User.create!(
       email: "test_#{email_suffix}@example.gov.uk",
-      password: 'Password123!',
-      password_confirmation: 'Password123!',
+      password: "Password123!",
+      password_confirmation: "Password123!",
       terms_and_conditions_agreed_at: Time.zone.now,
     )
     @users_created += 1
@@ -162,13 +162,13 @@ private
     # Mobile users simulated to be faster
     # Desktop users have more varied patterns
     case device_type
-    when 'Mobile'
+    when "Mobile"
       rand < 0.6 ? DURATION_PATTERNS[:ten_twenty] : DURATION_PATTERNS[:moderate]
-    when 'Desktop'
+    when "Desktop"
       patterns = %i[ten_twenty twenty_thirty_five thirty_five_sixty sixty_ninety]
       weights = [0.15, 0.40, 0.35, 0.10]
       DURATION_PATTERNS[weighted_sample(patterns, weights)]
-    when 'Tablet'
+    when "Tablet"
       rand < 0.5 ? DURATION_PATTERNS[:twenty_thirty_five] : DURATION_PATTERNS[:thirty_five_sixty]
     end
   end
@@ -194,7 +194,7 @@ private
     Event.where("user_id IN (SELECT id FROM users WHERE email LIKE 'test_%@example.gov.uk')").delete_all
     Visit.where("user_id IN (SELECT id FROM users WHERE email LIKE 'test_%@example.gov.uk')").delete_all
     User.where("email LIKE 'test_%@example.gov.uk'").delete_all
-    puts '   Existing test data cleared'
+    puts "   Existing test data cleared"
   end
 end
 

@@ -1,5 +1,5 @@
 # :nocov:
-require 'seed_contentful'
+require "seed_contentful"
 
 class SeedSnippets < SeedContentful
   # @return [String]
@@ -26,7 +26,7 @@ private
   # @param resource [Contentful::Management::DynamicEntry]
   # @return [String]
   def log_resource(resource)
-    timestamp = resource.published_at&.strftime('%F %T')
+    timestamp = resource.published_at&.strftime("%F %T")
 
     log "'#{resource.name}' published @ '#{timestamp}'"
   end
@@ -34,19 +34,19 @@ private
   # @param params [Hash]
   # @return [Contentful::Management::DynamicEntry[resource]]
   def create_resource(params)
-    content_types.find('resource').entries.create(params)
+    content_types.find("resource").entries.create(params)
   end
 
   # @return [Array<Hash>]
   def locales
     to_params(data).map do |name, body|
-      { name: name.join('.'), body: body }
+      { name: name.join("."), body: body }
     end
   end
 
   # @return [Hash]
   def data
-    YAML.load_file('config/locales/en.yml')['en'] # custom only
+    YAML.load_file("config/locales/en.yml")["en"] # custom only
   end
 
   # @return [Array<Array>]

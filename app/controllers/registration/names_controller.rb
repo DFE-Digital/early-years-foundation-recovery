@@ -7,7 +7,7 @@ module Registration
       form.last_name = user_params[:last_name]
 
       if form.save
-        track('user_name_change', success: true)
+        track("user_name_change", success: true)
         if reviewing?
           redirect_to resume_registration_path
         elsif current_user.registration_complete?
@@ -16,7 +16,7 @@ module Registration
           redirect_to edit_registration_where_you_live_path
         end
       else
-        track('user_name_change', success: false)
+        track("user_name_change", success: false)
         render :edit, status: :unprocessable_content
       end
     end

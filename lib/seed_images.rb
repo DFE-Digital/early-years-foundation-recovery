@@ -1,5 +1,5 @@
 # :nocov:
-require 'seed_contentful'
+require "seed_contentful"
 
 # Upload and publish image assets
 # @see https://github.com/contentful/contentful-management.rb#assets
@@ -23,12 +23,12 @@ class SeedImages < SeedContentful
 private
 
   # @return [String]
-  IMG_HOST = 'https://eyrecovery-dev.azurewebsites.net'.freeze
+  IMG_HOST = "https://eyrecovery-dev.azurewebsites.net".freeze
 
   # @param asset [Contentful::Management::Asset]
   # @return [String]
   def log_asset(asset)
-    timestamp = asset.published_at&.strftime('%F %T')
+    timestamp = asset.published_at&.strftime("%F %T")
 
     log "'#{asset.description}' published @ '#{timestamp}'"
   end
@@ -51,7 +51,7 @@ private
   # @return [Contentful::Management::File]
   def create_file(filename)
     file = Contentful::Management::File.new
-    file.content_type = 'image/jpeg'
+    file.content_type = "image/jpeg"
     file.file_name = filename
     file.properties[:upload] = ApplicationController.helpers.image_url(filename, host: IMG_HOST)
     file
@@ -59,7 +59,7 @@ private
 
   # @return [Array<String>] ~200
   def image_files
-    Dir[Rails.root.join('app/assets/images/*')]
+    Dir[Rails.root.join("app/assets/images/*")]
   end
 
   # @return [Integer]

@@ -9,7 +9,7 @@ module Trainee
 
     # @return [Array<Hash>]
     def self.data
-      YAML.load_file Rails.root.join('data/local-authority.yml')
+      YAML.load_file Rails.root.join("data/local-authority.yml")
     end
   end
 end

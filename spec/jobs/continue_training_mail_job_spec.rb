@@ -1,7 +1,7 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe ContinueTrainingMailJob do
-  include_context 'with progress'
+  include_context "with progress"
 
   let(:user) { create(:user, :registered, confirmed_at: 7.days.ago) }
 
@@ -27,25 +27,25 @@ RSpec.describe ContinueTrainingMailJob do
   before do
     create :visit,
            id: 9,
-           visitor_token: '345',
+           visitor_token: "345",
            user_id: user.id,
            started_at: 7.days.ago
 
     create :visit,
            id: 7,
-           visitor_token: '123',
+           visitor_token: "123",
            user_id: user_two.id,
            started_at: 7.days.ago
 
     create :visit,
            id: 8,
-           visitor_token: '234',
+           visitor_token: "234",
            user_id: user_two.id,
            started_at: 2.days.ago
 
     create :visit,
            id: 10,
-           visitor_token: '456',
+           visitor_token: "456",
            user_id: user_three.id,
            started_at: 2.weeks.ago
 
@@ -55,7 +55,7 @@ RSpec.describe ContinueTrainingMailJob do
     travel_back
   end
 
-  it_behaves_like 'an email prompt', nil, Training::Module.by_name(:alpha) do
+  it_behaves_like "an email prompt", nil, Training::Module.by_name(:alpha) do
     let(:recipient_args) { [Training::Module.by_name(:alpha).id] }
   end
 end

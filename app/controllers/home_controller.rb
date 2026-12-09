@@ -1,13 +1,13 @@
 class HomeController < ApplicationController
   before_action :authenticate_audit_bot!, only: %i[audit]
 
-  layout 'hero'
+  layout "hero"
 
   def index
-    track('home_page')
+    track("home_page")
     @public_modules = Training::Module.live
     @public_modules.each do |mod|
-      custom_desc = I18n.t("training_module_custom_descriptions.#{mod.name}.description", default: '')
+      custom_desc = I18n.t("training_module_custom_descriptions.#{mod.name}.description", default: "")
 
       # override the description method for this instance
       mod.define_singleton_method(:description) { custom_desc }
@@ -16,10 +16,10 @@ class HomeController < ApplicationController
   end
 
   def show
-    render json: { status: 'HEALTHY' }, status: :ok
+    render json: { status: "HEALTHY" }, status: :ok
   end
 
   def audit
-    render plain: 'BOT ACCESS GRANTED', status: :ok
+    render plain: "BOT ACCESS GRANTED", status: :ok
   end
 end

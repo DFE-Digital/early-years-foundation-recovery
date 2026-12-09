@@ -10,7 +10,7 @@ module Training
                   :section_bar,
                   :current_user_response
 
-    layout 'hero'
+    layout "hero"
 
     def update
       if content.summative_question?
@@ -31,14 +31,14 @@ module Training
           new_nonce = SecureRandom.uuid
           session[:form_nonce] = new_nonce
           @submission_nonce = new_nonce
-          render 'training/questions/show', status: :unprocessable_entity
+          render "training/questions/show", status: :unprocessable_entity
         end
       elsif save_response!
         # Formative and other questions: no nonce logic
         track_question_answer
         redirect
       else
-        render 'training/questions/show', status: :unprocessable_entity
+        render "training/questions/show", status: :unprocessable_entity
       end
     end
 
@@ -63,7 +63,7 @@ module Training
 
     # @return [Event] Update action
     def track_question_answer
-      track('questionnaire_answer',
+      track("questionnaire_answer",
             uid: content.id,
             mod_uid: mod.id,
             type: content.page_type,
