@@ -410,10 +410,10 @@ RSpec.describe User, type: :model do
         expect(recipients).not_to include(user)
       end
 
-      it 'includes users with no email preference set' do
+      it 'does not include users with no email preference set' do
         user.update!(training_emails: nil)
 
-        expect(recipients).to include(user)
+        expect(recipients).not_to include(user)
       end
 
       it 'excludes users who opted out' do
@@ -723,6 +723,122 @@ RSpec.describe User, type: :model do
       it 'preserves the failed attempt for the retake link and result state' do
         expect(user.current_assessment('alpha')).to eq failed_attempt
         expect { response }.to change(user.assessments, :count).by(1)
+      end
+    end
+  end
+
+  describe '#training_emails' do
+    context 'when registration is complete' do
+      let(:user) { create :user, :registered, training_emails: training_emails }
+
+      context 'and training_emails is nil' do
+        let(:training_emails) { nil }
+
+        it 'returns false' do
+          expect(user.training_emails).to be false
+        end
+      end
+
+      context 'and training_emails is true' do
+        let(:training_emails) { true }
+
+        it 'returns true' do
+          expect(user.training_emails).to be true
+        end
+      end
+
+      context 'and training_emails is false' do
+        let(:training_emails) { false }
+
+        it 'returns false' do
+          expect(user.training_emails).to be false
+        end
+      end
+    end
+
+    context 'when registration is not complete' do
+      let(:user) { create :user, :named, training_emails: training_emails }
+
+      context 'and training_emails is nil' do
+        let(:training_emails) { nil }
+
+        it 'returns nil' do
+          expect(user.training_emails).to be_nil
+        end
+      end
+
+      context 'and training_emails is true' do
+        let(:training_emails) { true }
+
+        it 'returns true' do
+          expect(user.training_emails).to be true
+        end
+      end
+
+      context 'and training_emails is false' do
+        let(:training_emails) { false }
+
+        it 'returns false' do
+          expect(user.training_emails).to be false
+        end
+      end
+    end
+  end
+
+  describe '#email_preferences_complete?' do
+    context 'when registration is complete' do
+      let(:user) { create :user, :registered, training_emails: training_emails }
+
+      context 'and training_emails is nil' do
+        let(:training_emails) { nil }
+
+        it 'returns false' do
+          expect(user.email_preferences_complete?).to be false
+        end
+      end
+
+      context 'and training_emails is true' do
+        let(:training_emails) { true }
+
+        it 'returns true' do
+          expect(user.email_preferences_complete?).to be true
+        end
+      end
+
+      context 'and training_emails is false' do
+        let(:training_emails) { false }
+
+        it 'returns false' do
+          expect(user.email_preferences_complete?).to be true
+        end
+      end
+    end
+
+    context 'when registration is not complete' do
+      let(:user) { create :user, :named, training_emails: training_emails }
+
+      context 'and training_emails is nil' do
+        let(:training_emails) { nil }
+
+        it 'returns false' do
+          expect(user.email_preferences_complete?).to be false
+        end
+      end
+
+      context 'and training_emails is true' do
+        let(:training_emails) { true }
+
+        it 'returns true' do
+          expect(user.email_preferences_complete?).to be true
+        end
+      end
+
+      context 'and training_emails is false' do
+        let(:training_emails) { false }
+
+        it 'returns true' do
+          expect(user.email_preferences_complete?).to be true
+        end
       end
     end
   end
