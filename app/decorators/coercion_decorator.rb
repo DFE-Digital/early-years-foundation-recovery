@@ -13,7 +13,7 @@ private
   def format_value(key, value)
     if value.is_a?(Time) || value.is_a?(DateTime)
       as_strftime(value)
-    elsif key.to_s.ends_with?('percentage')
+    elsif key.to_s.ends_with?("percentage")
       as_percentage(value)
     else
       value
@@ -29,6 +29,6 @@ private
   # @param value [Time, DateTime]
   # @return [String]
   def as_strftime(value)
-    value.strftime('%Y-%m-%d %H:%M:%S')
+    value.strftime("%Y-%m-%d %H:%M:%S")
   end
 end

@@ -1,15 +1,15 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::UserLastInteraction do
   let(:headers) do
     [
-      'User ID',
-      'Registration Complete',
-      'Last Interaction At',
+      "User ID",
+      "Registration Complete",
+      "Last Interaction At",
     ]
   end
 
-  let(:now) { Time.zone.parse('2024-01-01 12:00') }
+  let(:now) { Time.zone.parse("2024-01-01 12:00") }
 
   let!(:user_recent) { create :user, :registered }
   let!(:user_old) { create :user, :registered }
@@ -37,5 +37,5 @@ RSpec.describe DataAnalysis::UserLastInteraction do
     travel_back
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

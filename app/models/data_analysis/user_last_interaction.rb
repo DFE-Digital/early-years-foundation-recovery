@@ -8,9 +8,9 @@ module DataAnalysis
       # @return [Array<String>]
       def column_names
         [
-          'User ID',
-          'Registration Complete',
-          'Last Interaction At',
+          "User ID",
+          "Registration Complete",
+          "Last Interaction At",
         ]
       end
 
@@ -23,10 +23,10 @@ module DataAnalysis
                                    .group(:user_id)
                                    .maximum(:created_at)
 
-        latest_assessments = Assessment.where('COALESCE(completed_at, started_at) >= ?', cutoff)
+        latest_assessments = Assessment.where("COALESCE(completed_at, started_at) >= ?", cutoff)
                                        .where.not(user_id: nil)
                                        .group(:user_id)
-                                       .maximum('COALESCE(completed_at, started_at)')
+                                       .maximum("COALESCE(completed_at, started_at)")
 
         latest_notes = Note.where(updated_at: cutoff..)
                            .where.not(user_id: nil)

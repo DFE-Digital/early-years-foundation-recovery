@@ -24,6 +24,6 @@ class ErrorsController < ApplicationController
 private
 
   def log_error
-    track('error_page')
+    track("error_page")
   end
 end

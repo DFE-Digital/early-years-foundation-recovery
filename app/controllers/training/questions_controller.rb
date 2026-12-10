@@ -23,7 +23,7 @@ module Training
                   :section_bar,
                   :current_user_response
 
-    layout 'hero'
+    layout "hero"
 
     def show
       # Only generate a new nonce if not already present in the session
@@ -36,7 +36,7 @@ module Training
 
     def ensure_content_and_mod_present
       unless content.present? && mod.present?
-        render('errors/not_found', status: :not_found) and return
+        render("errors/not_found", status: :not_found) and return
       end
     end
 
@@ -44,20 +44,20 @@ module Training
     # @return [Event] Show action
     def track_events
       if track_feedback_start?
-        track('feedback_start')
+        track("feedback_start")
       elsif track_feedback_complete?
-        track('feedback_complete')
+        track("feedback_complete")
       elsif track_pre_confidence_start?
         record_pre_confidence_start
       elsif track_pre_confidence_complete?
         record_pre_confidence_complete
       elsif track_confidence_start?
-        track('confidence_check_start')
+        track("confidence_check_start")
         record_confidence_start
       elsif track_confidence_complete?
         record_confidence_complete
       elsif track_assessment_start?
-        track('summative_assessment_start')
+        track("summative_assessment_start")
       end
     end
 
@@ -98,22 +98,22 @@ module Training
 
     # @return [Boolean]
     def summative_start_untracked?
-      untracked?('summative_assessment_start', training_module_id: mod.name)
+      untracked?("summative_assessment_start", training_module_id: mod.name)
     end
 
     # @return [Boolean]
     def confidence_start_untracked?
-      untracked?('confidence_check_start', training_module_id: mod.name)
+      untracked?("confidence_check_start", training_module_id: mod.name)
     end
 
     # @return [Boolean]
     def feedback_start_untracked?
-      untracked?('feedback_start', training_module_id: mod.name)
+      untracked?("feedback_start", training_module_id: mod.name)
     end
 
     # @return [Boolean]
     def feedback_complete_untracked?
-      untracked?('feedback_complete', training_module_id: mod.name)
+      untracked?("feedback_complete", training_module_id: mod.name)
     end
 
     # Confidence check progress tracking ----------------------------------------
@@ -130,33 +130,33 @@ module Training
 
     # @return [Boolean]
     def pre_confidence_recorded_start?
-      current_user.confidence_check_progress.where.not(started_at: nil).exists?(module_name: mod.name, check_type: 'pre')
+      current_user.confidence_check_progress.where.not(started_at: nil).exists?(module_name: mod.name, check_type: "pre")
     end
 
     # @return [Boolean]
     def pre_confidence_recorded_complete?
-      current_user.confidence_check_progress.where.not(completed_at: nil).exists?(module_name: mod.name, check_type: 'pre')
+      current_user.confidence_check_progress.where.not(completed_at: nil).exists?(module_name: mod.name, check_type: "pre")
     end
 
     # @return [Boolean]
     def confidence_recorded_complete?
-      current_user.confidence_check_progress.where.not(completed_at: nil).exists?(module_name: mod.name, check_type: 'post')
+      current_user.confidence_check_progress.where.not(completed_at: nil).exists?(module_name: mod.name, check_type: "post")
     end
 
     def record_pre_confidence_start
-      ConfidenceCheckProgress.record_start(user: current_user, module_name: mod.name, check_type: 'pre')
+      ConfidenceCheckProgress.record_start(user: current_user, module_name: mod.name, check_type: "pre")
     end
 
     def record_pre_confidence_complete
-      ConfidenceCheckProgress.record_completion(user: current_user, module_name: mod.name, check_type: 'pre')
+      ConfidenceCheckProgress.record_completion(user: current_user, module_name: mod.name, check_type: "pre")
     end
 
     def record_confidence_start
-      ConfidenceCheckProgress.record_start(user: current_user, module_name: mod.name, check_type: 'post')
+      ConfidenceCheckProgress.record_start(user: current_user, module_name: mod.name, check_type: "post")
     end
 
     def record_confidence_complete
-      ConfidenceCheckProgress.record_completion(user: current_user, module_name: mod.name, check_type: 'post')
+      ConfidenceCheckProgress.record_completion(user: current_user, module_name: mod.name, check_type: "post")
     end
   end
 end

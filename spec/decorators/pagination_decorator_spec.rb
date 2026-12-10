@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe PaginationDecorator do
   subject(:decorator) do
@@ -6,45 +6,45 @@ RSpec.describe PaginationDecorator do
   end
 
   let(:mod) { Training::Module.by_name(:alpha) }
-  let(:content) { mod.page_by_name('1-1-1') }
+  let(:content) { mod.page_by_name("1-1-1") }
 
-  it '#heading' do
-    expect(decorator.heading).to eq 'The first submodule'
+  it "#heading" do
+    expect(decorator.heading).to eq "The first submodule"
   end
 
-  it '#section_numbers' do
-    expect(decorator.section_numbers).to eq 'Section 1 of 4'
+  it "#section_numbers" do
+    expect(decorator.section_numbers).to eq "Section 1 of 4"
   end
 
-  it '#page_numbers' do
-    expect(decorator.page_numbers).to eq 'Page 2 of 7'
+  it "#page_numbers" do
+    expect(decorator.page_numbers).to eq "Page 2 of 7"
   end
 
-  it '#percentage' do
-    expect(decorator.percentage).to eq '29%'
+  it "#percentage" do
+    expect(decorator.percentage).to eq "29%"
   end
 
-  describe 'skippable questions' do
-    let(:content) { mod.page_by_name('feedback-textarea-only') }
+  describe "skippable questions" do
+    let(:content) { mod.page_by_name("feedback-textarea-only") }
 
-    context 'when answered' do
+    context "when answered" do
       before do
-        create(:response, question_name: content.name, text_input: 'text input')
+        create(:response, question_name: content.name, text_input: "text input")
       end
 
-      it '#page_numbers' do
-        expect(decorator.page_numbers).to eq 'Page 3 of 9'
+      it "#page_numbers" do
+        expect(decorator.page_numbers).to eq "Page 3 of 9"
       end
     end
 
-    context 'when unanswered' do
-      it '#page_numbers' do
-        expect(decorator.page_numbers).to eq 'Page 3 of 9'
+    context "when unanswered" do
+      it "#page_numbers" do
+        expect(decorator.page_numbers).to eq "Page 3 of 9"
       end
     end
   end
 
-  context 'when handling pre-confidence pages' do
+  context "when handling pre-confidence pages" do
     let(:pre_confidence_intro) do
       obj = Training::Page.allocate
       allow(obj).to receive_messages(
@@ -94,12 +94,12 @@ RSpec.describe PaginationDecorator do
       allow(normal_page).to receive_messages(parent: mod, section_content: [pre_confidence_intro, pre_confidence_question, normal_page])
     end
 
-    it 'skips pre-confidence pages in section_numbers' do
+    it "skips pre-confidence pages in section_numbers" do
       decorator = described_class.new(normal_page)
-      expect(decorator.section_numbers).to eq 'Section 1 of 1'
+      expect(decorator.section_numbers).to eq "Section 1 of 1"
     end
 
-    it 'skips pre-confidence intro pages in section_numbers' do
+    it "skips pre-confidence intro pages in section_numbers" do
       decorator = described_class.new(pre_confidence_intro)
       expect(decorator.section_numbers).to be_nil
     end

@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require 'active_support/logger'
-require 'active_support/isolated_execution_state'
-require_relative 'opentelemetry_configuration'
-require_relative 'telemetry_sanitizer'
+require "active_support/logger"
+require "active_support/isolated_execution_state"
+require_relative "opentelemetry_configuration"
+require_relative "telemetry_sanitizer"
 
 class TelemetryLogger < ActiveSupport::Logger
   SEVERITY_NUMBERS = {
@@ -26,7 +26,7 @@ class TelemetryLogger < ActiveSupport::Logger
     message = block_given? ? yield : progname if message.nil?
     timestamp = Time.now # rubocop:disable Rails/TimeZone
     begin
-      body = formatter.call(Logger::SEV_LABEL[severity] || 'ANY', timestamp, progname, message)
+      body = formatter.call(Logger::SEV_LABEL[severity] || "ANY", timestamp, progname, message)
       otel_logger = OpenTelemetryConfiguration.logger
       unless otel_logger
         OpenTelemetryConfiguration.configure_logging!
@@ -35,7 +35,7 @@ class TelemetryLogger < ActiveSupport::Logger
       otel_logger&.on_emit(
         timestamp: timestamp,
         severity_number: SEVERITY_NUMBERS.fetch(severity, 0),
-        severity_text: Logger::SEV_LABEL[severity] || 'ANY',
+        severity_text: Logger::SEV_LABEL[severity] || "ANY",
         body: TelemetrySanitizer.sanitize(body),
       )
     rescue StandardError

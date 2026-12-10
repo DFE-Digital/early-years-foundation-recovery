@@ -5,6 +5,6 @@ RSpec::Matchers.define :be_successful do
   end
 
   description do
-    'to render and return http status success.'
+    "to render and return http status success."
   end
 end

@@ -27,7 +27,7 @@ class User < ApplicationRecord
 
   # @return [String]
   def self.random_password
-    special_characters = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+']
+    special_characters = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", "=", "+"]
     SecureRandom.alphanumeric(5).upcase + SecureRandom.alphanumeric(5).downcase + special_characters.sample(3).join + SecureRandom.hex(5)
   end
 
@@ -79,7 +79,7 @@ class User < ApplicationRecord
   has_many :notes
   has_many :user_module_progress
   has_many :confidence_check_progress
-  has_many :feedback_responses, -> { where(question_type: 'feedback') }, class_name: 'Response'
+  has_many :feedback_responses, -> { where(question_type: "feedback") }, class_name: "Response"
 
   scope :gov_one, -> { where.not(gov_one_id: nil) }
 
@@ -87,7 +87,7 @@ class User < ApplicationRecord
   scope :with_feedback, -> { joins(:responses).merge(Response.feedback) }
 
   # confidence
-  scope :leader_or_manager_only, -> { where(role_type: 'Manager or team leader') }
+  scope :leader_or_manager_only, -> { where(role_type: "Manager or team leader") }
   scope :with_confidence_score, -> { joins(:responses).merge(Response.confidence) }
 
   # account status
@@ -142,7 +142,7 @@ class User < ApplicationRecord
   scope :with_module_progress, -> { joins(:user_module_progress) }
   scope :with_started_modules, -> { with_module_progress.merge(UserModuleProgress.started) }
   scope :with_completed_modules, -> { with_module_progress.merge(UserModuleProgress.completed) }
-  scope :completed_available_modules, -> { with_completed_modules.group('users.id').having('count(user_module_progress.id) = ?', ModuleRelease.count) }
+  scope :completed_available_modules, -> { with_completed_modules.group("users.id").having("count(user_module_progress.id) = ?", ModuleRelease.count) }
   scope :started_training, -> { with_started_modules.distinct }
   scope :with_module_start_events, -> { with_events.merge(Event.module_start) }
   scope :not_started_training, -> { where.not(id: with_started_modules).where.not(id: with_module_start_events) }
@@ -166,8 +166,14 @@ class User < ApplicationRecord
   scope :last_visit_1_week_ago, -> { where(id: week_old_visits).where.not(id: visits_within_week) }
 
   # emails
-  scope :training_email_recipients, -> { order(:id).where(training_emails: [true, nil]).distinct }
-  scope :complete_registration_mail_job_recipients, -> { training_email_recipients.month_old_confirmation.registration_incomplete.distinct }
+  scope :training_email_recipients, -> { order(:id).where(training_emails: true).distinct }
+  scope :complete_registration_mail_job_recipients, lambda {
+    order(:id)
+      .where(training_emails: [true, nil])
+      .month_old_confirmation
+      .registration_incomplete
+      .distinct
+  }
   scope :start_training_mail_job_recipients, lambda {
     training_email_recipients.week_old_confirmation.registration_complete.not_started_training
       .where.not(id: with_start_training_mail_events)
@@ -237,14 +243,15 @@ class User < ApplicationRecord
   }
 
   scope :email_status, lambda { |status|
-    training_email_recipients.where('notify_callback @> ?', { notification_type: 'email', status: status }.to_json).distinct
+    where(training_emails: [true, nil])
+      .where("notify_callback @> ?", { notification_type: "email", status: status }.to_json).distinct
   }
   scope :email_delivered_days_ago, lambda { |num|
-    email_status('delivered').where("CAST(notify_callback ->> 'sent_at' AS DATE) = CURRENT_DATE - #{num.to_i}")
+    email_status("delivered").where("CAST(notify_callback ->> 'sent_at' AS DATE) = CURRENT_DATE - #{num.to_i}")
   }
   scope :email_delivered_today, -> { email_delivered_days_ago(0) }
   scope :last_email_delivered, lambda { |template_id|
-    email_status('delivered').where('notify_callback @> ?', { template_id: template_id }.to_json)
+    email_status("delivered").where("notify_callback @> ?", { template_id: template_id }.to_json)
   }
 
   # data
@@ -258,7 +265,7 @@ class User < ApplicationRecord
             if: -> { context == :close_account }
   validates :closed_reason_custom,
             presence: true,
-            if: proc { |u| u.closed_reason == 'other' }
+            if: proc { |u| u.closed_reason == "other" }
   validates :first_name, :last_name, :setting_type_id,
             presence: true,
             if: proc { |u| u.registration_complete? }
@@ -318,19 +325,81 @@ class User < ApplicationRecord
   # @return [Response]
   def response_for(content)
     if content.summative_question?
-      # creates new assessment on first summative_question
-      assessment =
-        assessments.passed.find_by(training_module: content.parent.name) ||
-        assessments.incomplete.find_by(training_module: content.parent.name) ||
-        assessments.create(training_module: content.parent.name, started_at: Time.zone.now)
+      assessment = with_lock do
+        assessments.where(training_module: content.parent.name).passed.order(:completed_at).last ||
+          open_assessment(content.parent.name) ||
+          assessments.create!(training_module: content.parent.name, started_at: Time.zone.now)
+      end
     end
 
-    responses.order('created_at DESC').find_or_initialize_by(
+    responses.order("created_at DESC").find_or_initialize_by(
       assessment_id: assessment&.id,
       training_module: content.parent.name,
       question_name: content.name,
       question_type: content.page_type,
     )
+  end
+
+  # The attempt answers are saved to and graded from.
+  # Stray empty attempts (e.g. from concurrent requests) are ignored.
+  #
+  # @param mod_name [String]
+  # @return [Assessment, nil]
+  def current_assessment(mod_name)
+    attempts = assessments.where(training_module: mod_name)
+
+    passed = attempts.passed.order(:completed_at).last
+    return passed if passed
+
+    open = open_assessment(mod_name)
+    return open if open
+
+    answered = attempts.complete
+      .joins(:responses)
+      .where(responses: { question_type: "summative" })
+      .order(:completed_at)
+      .last
+    answered || attempts.complete.order(:completed_at).last
+  end
+
+  # Prefers the incomplete attempt with the most answers. An empty attempt
+  # only counts if it started after the latest attempt was completed.
+  #
+  # @param mod_name [String]
+  # @return [Assessment, nil]
+  def open_assessment(mod_name)
+    attempts = assessments.where(training_module: mod_name)
+    incomplete = attempts.incomplete.to_a
+    return if incomplete.empty?
+
+    latest_answered_completion_at = attempts.complete
+      .joins(:responses)
+      .where(responses: { question_type: "summative" })
+      .maximum(:completed_at)
+
+    incomplete = incomplete.select do |attempt|
+      latest_answered_completion_at.nil? ||
+        (attempt.started_at.present? && attempt.started_at > latest_answered_completion_at)
+    end
+    return if incomplete.empty?
+
+    counts = responses.summative
+      .where(assessment_id: incomplete.map(&:id))
+      .distinct
+      .pluck(:assessment_id, :question_name)
+      .each_with_object(Hash.new(0)) { |(assessment_id, _question_name), totals| totals[assessment_id] += 1 }
+
+    answered = incomplete.select { |attempt| counts[attempt.id].to_i.positive? }
+    return answered.max_by { |attempt| [counts[attempt.id], attempt.started_at.to_f] } if answered.any?
+
+    last_completed_at = attempts.complete.maximum(:completed_at)
+    incomplete = incomplete.select do |attempt|
+      last_completed_at.nil? ||
+        (attempt.started_at.present? && attempt.started_at > last_completed_at)
+    end
+    return if incomplete.empty?
+
+    incomplete.max_by { |attempt| attempt.started_at.to_f }
   end
 
   # @return [Array<Training::Module>]
@@ -343,12 +412,12 @@ class User < ApplicationRecord
 
   # @return [String]
   def name
-    [first_name, last_name].compact.join(' ')
+    [first_name, last_name].compact.join(" ")
   end
 
   # @return [String]
   def email_delivery_status
-    notify_callback.to_h.symbolize_keys.fetch(:status, 'unknown')
+    notify_callback.to_h.symbolize_keys.fetch(:status, "unknown")
   end
 
   # @return [CourseProgress] course activity query interface
@@ -385,9 +454,9 @@ class User < ApplicationRecord
 
   # @return [String]
   def authority_name
-    return local_authority.presence || 'Multiple' if country.to_s.casecmp('England').zero?
+    return local_authority.presence || "Multiple" if country.to_s.casecmp("England").zero?
 
-    'Not applicable'
+    "Not applicable"
   end
 
   # @return [String]
@@ -402,7 +471,7 @@ class User < ApplicationRecord
 
   # @return [Boolean]
   def childminder?
-    setting_other? ? false : setting.role_type.eql?('childminder')
+    setting_other? ? false : setting.role_type.eql?("childminder")
   end
 
   # @return [Boolean]
@@ -434,22 +503,29 @@ class User < ApplicationRecord
 
   # @return [Boolean]
   def setting_local_authority?
-    setting_type_id == 'local_authority'
+    setting_type_id == "local_authority"
   end
 
   # @return [Boolean]
   def setting_other?
-    setting_type_id == 'other'
+    setting_type_id == "other"
   end
 
   # @return [Boolean]
   def role_other?
-    role_type == 'other'
+    role_type == "other"
   end
 
   # @return [Boolean]
   def training_emails_recipient?
     training_emails || training_emails.nil?
+  end
+
+  # @return [Boolean]
+  def training_emails
+    return false if registration_complete && self[:training_emails].nil?
+
+    self[:training_emails]
   end
 
   # @return [Boolean]
@@ -483,7 +559,7 @@ class User < ApplicationRecord
 
   # @return [Boolean]
   def email_preferences_complete?
-    !training_emails.nil?
+    !self[:training_emails].nil?
   end
 
   # @return [Hash{Symbol => Integer}]
@@ -500,11 +576,11 @@ class User < ApplicationRecord
   # @see User.find_or_create_from_gov_one
   def redact!
     update!(gov_one_id: "#{id}#{gov_one_id}",
-            first_name: 'Redacted',
-            last_name: 'User',
+            first_name: "Redacted",
+            last_name: "User",
             email: "redacted_user#{id}@example.com",
             closed_at: Time.zone.now,
-            password: 'RedactedUser12!@',
+            password: "RedactedUser12!@",
             notify_callback: nil)
 
     responses.feedback.update_all(text_input: nil)
@@ -533,7 +609,7 @@ class User < ApplicationRecord
 
   # @return [Boolean]
   def profile_updated?
-    events.any? && events.last.name.eql?('profile_page')
+    events.any? && events.last.name.eql?("profile_page")
   end
 
   # @return [Boolean]

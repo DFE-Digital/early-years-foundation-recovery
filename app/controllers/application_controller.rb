@@ -25,7 +25,7 @@ class ApplicationController < ActionController::Base
   end
 
   def terms_and_conditions_notification
-    key = 'terms_and_conditions'
+    key = "terms_and_conditions"
 
     notice = I18n.t(key, options: :flash)
     if notice.is_a?(Hash)
@@ -76,11 +76,11 @@ private
   end
 
   def maintenance_page
-    redirect_to static_path('maintenance')
+    redirect_to static_path("maintenance")
   end
 
   def set_time_zone(&block)
-    time_zone = ENV['TZ'] || Time.zone_default.name
+    time_zone = ENV["TZ"] || Time.zone_default.name
 
     if valid_time_zone?(time_zone)
       Time.use_zone(time_zone, &block)

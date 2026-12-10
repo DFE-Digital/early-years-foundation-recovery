@@ -7,49 +7,49 @@ class ContentIntegrity
 
   # @return [Hash{Symbol=>String}] valid as upcoming module
   MODULE_VALIDATIONS = {
-    upcoming: 'Missing upcoming text',
-    about: 'Missing about text',
-    description: 'Missing description text',
-    criteria: 'Missing criteria list',
-    outcomes: 'Missing outcomes list',
-    duration: 'Missing duration number',
-    position: 'Missing position number',
-    thumbnail: 'Missing thumbnail image',
+    upcoming: "Missing upcoming text",
+    about: "Missing about text",
+    description: "Missing description text",
+    criteria: "Missing criteria list",
+    outcomes: "Missing outcomes list",
+    duration: "Missing duration number",
+    position: "Missing position number",
+    thumbnail: "Missing thumbnail image",
   }.freeze
 
   # @return [Hash{Symbol=>String}] valid as released module
   CONTENT_VALIDATIONS = {
-    text: 'Missing text pages',
-    assessment_intro: 'Missing assessment intro page',
-    confidence_intro: 'Missing confidence intro page',
-    recap: 'Missing recap page',
-    summary_intro: 'Missing summary intro page',
-    results: 'Missing assessment results page',
+    text: "Missing text pages",
+    assessment_intro: "Missing assessment intro page",
+    confidence_intro: "Missing confidence intro page",
+    recap: "Missing recap page",
+    summary_intro: "Missing summary intro page",
+    results: "Missing assessment results page",
 
     # type and postition
-    interruption: 'First page is wrong type',
-    submodule: 'Second page is wrong type',
-    topic: 'Third page is wrong type',
-    thankyou: 'Penultimate page is wrong type',
-    certificate: 'Last page is wrong type',
+    interruption: "First page is wrong type",
+    submodule: "Second page is wrong type",
+    topic: "Third page is wrong type",
+    thankyou: "Penultimate page is wrong type",
+    certificate: "Last page is wrong type",
 
     # questions
-    formative: 'Missing formative questions',
-    feedback: 'Missing feedback questions',
-    summative: 'Insufficient summative questions',
-    confidence: 'Insufficient confidence questions',
-    pre_confidence: 'Insufficient pre_confidence questions',
-    factual: 'Factual questions have sufficient options',
+    formative: "Missing formative questions",
+    feedback: "Missing feedback questions",
+    summative: "Insufficient summative questions",
+    confidence: "Insufficient confidence questions",
+    pre_confidence: "Insufficient pre_confidence questions",
+    factual: "Factual questions have sufficient options",
   }.freeze
 
   MINIMUM_SUMMATIVE_QUESTIONS = 5
 
   # @return [nil]
   def call
-    log '---'
+    log "---"
     log "ENV: #{env}"
     log "API: #{api}"
-    log "#{module_name.upcase}: " + (valid? ? 'pass' : 'fail')
+    log "#{module_name.upcase}: " + (valid? ? "pass" : "fail")
   end
 
   # @return [Boolean]
@@ -123,30 +123,30 @@ class ContentIntegrity
 
   # @return [Boolean]
   def interruption?
-    page_by_type_position(type: 'interruption_page')
+    page_by_type_position(type: "interruption_page")
   end
 
   # @return [Boolean]
   def submodule?
-    page_by_type_position(type: 'sub_module_intro') ||
-      (pre_confidence_position? && page_by_type_position(type: 'text_page'))
+    page_by_type_position(type: "sub_module_intro") ||
+      (pre_confidence_position? && page_by_type_position(type: "text_page"))
   end
 
   # @return [Boolean]
   def topic?
-    (page_by_type_position(type: 'topic_intro') ||
-      (pre_confidence_position? && page_by_type_position(type: 'pre_confidence'))) &&
+    (page_by_type_position(type: "topic_intro") ||
+      (pre_confidence_position? && page_by_type_position(type: "pre_confidence"))) &&
       (mod.topic_count >= mod.submodule_count)
   end
 
   # @return [Boolean]
   def thankyou?
-    page_by_type_position(type: 'thankyou')
+    page_by_type_position(type: "thankyou")
   end
 
   # @return [Boolean]
   def certificate?
-    page_by_type_position(type: 'certificate')
+    page_by_type_position(type: "certificate")
   end
 
   # @return [Boolean]
@@ -181,15 +181,15 @@ class ContentIntegrity
   end
 
   def pre_confidence?
-    return true if ENV['DISABLE_PRE_CONFIDENCE_CHECK'] == 'true'
+    return true if ENV["DISABLE_PRE_CONFIDENCE_CHECK"] == "true"
     # Only require pre-confidence questions if the module actually has them
-    return true unless mod.pages.any? { |page| page.page_type == 'pre_confidence' }
+    return true unless mod.pages.any? { |page| page.page_type == "pre_confidence" }
 
     mod.pre_confidence_questions.count >= 4
   end
 
   def pre_confidence_position?
-    mod.pages.any? { |page| page.page_type == 'pre_confidence' }
+    mod.pages.any? { |page| page.page_type == "pre_confidence" }
   end
 
   # @return [Boolean]
@@ -199,27 +199,27 @@ class ContentIntegrity
 
   # @return [Boolean]
   def recap?
-    page_by_type_position(type: 'recap_page')
+    page_by_type_position(type: "recap_page")
   end
 
   # @return [Boolean]
   def summary_intro?
-    page_by_type_position(type: 'summary_intro')
+    page_by_type_position(type: "summary_intro")
   end
 
   # @return [Boolean]
   def assessment_intro?
-    page_by_type_position(type: 'assessment_intro')
+    page_by_type_position(type: "assessment_intro")
   end
 
   # @return [Boolean]
   def confidence_intro?
-    page_by_type_position(type: 'confidence_intro')
+    page_by_type_position(type: "confidence_intro")
   end
 
   # @return [Boolean]
   def results?
-    page_by_type_position(type: 'assessment_results')
+    page_by_type_position(type: "assessment_results")
   end
 
 private
@@ -231,7 +231,7 @@ private
 
   # @return [String] preview / delivery
   def api
-    ContentfulModel.use_preview_api ? 'preview' : 'delivery'
+    ContentfulModel.use_preview_api ? "preview" : "delivery"
   end
 
   # @return [String] master / staging / test
@@ -255,7 +255,7 @@ private
   def validate(validations)
     validations.to_enum.with_index.map do |(method, message), index|
       result = send "#{method}?"
-      log 'ISSUES:' if index.zero? && !result
+      log "ISSUES:" if index.zero? && !result
       log "  - #{message}" unless result
       result
     end
@@ -264,9 +264,9 @@ private
   # @param message [String]
   # @return [String, nil]
   def log(message)
-    if ENV['RAILS_LOG_TO_STDOUT'].present?
+    if ENV["RAILS_LOG_TO_STDOUT"].present?
       Rails.logger.info(message)
-    elsif ENV['VERBOSE'].present?
+    elsif ENV["VERBOSE"].present?
       puts message
     end
   end

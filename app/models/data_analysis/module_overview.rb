@@ -6,20 +6,20 @@ module DataAnalysis
       # @return [Array<String>]
       def column_names
         [
-          'Module Name',
-          'Total Users',
-          'Not Started',
-          'Started',
-          'In Progress',
-          'Completed',
-          'True/False',
-          'Module Start',
-          'Module Complete',
-          'Confidence Check Start',
-          'Confidence Check Complete',
-          'Start Assessment',
-          'Pass Assessment',
-          'Fail Assessment',
+          "Module Name",
+          "Total Users",
+          "Not Started",
+          "Started",
+          "In Progress",
+          "Completed",
+          "True/False",
+          "Module Start",
+          "Module Complete",
+          "Confidence Check Start",
+          "Confidence Check Complete",
+          "Start Assessment",
+          "Pass Assessment",
+          "Fail Assessment",
         ]
       end
 

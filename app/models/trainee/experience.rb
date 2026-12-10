@@ -10,7 +10,7 @@ module Trainee
 
     # @return [Array<Hash>]
     def self.data
-      YAML.load_file Rails.root.join('data/early-years-experience.yml')
+      YAML.load_file Rails.root.join("data/early-years-experience.yml")
     end
   end
 end

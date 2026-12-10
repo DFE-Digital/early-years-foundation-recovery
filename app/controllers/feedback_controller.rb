@@ -8,11 +8,11 @@ class FeedbackController < ApplicationController
                 :current_user_response
 
   def index
-    track('feedback_intro')
+    track("feedback_intro")
   end
 
   def show
-    if content_name.eql? 'thank-you'
+    if content_name.eql? "thank-you"
       track_feedback_complete
       render :thank_you
     end
@@ -20,7 +20,7 @@ class FeedbackController < ApplicationController
 
   def update
     if current_user.profile_updated? && save_response!
-      flash[:success] = 'Your details have been updated'
+      flash[:success] = "Your details have been updated"
       redirect_to user_path
     elsif save_response!
       feedback_cookie
@@ -39,8 +39,8 @@ private
   #
   def research_participation
     response = current_user.user_research_response
-    if content.skippable? && response.present? && !response.training_module.eql?('course')
-      response.update!(training_module: 'course')
+    if content.skippable? && response.present? && !response.training_module.eql?("course")
+      response.update!(training_module: "course")
     end
   end
 
@@ -80,12 +80,12 @@ private
 
   # @return [Boolean, nil]
   def track_feedback_start
-    track('feedback_start') if untracked?('feedback_start')
+    track("feedback_start") if untracked?("feedback_start")
   end
 
   # @return [Boolean, nil]
   def track_feedback_complete
-    track('feedback_complete') if untracked?('feedback_complete')
+    track("feedback_complete") if untracked?("feedback_complete")
   end
 
   # @param key [String]

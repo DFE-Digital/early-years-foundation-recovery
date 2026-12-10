@@ -35,7 +35,7 @@ private
 
   # @return [String]
   def text
-    type.match?(/certificate/) ? 'Congratulations!' : content
+    type.match?(/certificate/) ? "Congratulations!" : content
   end
 
   # @return [Array<Array>]
@@ -46,12 +46,12 @@ private
       ]
     elsif payload[:note]
       [
-        [:input_text, 'note-body-field', payload[:note]],
-        [:click_on, 'Save and continue'],
+        [:input_text, "note-body-field", payload[:note]],
+        [:click_on, "Save and continue"],
       ]
     elsif type.match?(/assessment_intro/)
       [
-        [:click_on, 'Start test'],
+        [:click_on, "Start test"],
       ]
     elsif type.match?(/results/)
       [
@@ -59,17 +59,17 @@ private
       ]
     elsif type.match?(/thankyou/)
       [
-        [:click_on, 'View certificate'],
+        [:click_on, "View certificate"],
       ]
     elsif type.match?(/certificate/)
       []
     elsif type.match?(/sub_module_intro|summary_intro/)
       [
-        [:click_on, 'Start section'],
+        [:click_on, "Start section"],
       ]
     else
       [
-        [:click_on, 'Next'],
+        [:click_on, "Next"],
       ]
     end
   end
@@ -77,36 +77,36 @@ private
   # @return [String]
   def controller
     case type
-    when /\A(formative|summative|confidence)\z/ then 'questionnaires'
-    when /results/ then 'assessment-result'
+    when /\A(formative|summative|confidence)\z/ then "questionnaires"
+    when /results/ then "assessment-result"
     else
-      'content-pages'
+      "content-pages"
     end
   end
 
   # @return [String]
   def results_button
-    pass ? 'Next' : 'Retake test'
+    pass ? "Next" : "Retake test"
   end
 
   # @return [Array<Array>]
   def question_buttons
     if next_type.match?(/results/)
       [
-        [:click_on, 'Finish test'],
+        [:click_on, "Finish test"],
       ]
-    elsif type.eql?('summative')
+    elsif type.eql?("summative")
       [
-        [:click_on, 'Save and continue'],
+        [:click_on, "Save and continue"],
       ]
-    elsif type.eql?('formative')
+    elsif type.eql?("formative")
       [
-        [:click_on, 'Check answer'],
-        [:click_on, 'Next'],
+        [:click_on, "Check answer"],
+        [:click_on, "Next"],
       ]
     else
       [
-        [:click_on, 'Next'],
+        [:click_on, "Next"],
       ]
     end
   end
@@ -115,7 +115,7 @@ private
   def question_answers
     answers = payload[pass ? :correct : :incorrect]
 
-    if pass && type.eql?('confidence')
+    if pass && type.eql?("confidence")
       [
         [:choose, field_name(payload[:correct].last)],
       ]

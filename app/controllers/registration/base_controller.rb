@@ -25,7 +25,7 @@ module Registration
     # When the user arrives from "Check your answers" we
     # remember it so that every subsequent step returns them there.
     def enable_review_mode
-      session[REVIEW_FLAG] = true if params[:return_to] == 'check_your_answers'
+      session[REVIEW_FLAG] = true if params[:return_to] == "check_your_answers"
     end
 
     # @return [Boolean] user is editing answers from the Check your answers page
@@ -64,7 +64,7 @@ module Registration
 
     # @return [Boolean]
     def england?
-      current_user.country.to_s.casecmp('England').zero?
+      current_user.country.to_s.casecmp("England").zero?
     end
 
     # @return [Boolean]
@@ -84,13 +84,13 @@ module Registration
     end
 
     def complete_registration
-      track('user_registration', success: true)
+      track("user_registration", success: true)
       current_user.update! registration_complete: true
 
       if current_user.display_whats_new?
         current_user.update! display_whats_new: false
         flash[:notice] = registration_notification
-        redirect_to static_path('whats-new')
+        redirect_to static_path("whats-new")
       else
         notice_payload = registration_notification
         flash[:notice] = notice_payload
@@ -100,9 +100,9 @@ module Registration
 
     def registration_notification
       key = if current_user.private_beta_registration_complete?
-              'update_registration'
+              "update_registration"
             else
-              'complete_registration'
+              "complete_registration"
             end
 
       notice = I18n.t(key, options: :flash)

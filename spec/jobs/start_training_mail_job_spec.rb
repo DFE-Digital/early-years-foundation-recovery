@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe StartTrainingMailJob do
   # Must have confirmed email 1 week ago, completed registration and not have started training
@@ -15,10 +15,10 @@ RSpec.describe StartTrainingMailJob do
   end
 
   before do
-    create :event, name: 'module_start', user: excluded.second
-    UserModuleProgress.create!(user: excluded.second, module_name: 'alpha', started_at: Time.zone.now)
-    create :event, name: 'module_start', user: excluded.third
+    create :event, name: "module_start", user: excluded.second
+    UserModuleProgress.create!(user: excluded.second, module_name: "alpha", started_at: Time.zone.now)
+    create :event, name: "module_start", user: excluded.third
   end
 
-  it_behaves_like 'an email prompt'
+  it_behaves_like "an email prompt"
 end

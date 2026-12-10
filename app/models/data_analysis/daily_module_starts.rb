@@ -7,7 +7,7 @@ module DataAnalysis
     class << self
       # @return [Array<String>]
       def column_names
-        ['Date', *module_names]
+        ["Date", *module_names]
       end
 
       # @return [Array<Hash{Symbol => Mixed}>]
@@ -52,7 +52,7 @@ module DataAnalysis
       def counts_by_date_and_module
         UserModuleProgress.started
                           .where(started_at: window_start..window_end)
-                          .group('DATE(started_at)', :module_name)
+                          .group("DATE(started_at)", :module_name)
                           .count
                           .each_with_object({}) do |((date, module_name), count), grouped|
           grouped[date] ||= {}

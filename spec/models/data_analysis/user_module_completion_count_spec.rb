@@ -1,11 +1,11 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::UserModuleCompletionCount do
   let(:headers) do
     [
-      '1 Completed',
-      '2 Completed',
-      '3 Completed',
+      "1 Completed",
+      "2 Completed",
+      "3 Completed",
     ]
   end
 
@@ -28,5 +28,5 @@ RSpec.describe DataAnalysis::UserModuleCompletionCount do
     create :user, :registered, module_time_to_completion: { alpha: 1, bravo: 1, charlie: 1 }
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

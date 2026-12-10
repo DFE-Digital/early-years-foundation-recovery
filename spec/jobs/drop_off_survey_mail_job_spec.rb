@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DropOffSurveyMailJob do
   let!(:included) do
@@ -24,13 +24,13 @@ RSpec.describe DropOffSurveyMailJob do
            updated_at: 2.weeks.ago
   end
 
-  it 'excludes ineligible users' do
+  it "excludes ineligible users" do
     expect(described_class.recipients).not_to include(*excluded)
   end
 
-  it_behaves_like 'an email prompt'
+  it_behaves_like "an email prompt"
 
-  describe '#run' do
+  describe "#run" do
     let(:user) { included.second }
 
     let(:message) do
@@ -43,10 +43,10 @@ RSpec.describe DropOffSurveyMailJob do
 
     before do
       create :module_release,
-             name: 'alpha',
+             name: "alpha",
              first_published_at: 1.month.ago
 
-      user.user_module_progress.find_by!(module_name: 'alpha').update!(
+      user.user_module_progress.find_by!(module_name: "alpha").update!(
         completed_at: 2.weeks.ago,
         updated_at: 2.weeks.ago,
       )
@@ -54,38 +54,38 @@ RSpec.describe DropOffSurveyMailJob do
       allow(NotifyMailer).to receive(:drop_off_survey).and_return(message)
     end
 
-    context 'when all modules available at the last activity were completed' do
-      it 'does not send the survey' do
+    context "when all modules available at the last activity were completed" do
+      it "does not send the survey" do
         described_class.run
 
         expect(NotifyMailer).not_to have_received(:drop_off_survey).with(user)
       end
     end
 
-    context 'when some available modules remain incomplete' do
+    context "when some available modules remain incomplete" do
       before do
         create :module_release,
-               name: 'beta',
+               name: "beta",
                module_position: 2,
                first_published_at: 1.month.ago
       end
 
-      it 'sends the survey' do
+      it "sends the survey" do
         described_class.run
 
         expect(NotifyMailer).to have_received(:drop_off_survey).with(user).once
       end
     end
 
-    context 'when a new module was released after completing all available modules' do
+    context "when a new module was released after completing all available modules" do
       before do
         create :module_release,
-               name: 'beta',
+               name: "beta",
                module_position: 2,
                first_published_at: 1.week.ago
       end
 
-      it 'does not send the survey' do
+      it "does not send the survey" do
         described_class.run
 
         expect(NotifyMailer).not_to have_received(:drop_off_survey).with(user)

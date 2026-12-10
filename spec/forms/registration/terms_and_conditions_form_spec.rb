@@ -1,11 +1,11 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Registration::TermsAndConditionsForm do
   subject(:form) { described_class.new(user: user) }
 
   let(:user) { create(:user) }
 
-  describe '#validate' do
+  describe "#validate" do
     let(:errors) { form.errors[:terms_and_conditions_agreed_at] }
 
     before do
@@ -13,7 +13,7 @@ RSpec.describe Registration::TermsAndConditionsForm do
       form.validate
     end
 
-    context 'without input' do
+    context "without input" do
       let(:time) { nil }
 
       specify do
@@ -21,7 +21,7 @@ RSpec.describe Registration::TermsAndConditionsForm do
       end
     end
 
-    context 'with input' do
+    context "with input" do
       let(:time) { Time.zone.now }
 
       specify do

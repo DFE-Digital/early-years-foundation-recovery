@@ -1,39 +1,39 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Registration::EarlyYearsExperiencesController, type: :controller do
-  context 'when not signed in' do
-    describe 'GET #edit' do
-      it 'redirects' do
+  context "when not signed in" do
+    describe "GET #edit" do
+      it "redirects" do
         get :edit
         expect(response).to have_http_status(:redirect)
       end
     end
 
-    describe 'POST #update' do
-      it 'redirects' do
+    describe "POST #update" do
+      it "redirects" do
         post :update
         expect(response).to have_http_status(:redirect)
       end
     end
   end
 
-  context 'when signed in' do
+  context "when signed in" do
     let(:user) { create :user, :confirmed }
 
     before { sign_in user }
 
-    describe 'GET #edit' do
-      it 'succeeds' do
+    describe "GET #edit" do
+      it "succeeds" do
         get :edit
         expect(response).to have_http_status(:success)
       end
     end
 
-    describe 'POST #update' do
-      it 'succeeds' do
-        post :update, params: { user: { early_years_experience: '0-2' } }
+    describe "POST #update" do
+      it "succeeds" do
+        post :update, params: { user: { early_years_experience: "0-2" } }
         expect(response).to redirect_to edit_registration_training_emails_path
-        expect(user.reload.early_years_experience).to eq '0-2'
+        expect(user.reload.early_years_experience).to eq "0-2"
       end
     end
   end

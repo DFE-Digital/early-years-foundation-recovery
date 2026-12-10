@@ -32,7 +32,7 @@ class Guest < Dry::Struct
   # @param question [Training::Question]
   # @return [Boolean]
   def skip_question?(question)
-    question.skippable? || question.name.eql?('prevent-from-completing-training')
+    question.skippable? || question.name.eql?("prevent-from-completing-training")
   end
 
   # @param content [Training::Question] feedback questions

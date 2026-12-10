@@ -3,10 +3,10 @@ module DataAnalysis
     include ToCsv
 
     EXPERIENCE_BANDS = {
-      'Less than 2 years' => 0..1,
-      'Between 2 and 5 years' => 2..5,
-      'Between 6 and 9 years' => 6..9,
-      '10 years or more' => 10..Float::INFINITY,
+      "Less than 2 years" => 0..1,
+      "Between 2 and 5 years" => 2..5,
+      "Between 6 and 9 years" => 6..9,
+      "10 years or more" => 10..Float::INFINITY,
     }.freeze
 
     class << self
@@ -38,9 +38,9 @@ module DataAnalysis
             result << {
               experience: band_name,
               module_name: mod_name,
-              'Module Started First' => counts[0],
-              'Module Started Second' => counts[1],
-              'Module Started Third' => counts[2],
+              "Module Started First" => counts[0],
+              "Module Started Second" => counts[1],
+              "Module Started Third" => counts[2],
             }
           end
         end
@@ -56,9 +56,9 @@ module DataAnalysis
             csv << [
               row[:experience],
               row[:module_name],
-              row['Module Started First'],
-              row['Module Started Second'],
-              row['Module Started Third'],
+              row["Module Started First"],
+              row["Module Started Second"],
+              row["Module Started Third"],
             ]
           end
         end
@@ -77,7 +77,7 @@ module DataAnalysis
 
       def build_user_module_orders(users, module_names)
         user_ids = users.map(&:id)
-        events = Event.where(user_id: user_ids, name: 'module_start')
+        events = Event.where(user_id: user_ids, name: "module_start")
                       .order(:time)
                       .pluck(:user_id, :properties)
 
@@ -86,7 +86,7 @@ module DataAnalysis
         events.each do |user_id, properties|
           next unless properties.is_a?(Hash)
 
-          module_name = properties['training_module_id'] || properties['mod_uid']
+          module_name = properties["training_module_id"] || properties["mod_uid"]
           next unless module_names.include?(module_name)
 
           orders[user_id] << module_name unless orders[user_id].include?(module_name)

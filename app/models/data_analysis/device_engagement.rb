@@ -7,14 +7,14 @@ module DataAnalysis
     class << self
       def column_names
         [
-          'Module Name',
-          'Device Type',
-          'Started Count',
-          'Completed Count',
-          'Completion Rate %',
-          'Average Minutes',
-          'Median Minutes',
-          'P90 Minutes',
+          "Module Name",
+          "Device Type",
+          "Started Count",
+          "Completed Count",
+          "Completion Rate %",
+          "Average Minutes",
+          "Median Minutes",
+          "P90 Minutes",
         ]
       end
 
@@ -47,10 +47,10 @@ module DataAnalysis
       # Derive duration by device from ahoy events joined to visits.device_type
       def durations_for(module_name, device_type)
         # Join module_start and module_complete events by user/visit; rely on the first occurrence.
-        starts = Event.where(name: 'module_start').where_properties(training_module_id: module_name)
+        starts = Event.where(name: "module_start").where_properties(training_module_id: module_name)
                       .joins(:visit)
                       .yield_self { |rel| filter_device(rel, device_type) }
-        completes = Event.where(name: 'module_complete').where_properties(training_module_id: module_name)
+        completes = Event.where(name: "module_complete").where_properties(training_module_id: module_name)
                          .joins(:visit)
                          .yield_self { |rel| filter_device(rel, device_type) }
 
@@ -70,7 +70,7 @@ module DataAnalysis
       end
 
       def started_count_for(module_name, device_type)
-        starts = Event.where(name: 'module_start').where_properties(training_module_id: module_name)
+        starts = Event.where(name: "module_start").where_properties(training_module_id: module_name)
                       .joins(:visit)
                       .yield_self { |rel| filter_device(rel, device_type) }
 
@@ -80,9 +80,9 @@ module DataAnalysis
 
       def filter_device(relation, device_type)
         case device_type
-        when 'Desktop' then relation.where(visits: { device_type: 'Desktop' })
-        when 'Mobile'  then relation.where(visits: { device_type: 'Mobile' })
-        when 'Tablet'  then relation.where(visits: { device_type: 'Tablet' })
+        when "Desktop" then relation.where(visits: { device_type: "Desktop" })
+        when "Mobile"  then relation.where(visits: { device_type: "Mobile" })
+        when "Tablet"  then relation.where(visits: { device_type: "Tablet" })
         else relation.where.not(visits: { device_type: %w[Desktop Mobile Tablet] })
         end
       end

@@ -11,10 +11,10 @@ class Event < ApplicationRecord
 
   scope :dashboard, -> { module_start.or(module_complete) }
 
-  scope :user_registration, -> { where(name: 'user_registration') }
+  scope :user_registration, -> { where(name: "user_registration") }
 
   scope :private_beta_registration, lambda {
-    user_registration.where_properties(controller: 'extra_registrations')
+    user_registration.where_properties(controller: "extra_registrations")
   }
 
   scope :public_beta_registration, lambda {
@@ -32,13 +32,13 @@ class Event < ApplicationRecord
 
   # @see ContentPagesController#track_events
   # ----------------------------------------------------------------------------
-  scope :page_view, -> { where(name: 'module_content_page') }
-  scope :module_start, -> { where(name: 'module_start') }
-  scope :module_complete, -> { where(name: 'module_complete') }
-  scope :confidence_check_complete, -> { where(name: 'confidence_check_complete') }
+  scope :page_view, -> { where(name: "module_content_page") }
+  scope :module_start, -> { where(name: "module_start") }
+  scope :module_complete, -> { where(name: "module_complete") }
+  scope :confidence_check_complete, -> { where(name: "confidence_check_complete") }
 
-  scope :feedback_start, -> { where(name: 'feedback_start') }
-  scope :feedback_complete, -> { where(name: 'feedback_complete') }
+  scope :feedback_start, -> { where(name: "feedback_start") }
+  scope :feedback_complete, -> { where(name: "feedback_complete") }
 
   # @param mod_names [Array<String, Symbol>] filter by Training::Module names
   scope :where_module, lambda { |*mod_names|
@@ -53,12 +53,12 @@ class Event < ApplicationRecord
 
   # @see QuestionnairesController#track_events
   # ----------------------------------------------------------------------------
-  scope :summative_assessment_start, -> { where(name: 'summative_assessment_start') }
-  scope :confidence_check_start, -> { where(name: 'confidence_check_start') }
+  scope :summative_assessment_start, -> { where(name: "summative_assessment_start") }
+  scope :confidence_check_start, -> { where(name: "confidence_check_start") }
 
   # @see AssessmentResultsController#track_events
   # ----------------------------------------------------------------------------
-  scope :summative_assessment_complete, -> { where(name: 'summative_assessment_complete') }
+  scope :summative_assessment_complete, -> { where(name: "summative_assessment_complete") }
 
   # @param mod_name [String]
   scope :summative_assessment_fail, lambda { |mod_name|

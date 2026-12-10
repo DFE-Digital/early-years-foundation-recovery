@@ -1,4 +1,4 @@
-require Rails.root.join('app/middleware/exception_logging_middleware')
+require Rails.root.join("app/middleware/exception_logging_middleware")
 
 Rails.application.config.middleware.insert_before(
   ActionDispatch::ShowExceptions,

@@ -3,15 +3,15 @@
 #
 class FormBuilder < GOVUKDesignSystemFormBuilder::FormBuilder
   def govuk_text_field(attribute_name, options = {})
-    super(attribute_name, **options.reverse_merge(width: 'two-thirds'))
+    super(attribute_name, **options.reverse_merge(width: "two-thirds"))
   end
 
   def govuk_email_field(attribute_name, options = {})
-    super(attribute_name, **options.reverse_merge(width: 'two-thirds'))
+    super(attribute_name, **options.reverse_merge(width: "two-thirds"))
   end
 
   def govuk_password_field(attribute_name, options = {})
-    super(attribute_name, **options.reverse_merge(width: 'two-thirds'))
+    super(attribute_name, **options.reverse_merge(width: "two-thirds"))
   end
 
   # @return [String]
@@ -22,7 +22,7 @@ class FormBuilder < GOVUKDesignSystemFormBuilder::FormBuilder
                     multiple: false,
                     link_errors: true,
                     aria: { required: true },
-                    label: { text: 'I confirm that I accept the terms and conditions and privacy policy.' }
+                    label: { text: "I confirm that I accept the terms and conditions and privacy policy." }
   end
 
   # @param option [Training::Answer::Option]
@@ -117,21 +117,21 @@ class FormBuilder < GOVUKDesignSystemFormBuilder::FormBuilder
       end
 
     if settings.any? { |setting| setting.respond_to?(:region) }
-      if where_you_live == 'England'
-        settings = settings.select { |setting| !setting.respond_to?(:region) || setting.region == 'England' }
+      if where_you_live == "England"
+        settings = settings.select { |setting| !setting.respond_to?(:region) || setting.region == "England" }
       elsif where_you_live.present?
-        settings = settings.reject { |setting| setting.respond_to?(:region) && setting.region == 'England' }
+        settings = settings.reject { |setting| setting.respond_to?(:region) && setting.region == "England" }
       end
     end
 
     govuk_collection_select :setting_type_id,
                             settings, :name, :title,
                             options: { include_blank: true },
-                            label: { text: I18n.t('register_setting.label'), class: 'govuk-visually-hidden' },
-                            hint: { text: I18n.t('register_setting.hint') },
-                            data: { controller: 'autocomplete', 'autocomplete-message-value': I18n.t('register_setting.not_found') },
-                            aria: { label: 'registration setting type' },
-                            form_group: { attributes: { 'data-clarity-mask': 'True' } }
+                            label: { text: I18n.t("register_setting.label"), class: "govuk-visually-hidden" },
+                            hint: { text: I18n.t("register_setting.hint") },
+                            data: { controller: "autocomplete", 'autocomplete-message-value': I18n.t("register_setting.not_found") },
+                            aria: { label: "registration setting type" },
+                            form_group: { attributes: { 'data-clarity-mask': "True" } }
   end
 
   # @return [String]
@@ -139,29 +139,29 @@ class FormBuilder < GOVUKDesignSystemFormBuilder::FormBuilder
     govuk_collection_select :local_authority,
                             Trainee::Authority.all, :name, :name,
                             options: { include_blank: true },
-                            label: { text: I18n.t('register_authority.label'), class: 'govuk-visually-hidden' },
-                            hint: { text: I18n.t('register_authority.hint') },
-                            data: { controller: 'autocomplete', 'autocomplete-message-value': I18n.t('register_authority.not_found') },
-                            aria: { label: 'registration local authority' },
-                            form_group: { attributes: { 'data-clarity-mask': 'True' } }
+                            label: { text: I18n.t("register_authority.label"), class: "govuk-visually-hidden" },
+                            hint: { text: I18n.t("register_authority.hint") },
+                            data: { controller: "autocomplete", 'autocomplete-message-value': I18n.t("register_authority.not_found") },
+                            aria: { label: "registration local authority" },
+                            form_group: { attributes: { 'data-clarity-mask': "True" } }
   end
 
   # @return [String]
   def select_trainee_experience
     govuk_collection_radio_buttons :early_years_experience,
                                    Trainee::Experience.all, :id, :name,
-                                   legend: { text: I18n.t('register_early_years_experience.label'), class: 'govuk-visually-hidden govuk-!-padding-top-9' },
-                                   aria: { label: 'registration early years experience' },
-                                   form_group: { attributes: { 'data-clarity-mask': 'True' } }
+                                   legend: { text: I18n.t("register_early_years_experience.label"), class: "govuk-visually-hidden govuk-!-padding-top-9" },
+                                   aria: { label: "registration early years experience" },
+                                   form_group: { attributes: { 'data-clarity-mask': "True" } }
   end
 
   # @return [String]
   def select_where_you_live
     govuk_collection_radio_buttons :where_you_live,
                                    Trainee::Location.all, :id, :name,
-                                   legend: { text: I18n.t('register_where_you_live.label'), class: 'govuk-visually-hidden govuk-!-padding-top-9' },
-                                   aria: { label: 'registration where you live' },
-                                   form_group: { attributes: { 'data-clarity-mask': 'True' } }
+                                   legend: { text: I18n.t("register_where_you_live.label"), class: "govuk-visually-hidden govuk-!-padding-top-9" },
+                                   aria: { label: "registration where you live" },
+                                   form_group: { attributes: { 'data-clarity-mask': "True" } }
   end
 
   # @param field [Symbol]
@@ -169,6 +169,6 @@ class FormBuilder < GOVUKDesignSystemFormBuilder::FormBuilder
   def opt_in_out(field)
     govuk_collection_radio_buttons field,
                                    FormOption.build(field), :id, :name,
-                                   legend: { text: I18n.t(:heading, scope: field), class: 'govuk-visually-hidden' }
+                                   legend: { text: I18n.t(:heading, scope: field), class: "govuk-visually-hidden" }
   end
 end

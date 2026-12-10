@@ -8,7 +8,7 @@ module Training
     helper_method :mod,
                   :module_table
 
-    layout 'hero'
+    layout "hero"
 
     # @see ModuleDebugDecorator
     #

@@ -6,7 +6,7 @@
 class HeaderComponent < GovukComponent::HeaderComponent
   include Devise::Controllers::Helpers
 
-  renders_many :action_links, 'ActionLinkItem'
+  renders_many :action_links, "ActionLinkItem"
 
   class ActionLinkItem < ViewComponent::Base
     def initialize(text:, href: nil, options: {})

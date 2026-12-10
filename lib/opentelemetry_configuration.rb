@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-require 'opentelemetry/sdk'
-require 'opentelemetry/exporter/otlp'
-require 'opentelemetry-logs-sdk'
-require 'opentelemetry/exporter/otlp_logs'
-require 'uri'
+require "opentelemetry/sdk"
+require "opentelemetry/exporter/otlp"
+require "opentelemetry-logs-sdk"
+require "opentelemetry/exporter/otlp_logs"
+require "uri"
 
 module OpenTelemetryConfiguration
   @logging_mutex = Mutex.new
@@ -40,10 +40,10 @@ module OpenTelemetryConfiguration
       configs = []
 
       if (endpoint = otlp_endpoint).length.positive?
-        configs << { endpoint: endpoint, headers: headers_from_env('OTEL_EXPORTER_OTLP_HEADERS') }
+        configs << { endpoint: endpoint, headers: headers_from_env("OTEL_EXPORTER_OTLP_HEADERS") }
       end
 
-      if (splunk_endpoint = ENV['SPLUNK_OTEL_EXPORTER_OTLP_ENDPOINT'].to_s.strip).length.positive? &&
+      if (splunk_endpoint = ENV["SPLUNK_OTEL_EXPORTER_OTLP_ENDPOINT"].to_s.strip).length.positive? &&
           (headers = splunk_exporter_headers).any? &&
           (endpoint = splunk_endpoint_uri(splunk_endpoint))
         configs << {
@@ -62,7 +62,7 @@ module OpenTelemetryConfiguration
     end
 
     def service_name
-      ENV.fetch('OTEL_SERVICE_NAME', 'rails-app-dev')
+      ENV.fetch("OTEL_SERVICE_NAME", "rails-app-dev")
     end
 
     def telemetry_resource
@@ -73,13 +73,13 @@ module OpenTelemetryConfiguration
         )
       end
       resource.merge(
-        OpenTelemetry::SDK::Resources::Resource.create('service.name' => service_name),
+        OpenTelemetry::SDK::Resources::Resource.create("service.name" => service_name),
       )
     end
 
     def resource_attributes
-      ENV['OTEL_RESOURCE_ATTRIBUTES'].to_s.split(',').each_with_object({}) do |attribute, attributes|
-        key, separator, value = attribute.partition('=')
+      ENV["OTEL_RESOURCE_ATTRIBUTES"].to_s.split(",").each_with_object({}) do |attribute, attributes|
+        key, separator, value = attribute.partition("=")
         key = key.strip
         value = value.strip
         attributes[key] = value unless separator.empty? || key.empty? || value.empty?
@@ -87,11 +87,11 @@ module OpenTelemetryConfiguration
     end
 
     def otlp_endpoint
-      ENV['OTEL_EXPORTER_OTLP_ENDPOINT'].to_s.strip
+      ENV["OTEL_EXPORTER_OTLP_ENDPOINT"].to_s.strip
     end
 
     def logs_endpoint
-      base_endpoint = otlp_endpoint.sub(%r{/*\z}, '').sub(%r{/v1/(?:traces|logs)\z}, '')
+      base_endpoint = otlp_endpoint.sub(%r{/*\z}, "").sub(%r{/v1/(?:traces|logs)\z}, "")
       "#{base_endpoint}/v1/logs"
     end
 
@@ -99,13 +99,13 @@ module OpenTelemetryConfiguration
       configs = []
 
       if otlp_endpoint.length.positive?
-        configs << { endpoint: logs_endpoint, headers: headers_from_env('OTEL_EXPORTER_OTLP_HEADERS') }
+        configs << { endpoint: logs_endpoint, headers: headers_from_env("OTEL_EXPORTER_OTLP_HEADERS") }
       end
 
-      if (splunk_endpoint = ENV['SPLUNK_OTEL_EXPORTER_OTLP_ENDPOINT'].to_s.strip).length.positive? &&
+      if (splunk_endpoint = ENV["SPLUNK_OTEL_EXPORTER_OTLP_ENDPOINT"].to_s.strip).length.positive? &&
           (headers = splunk_exporter_headers).any? &&
           (endpoint = splunk_endpoint_uri(splunk_endpoint))
-        endpoint.path = '/v1/log'
+        endpoint.path = "/v1/log"
         configs << {
           endpoint: endpoint.to_s,
           headers: headers,
@@ -143,10 +143,10 @@ module OpenTelemetryConfiguration
           )
         end
 
-        c.use 'OpenTelemetry::Instrumentation::Rails'
-        c.use 'OpenTelemetry::Instrumentation::ActiveRecord'
-        c.use 'OpenTelemetry::Instrumentation::Net::HTTP'
-        c.use 'OpenTelemetry::Instrumentation::Rack', untraced_endpoints: ['/health']
+        c.use "OpenTelemetry::Instrumentation::Rails"
+        c.use "OpenTelemetry::Instrumentation::ActiveRecord"
+        c.use "OpenTelemetry::Instrumentation::Net::HTTP"
+        c.use "OpenTelemetry::Instrumentation::Rack", untraced_endpoints: ["/health"]
       end
     end
 
@@ -166,7 +166,7 @@ module OpenTelemetryConfiguration
         )
       end
 
-      @logger = provider.logger(name: 'rails')
+      @logger = provider.logger(name: "rails")
       provider_process_id = Process.pid
       @logger_process_id = provider_process_id
       at_exit { provider.shutdown if Process.pid == provider_process_id }
@@ -185,8 +185,8 @@ module OpenTelemetryConfiguration
       value = ENV[env_key].to_s.strip
       return {} if value.empty?
 
-      value.split(',').each_with_object({}) do |pair, headers|
-        key, separator, header_value = pair.partition('=')
+      value.split(",").each_with_object({}) do |pair, headers|
+        key, separator, header_value = pair.partition("=")
         next if key.strip.empty? || separator.empty?
 
         headers[key.strip] = header_value.strip
@@ -194,9 +194,9 @@ module OpenTelemetryConfiguration
     end
 
     def splunk_exporter_headers
-      headers = headers_from_env('SPLUNK_OTEL_EXPORTER_OTLP_HEADERS')
+      headers = headers_from_env("SPLUNK_OTEL_EXPORTER_OTLP_HEADERS")
       return {} unless headers.any? do |key, value|
-        key.casecmp('X-SF-Token').zero? && value.to_s.strip.length.positive?
+        key.casecmp("X-SF-Token").zero? && value.to_s.strip.length.positive?
       end
 
       headers

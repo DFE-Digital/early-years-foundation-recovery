@@ -4,8 +4,8 @@ module AuthenticationHelper
     params = {
       redirect_uri: GovOneAuthService::CALLBACKS[:login],
       client_id: Rails.application.config.gov_one_client_id,
-      response_type: 'code',
-      scope: 'email openid',
+      response_type: "code",
+      scope: "email openid",
       nonce: SecureRandom.alphanumeric(25),
       state: SecureRandom.uuid,
     }
@@ -29,7 +29,7 @@ module AuthenticationHelper
 
   # @return [String]
   def login_button
-    govuk_button_link_to t('gov_one_info.button.sign_in'), login_uri.to_s
+    govuk_button_link_to t("gov_one_info.button.sign_in"), login_uri.to_s
   end
 
 private

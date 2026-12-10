@@ -1,29 +1,29 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::ModuleOverview do
   let(:headers) do
     [
-      'Module Name',
-      'Total Users',
-      'Not Started',
-      'Started',
-      'In Progress',
-      'Completed',
-      'True/False',
-      'Module Start',
-      'Module Complete',
-      'Confidence Check Start',
-      'Confidence Check Complete',
-      'Start Assessment',
-      'Pass Assessment',
-      'Fail Assessment',
+      "Module Name",
+      "Total Users",
+      "Not Started",
+      "Started",
+      "In Progress",
+      "Completed",
+      "True/False",
+      "Module Start",
+      "Module Complete",
+      "Confidence Check Start",
+      "Confidence Check Complete",
+      "Start Assessment",
+      "Pass Assessment",
+      "Fail Assessment",
     ]
   end
 
   let(:rows) do
     [
       {
-        module_name: 'alpha',
+        module_name: "alpha",
         total_users: 3,
         not_started: 0,
         started: 3,
@@ -39,7 +39,7 @@ RSpec.describe DataAnalysis::ModuleOverview do
         fail_assessment: 0,
       },
       {
-        module_name: 'bravo',
+        module_name: "bravo",
         total_users: 3,
         not_started: 0,
         started: 3,
@@ -55,7 +55,7 @@ RSpec.describe DataAnalysis::ModuleOverview do
         fail_assessment: 0,
       },
       {
-        module_name: 'charlie',
+        module_name: "charlie",
         total_users: 3,
         not_started: 0,
         started: 3,
@@ -71,7 +71,7 @@ RSpec.describe DataAnalysis::ModuleOverview do
         fail_assessment: 0,
       },
       {
-        module_name: 'delta',
+        module_name: "delta",
         total_users: 3,
         not_started: 3,
         started: 0,
@@ -95,5 +95,5 @@ RSpec.describe DataAnalysis::ModuleOverview do
     create :user, :registered, module_time_to_completion: { alpha: 0, bravo: 0, charlie: 0 }
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

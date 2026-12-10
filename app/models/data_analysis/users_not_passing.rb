@@ -6,8 +6,8 @@ module DataAnalysis
       # @return [Array<String>]
       def column_names
         [
-          'Module',
-          'Total Users Not Passing',
+          "Module",
+          "Total Users Not Passing",
         ]
       end
 
