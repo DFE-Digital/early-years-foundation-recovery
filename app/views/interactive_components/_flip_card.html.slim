@@ -9,7 +9,7 @@ li.flip-card(
       .flip-card__content
         i.fa-regular.fa-lightbulb.flip-card__icon aria-hidden="true"
         .flip-card__body
-          h2.govuk-heading-m id="#{id}-question-heading"
+          strong.govuk-heading-m id="#{id}-question-heading"
             | Question
             span.govuk-visually-hidden= " #{position} of #{total}"
 
@@ -30,7 +30,7 @@ li.flip-card(
       .flip-card__content
         i.fa-regular.fa-lightbulb.flip-card__icon aria-hidden="true"
         .flip-card__body
-          h2.govuk-heading-m id="#{id}-answer-heading"
+          strong.govuk-heading-m id="#{id}-answer-heading"
             | Answer
             span.govuk-visually-hidden= " to question #{position} of #{total}"
 
@@ -50,7 +50,7 @@ li.flip-card(
       i.fa-regular.fa-lightbulb.flip-card__icon aria-hidden="true"
 
       .flip-card__body
-        h2.govuk-heading-m
+        strong.govuk-heading-m
           | Question
           span.govuk-visually-hidden= " #{position} of #{total}"
 

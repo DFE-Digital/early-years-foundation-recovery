@@ -43,6 +43,10 @@
   }
 }
 
+.flip-card__body > strong.govuk-heading-m {
+  display: block;
+}
+
 .flip-card .flip-card__icon {
   flex-shrink: 0;
   color: $color_dfe-blue;
