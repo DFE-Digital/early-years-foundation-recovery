@@ -222,6 +222,10 @@ For example:
 $ .github/scripts/smoke_sign_in.sh https://eyrecovery-dev.azurewebsites.net
 ```
 
+For environments protected by HTTP Basic Auth, set `BASIC_AUTH_USERNAME` and
+`BASIC_AUTH_PASSWORD`. The credentials are used only for the sign-in page request
+and are not printed by the script.
+
 The script will:
 1. Poll `GET /health` until the app responds (up to 30 attempts, 10 seconds apart)
 2. Poll `GET /users/sign-in` until the page contains a valid GOV.UK One Login `authorize` link with the expected OIDC query parameters (`client_id`, `redirect_uri`, `response_type=code`)
