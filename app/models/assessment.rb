@@ -2,7 +2,7 @@ class Assessment < ApplicationRecord
   include ToCsv
 
   belongs_to :user
-  has_many :responses, -> { where(question_type: 'summative') }
+  has_many :responses, -> { where(question_type: "summative") }
 
   scope :incomplete, -> { where(completed_at: nil) }
   scope :complete, -> { where.not(completed_at: nil) }

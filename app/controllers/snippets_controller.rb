@@ -3,7 +3,7 @@ class SnippetsController < ApplicationController
     if Rails.application.preview? || Rails.env.test?
       render html: resource, layout: true
     else
-      render 'errors/not_found'
+      render "errors/not_found"
     end
   end
 

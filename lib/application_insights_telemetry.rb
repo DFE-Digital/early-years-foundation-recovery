@@ -48,7 +48,7 @@ module ApplicationInsightsTelemetry
 
   # Check if OpenTelemetry is enabled
   def self.enabled?
-    !!(defined?(OpenTelemetry) && ENV['APPLICATION_INSIGHTS_CONNECTION_STRING'] && !ENV['APPLICATION_INSIGHTS_CONNECTION_STRING'].empty?)
+    !!(defined?(OpenTelemetry) && ENV["APPLICATION_INSIGHTS_CONNECTION_STRING"] && !ENV["APPLICATION_INSIGHTS_CONNECTION_STRING"].empty?)
   end
 
   # Create a custom span for a block of code
@@ -58,7 +58,7 @@ module ApplicationInsightsTelemetry
   def self.with_span(name, attributes = {}, &block)
     return yield unless enabled?
 
-    tracer = OpenTelemetry.tracer_provider.tracer('early-years-foundation-recovery')
+    tracer = OpenTelemetry.tracer_provider.tracer("early-years-foundation-recovery")
     sanitized_attributes = attributes.transform_values(&:to_s).transform_keys(&:to_s)
     tracer.in_span(name, attributes: sanitized_attributes, &block)
   rescue StandardError => e

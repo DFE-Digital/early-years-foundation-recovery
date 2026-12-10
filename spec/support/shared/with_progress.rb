@@ -1,7 +1,7 @@
-RSpec.shared_context 'with progress' do
+RSpec.shared_context "with progress" do
   let(:user) { create(:user, :registered) }
 
-  let(:tracker) { Ahoy::Tracker.new(user: user, controller: 'training/pages') }
+  let(:tracker) { Ahoy::Tracker.new(user: user, controller: "training/pages") }
 
   let(:alpha) { Training::Module.by_name(:alpha) }
   let(:bravo) { Training::Module.by_name(:bravo) }
@@ -12,29 +12,29 @@ RSpec.shared_context 'with progress' do
 
   # @param mod [Training::Module]
   def start_module(mod)
-    view_pages_upto(mod, 'sub_module_intro')
+    view_pages_upto(mod, "sub_module_intro")
     module_start_event(mod)
   end
 
   # @param mod [Training::Module]
   def start_first_topic(mod)
-    view_pages_upto(mod, 'topic_intro')
+    view_pages_upto(mod, "topic_intro")
   end
 
   # @param mod [Training::Module]
   def start_second_submodule(mod)
-    view_pages_upto(mod, 'sub_module_intro', 2)
+    view_pages_upto(mod, "sub_module_intro", 2)
   end
 
   # @param mod [Training::Module]
   def view_summary_intro(mod)
-    view_pages_upto(mod, 'summary_intro')
+    view_pages_upto(mod, "summary_intro")
   end
 
   # @param mod [Training::Module]
   # @param duration [ActiveSupport::Duration]
   def complete_module(mod, duration = nil)
-    view_pages_upto(mod, 'certificate')
+    view_pages_upto(mod, "certificate")
     travel_to duration.from_now unless duration.nil?
     module_complete_event(mod)
   end
@@ -46,7 +46,7 @@ RSpec.shared_context 'with progress' do
   # create a fake start event
   # @param mod [Training::Module]
   def module_start_event(mod)
-    tracker.track('module_start', training_module_id: mod.name)
+    tracker.track("module_start", training_module_id: mod.name)
     UserModuleProgress.record_start(user: user, module_name: mod.name)
     user.user_module_progress.reload
     calculate_ttc
@@ -55,7 +55,7 @@ RSpec.shared_context 'with progress' do
   # create a fake complete event
   # @param mod [Training::Module]
   def module_complete_event(mod)
-    tracker.track('module_complete', training_module_id: mod.name)
+    tracker.track("module_complete", training_module_id: mod.name)
     UserModuleProgress.record_completion(user: user, module_name: mod.name)
     user.user_module_progress.reload
     calculate_ttc
@@ -68,7 +68,7 @@ RSpec.shared_context 'with progress' do
     mod = Training::Module.by_name(mod_name)
     content = mod.page_by_name(page_name)
 
-    puts "tracking #{mod.name}: #{content.name}" if ENV['VERBOSE'].present?
+    puts "tracking #{mod.name}: #{content.name}" if ENV["VERBOSE"].present?
 
     UserModuleProgress.record_page_view(user: user, module_name: mod_name, page_name: page_name)
   end

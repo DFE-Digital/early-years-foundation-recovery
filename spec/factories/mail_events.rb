@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :mail_event do
     user
-    template { 'xxxxxxxx' }
+    template { "xxxxxxxx" }
     personalisation { {} }
     callback { {} }
   end

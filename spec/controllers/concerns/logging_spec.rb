@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Logging do
   subject(:controller) do
@@ -23,9 +23,9 @@ RSpec.describe Logging do
     }.new
   end
 
-  describe 'wrapping an API call' do
-    context 'without timeout failure' do
-      it 'succeeds' do
+  describe "wrapping an API call" do
+    context "without timeout failure" do
+      it "succeeds" do
         expect(controller.result).to be_empty
         expect { controller.action(true) }.not_to raise_error
         expect(controller.attempt).to eq 1
@@ -35,8 +35,8 @@ RSpec.describe Logging do
       end
     end
 
-    context 'with timeout failure' do
-      it 'makes second attempt' do
+    context "with timeout failure" do
+      it "makes second attempt" do
         expect(controller.result).to be_empty
         expect { controller.action(false) }.not_to raise_error
         expect(controller.result).to eq [false]

@@ -6,7 +6,7 @@ module Registration
       form.research_participant = user_params[:research_participant]
 
       if form.save
-        track('user_research_participant_change', success: true)
+        track("user_research_participant_change", success: true)
         if reviewing?
           redirect_to resume_registration_path
         elsif current_user.registration_complete?
@@ -15,7 +15,7 @@ module Registration
           redirect_to edit_registration_check_your_answers_path
         end
       else
-        track('user_research_participant_change', success: false)
+        track("user_research_participant_change", success: false)
         render :edit, status: :unprocessable_content
       end
     end

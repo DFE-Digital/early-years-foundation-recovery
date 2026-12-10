@@ -51,7 +51,7 @@ ANALYTICS_COLLECTION_SOURCES = %w[
 
 Rails.application.config.content_security_policy do |policy|
   # @see https://www.contentful.com/developers/docs/tutorials/general/live-preview/#set-up-live-preview
-  policy.frame_ancestors :self, 'https://app.contentful.com'
+  policy.frame_ancestors :self, "https://app.contentful.com"
 
   policy.default_src :none
   policy.base_uri    :self
@@ -70,13 +70,13 @@ Rails.application.config.content_security_policy do |policy|
                      *ANALYTICS_COLLECTION_SOURCES,
                      *OPTIMIZE_DOMAINS,
                      *CLARITY_DOMAINS,
-                     'images.ctfassets.net',
-                     'github.com', # eyrecovery-dev.azurewebsites.net
+                     "images.ctfassets.net",
+                     "github.com", # eyrecovery-dev.azurewebsites.net
                      :data # Base64 encoded images
 
   policy.media_src   :self,
-                     'player.vimeo.com',
-                     'i.vimeocdn.com'
+                     "player.vimeo.com",
+                     "i.vimeocdn.com"
 
   policy.object_src  :none
 
@@ -116,4 +116,4 @@ Rails.application.config.content_security_policy_nonce_directives = %w[script-sr
 #
 # - {https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy-Report-Only}
 #
-Rails.application.config.content_security_policy_report_only = ENV.fetch('CSP_REPORT_ONLY', (!Rails.env.production?).to_s) == 'true'
+Rails.application.config.content_security_policy_report_only = ENV.fetch("CSP_REPORT_ONLY", (!Rails.env.production?).to_s) == "true"

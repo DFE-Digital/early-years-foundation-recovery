@@ -5,7 +5,7 @@ GOVUKDesignSystemFormBuilder.configure do |config|
 
   # config.brand: 'govuk'
   #
-  config.default_legend_size = 'l'
+  config.default_legend_size = "l"
   config.default_legend_tag = :h1
   # config.default_caption_size: 'm'
   # config.default_submit_button_text: 'Continue'

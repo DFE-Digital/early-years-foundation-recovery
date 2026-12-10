@@ -14,7 +14,7 @@ class Training::NotesController < ApplicationController
 
     if params[:module_name].nil?
       if @training_modules.empty?
-        return render 'notes/show'
+        return render "notes/show"
       end
 
       return redirect_to module_notes_user_path(module_name: @training_modules.first.name)
@@ -28,7 +28,7 @@ class Training::NotesController < ApplicationController
 
     @notes = current_user.notes.where(training_module: @training_module.name)
 
-    render 'notes/show'
+    render "notes/show"
   end
 
   # POST /my-account/learning-log
@@ -39,7 +39,7 @@ class Training::NotesController < ApplicationController
     # silently discards the user's edited body and redirects as if it succeeded.
     note_instance = existing_note || Note.new
     if note_instance.update(attrs)
-      track('user_note_created')
+      track("user_note_created")
       redirect_to next_page_path
     else
       Rails.logger.error("Learning log save failed for user #{current_user.id}: #{note_instance.errors.full_messages.join(', ')}")
@@ -52,7 +52,7 @@ class Training::NotesController < ApplicationController
     nav_keys = %i[next_page_name next_page_module module_item_id]
     attrs = note_params.except(*nav_keys)
     if note.update(attrs)
-      track('user_note_updated')
+      track("user_note_updated")
       redirect_to next_page_path
     else
       Rails.logger.error("Learning log update failed for user #{current_user.id}: #{note.errors.full_messages.join(', ')}")
@@ -89,7 +89,7 @@ private
   # defensive
   def redirect_to_current_page
     redirect_to training_module_page_path(@training_module.name, @note_page.name),
-                flash: { error: 'Your note could not be saved. Please try again.' },
+                flash: { error: "Your note could not be saved. Please try again." },
                 status: :see_other
   end
 

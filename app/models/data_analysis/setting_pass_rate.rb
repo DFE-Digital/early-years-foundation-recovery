@@ -6,11 +6,11 @@ module DataAnalysis
       # @return [Array<String>]
       def column_names
         [
-          'Setting',
-          'Pass Percentage',
-          'Pass Count',
-          'Fail Percentage',
-          'Fail Count',
+          "Setting",
+          "Pass Percentage",
+          "Pass Count",
+          "Fail Percentage",
+          "Fail Count",
         ]
       end
 

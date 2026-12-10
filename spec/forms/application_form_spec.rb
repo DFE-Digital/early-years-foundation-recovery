@@ -1,15 +1,15 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe ApplicationForm do
   subject(:form) { described_class.new }
 
-  describe '#parent title' do
+  describe "#parent title" do
     specify do
       expect(form.parent.title).to be_nil
     end
   end
 
-  describe '#save' do
+  describe "#save" do
     specify do
       expect { form.save }.to raise_error ApplicationForm::FormError
     end

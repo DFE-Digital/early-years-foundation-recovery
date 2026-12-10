@@ -8,7 +8,7 @@ class Page < ContentfulModel::Base
 
   # @return [String]
   def self.content_type_id
-    'static'
+    "static"
   end
 
   # @param name [String]

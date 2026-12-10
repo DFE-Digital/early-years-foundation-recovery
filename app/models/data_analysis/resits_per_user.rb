@@ -6,10 +6,10 @@ module DataAnalysis
       # @return [Array<String>]
       def column_names
         [
-          'Module',
-          'User ID',
-          'Role',
-          'Resit Attempts',
+          "Module",
+          "User ID",
+          "Role",
+          "Resit Attempts",
         ]
       end
 

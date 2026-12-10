@@ -5,13 +5,13 @@ class LearningController < ApplicationController
 
   helper_method :module_progress
 
-  layout 'hero'
+  layout "hero"
 
   # GET /my-modules
   def show
     @current_modules = Training::Module.live.select { |mod| started?(mod) && !completed?(mod) }
     @available_modules = Training::Module.live.reject { |mod| started?(mod) || mod.draft? }
-    track('learning_page')
+    track("learning_page")
   end
 
   def migrate_progress_if_needed

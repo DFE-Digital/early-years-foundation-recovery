@@ -1,17 +1,17 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::AveragePassScores do
   let(:headers) do
     [
-      'Module',
-      'Average Pass Score',
+      "Module",
+      "Average Pass Score",
     ]
   end
 
   let(:rows) do
     [
       {
-        module_name: 'alpha',
+        module_name: "alpha",
         pass_score: 100.0,
       },
     ]
@@ -24,5 +24,5 @@ RSpec.describe DataAnalysis::AveragePassScores do
     create :assessment, :failed
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

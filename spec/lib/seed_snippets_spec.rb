@@ -1,14 +1,14 @@
-require 'rails_helper'
-require 'seed_snippets'
+require "rails_helper"
+require "seed_snippets"
 
 RSpec.describe SeedSnippets do
   subject(:locales) { described_class.new.call }
 
-  it 'dot separated key -> Page::Resource#name' do
-    expect(locales.first[:name]).to eq 'activemodel.errors.models.user.attributes.first_name.blank'
+  it "dot separated key -> Page::Resource#name" do
+    expect(locales.first[:name]).to eq "activemodel.errors.models.user.attributes.first_name.blank"
   end
 
-  it 'value -> Page::Resource#body' do
-    expect(locales.first[:body]).to eq 'Enter a first name.'
+  it "value -> Page::Resource#body" do
+    expect(locales.first[:body]).to eq "Enter a first name."
   end
 end

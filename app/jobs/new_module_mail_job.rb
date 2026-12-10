@@ -8,7 +8,7 @@ class NewModuleMailJob < MailJob
   def run(release_id)
     super do
       log "cache key #{Training::Module.cache_key}"
-      log 'recalculating key...'
+      log "recalculating key..."
       Training::Module.reset_cache_key!
       log "cache key #{Training::Module.cache_key}"
 

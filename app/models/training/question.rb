@@ -2,7 +2,7 @@ module Training
   class Question < Content
     # @return [String]
     def self.content_type_id
-      'question'
+      "question"
     end
 
     # @see Answer
@@ -16,10 +16,10 @@ module Training
 
     # @return [String] powered by JSON not type
     def to_partial_path
-      partial = multi_select? ? 'check_boxes' : 'radio_buttons'
+      partial = multi_select? ? "check_boxes" : "radio_buttons"
 
       if feedback_question?
-        partial = 'text_area' if only_text?
+        partial = "text_area" if only_text?
         "feedback/#{partial}"
       else
         partial = "learning_#{partial}" if formative_question?
@@ -179,36 +179,36 @@ module Training
 
     # @return [Array<Array>]
     CONFIDENCE_OPTIONS = [
-      ['Very confident', true],
-      ['Somewhat confident', true],
-      ['Neutral', true],
-      ['Not very confident', true],
-      ['Not confident at all', true],
+      ["Very confident", true],
+      ["Somewhat confident", true],
+      ["Neutral", true],
+      ["Not very confident", true],
+      ["Not confident at all", true],
     ].freeze
 
     # @return [Array<Array>]
     LEGACY_CONFIDENCE_OPTIONS = [
-      ['Strongly agree', true],
-      ['Agree', true],
-      ['Neither agree nor disagree', true],
-      ['Disagree', true],
-      ['Strongly disagree', true],
+      ["Strongly agree", true],
+      ["Agree", true],
+      ["Neither agree nor disagree", true],
+      ["Disagree", true],
+      ["Strongly disagree", true],
     ].freeze
 
     # @return [Array<Array>]
     PRECONFIDENCE_OPTIONS = [
-      ['Very confident', true],
-      ['Somewhat confident', true],
-      ['Neutral', true],
-      ['Not very confident', true],
-      ['Not confident at all', true],
+      ["Very confident", true],
+      ["Somewhat confident", true],
+      ["Neutral", true],
+      ["Not very confident", true],
+      ["Not confident at all", true],
     ].freeze
 
     # @note Default values are not available to Contentful JSON fields
     # @return [Array<Array>]
     DRAFT_OPTIONS = [
-      ['Wrong answer'],
-      ['Correct answer', true],
+      ["Wrong answer"],
+      ["Correct answer", true],
     ].freeze
 
     # @return [Array<Array>]

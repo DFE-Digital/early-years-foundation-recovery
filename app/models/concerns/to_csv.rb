@@ -1,4 +1,4 @@
-require 'csv'
+require "csv"
 
 module ToCsv
   extend ActiveSupport::Concern

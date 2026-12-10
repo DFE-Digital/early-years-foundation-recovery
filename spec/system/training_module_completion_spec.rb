@@ -1,13 +1,13 @@
-require 'rails_helper'
+require "rails_helper"
 
-RSpec.describe 'Training Module completion', type: :system do
-  include_context 'with user'
-  include_context 'with automated path'
+RSpec.describe "Training Module completion", type: :system do
+  include_context "with user"
+  include_context "with automated path"
 
-  context 'when all answers are correct' do
-    let(:fixture) { 'spec/support/ast/alpha-pass-response-skip-feedback.yml' }
+  context "when all answers are correct" do
+    let(:fixture) { "spec/support/ast/alpha-pass-response-skip-feedback.yml" }
 
-    it 'records answers and milestones' do
+    it "records answers and milestones" do
       %w[
         module_start
         user_note_created
@@ -24,14 +24,14 @@ RSpec.describe 'Training Module completion', type: :system do
       expect(Response.count(&:correct)).to be 17
 
       expect(Note.count).to be 1
-      expect(Note.first.body).to eq 'hello world'
+      expect(Note.first.body).to eq "hello world"
     end
   end
 
-  context 'when the assessment threshold is not passed' do
-    let(:fixture) { 'spec/support/ast/alpha-fail-response.yml' }
+  context "when the assessment threshold is not passed" do
+    let(:fixture) { "spec/support/ast/alpha-fail-response.yml" }
 
-    it 'records answers and milestones' do
+    it "records answers and milestones" do
       %w[
         module_start
         user_note_created
@@ -55,7 +55,7 @@ RSpec.describe 'Training Module completion', type: :system do
       expect(Response.count(&:correct)).to be 0
 
       expect(Note.count).to be 1
-      expect(Note.first.body).to eq 'hello world'
+      expect(Note.first.body).to eq "hello world"
     end
   end
 end

@@ -1,14 +1,14 @@
-require 'rails_helper'
-require 'support/shared/with_progress'
+require "rails_helper"
+require "support/shared/with_progress"
 
 RSpec.describe CourseProgress do
   subject(:course) { described_class.new(user: user) }
 
-  include_context 'with progress'
+  include_context "with progress"
 
-  unless ENV['CONTENTFUL_PREVIEW'] == 'true'
-    describe '#current_modules' do
-      it 'returns a list of modules in progress' do
+  unless ENV["CONTENTFUL_PREVIEW"] == "true"
+    describe "#current_modules" do
+      it "returns a list of modules in progress" do
         expect(course.current_modules).to be_empty
 
         start_module(alpha)
@@ -26,8 +26,8 @@ RSpec.describe CourseProgress do
     end
   end
 
-  describe '#available_modules' do
-    it 'returns a list of modules that can be started' do
+  describe "#available_modules" do
+    it "returns a list of modules that can be started" do
       # Initially, all published modules should be available
       expect(course.available_modules.map(&:name)).to eq %w[alpha bravo charlie]
 
@@ -50,9 +50,9 @@ RSpec.describe CourseProgress do
     end
   end
 
-  unless ENV['CONTENTFUL_PREVIEW'] == 'true'
-    describe '#debug_summary' do
-      it 'summarises information' do
+  unless ENV["CONTENTFUL_PREVIEW"] == "true"
+    describe "#debug_summary" do
+      it "summarises information" do
         expect(course.debug_summary).to eq(
           <<~SUMMARY,
             ---
@@ -105,15 +105,15 @@ RSpec.describe CourseProgress do
     end
   end
 
-  describe '#completed_all_modules?' do
-    it 'is false when no modules completed' do
+  describe "#completed_all_modules?" do
+    it "is false when no modules completed" do
       expect(course.completed_all_modules?).to be false
     end
   end
 
-  unless ENV['CONTENTFUL_PREVIEW'] == 'true'
-    describe '#debug_summary' do
-      it 'summarises information' do
+  unless ENV["CONTENTFUL_PREVIEW"] == "true"
+    describe "#debug_summary" do
+      it "summarises information" do
         expect(course.debug_summary).to eq(
           <<~SUMMARY,
             ---

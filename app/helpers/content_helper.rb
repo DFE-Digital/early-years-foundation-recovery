@@ -1,4 +1,4 @@
-require 'ostruct'
+require "ostruct"
 
 module ContentHelper
   ALLOWED_TAGS = %w[
@@ -63,7 +63,7 @@ module ContentHelper
   # @param key [String]
   # @param args [Hash]
   # @return [String]
-  def m(key, headings_start_with: 'l', **args)
+  def m(key, headings_start_with: "l", **args)
     markdown = I18n.exists?(key, scope: args[:scope]) ? t(key, **args) : key.to_s
 
     rendered_html = CustomMarkdown.render(markdown, headings_start_with: headings_start_with, filter_html: true)
@@ -76,22 +76,22 @@ module ContentHelper
   # @return [String]
   def completed_modules_table
     mods = current_user.course.completed_modules
-    header = ['Module name', 'Date completed', 'Actions']
+    header = ["Module name", "Date completed", "Actions"]
     rows = mods.map do |mod, timestamp|
       [
         govuk_link_to(mod.title, training_module_path(mod.name)),
-        timestamp.to_date.strftime('%-d %B %Y'),
-        govuk_link_to('View certificate', training_module_page_path(mod.name, mod.certificate_page.name)),
+        timestamp.to_date.strftime("%-d %B %Y"),
+        govuk_link_to("View certificate", training_module_page_path(mod.name, mod.certificate_page.name)),
       ]
     end
 
-    govuk_table(rows: [header, *rows], caption: 'Completed modules')
+    govuk_table(rows: [header, *rows], caption: "Completed modules")
   end
 
   # @param mod [Training::Module]
   # @return [String]
   def training_module_image(mod)
-    image_tag mod.thumbnail_url, alt: '', title: ''
+    image_tag mod.thumbnail_url, alt: "", title: ""
   end
 
   # @param icon [String, Symbol] Fontawesome icon name
@@ -122,11 +122,11 @@ module ContentHelper
     colour =
       case status
       when :completed then nil
-      when :not_started then 'grey'
-      when :started then 'yellow'
+      when :not_started then "grey"
+      when :started then "yellow"
       end
 
-    govuk_tag(text: t(status, scope: 'module_indicator'), colour: colour)
+    govuk_tag(text: t(status, scope: "module_indicator"), colour: colour)
   end
 
   # @return [String]
@@ -141,7 +141,7 @@ module ContentHelper
 
   # return [Resource, OpenStruct]
   def important_information_banner
-    Page::Resource.by_name('important_information_banner.body')
+    Page::Resource.by_name("important_information_banner.body")
   end
 
 private

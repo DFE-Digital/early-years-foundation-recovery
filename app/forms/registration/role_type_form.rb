@@ -7,9 +7,9 @@ module Registration
     # @return [Array<Trainee::Role>]
     def role_types
       if user.childminder?
-        Trainee::Role.by_group('childminder')
+        Trainee::Role.by_group("childminder")
       else
-        Trainee::Role.by_group('other')
+        Trainee::Role.by_group("other")
       end
     end
 

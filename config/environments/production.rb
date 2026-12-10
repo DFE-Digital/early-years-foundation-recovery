@@ -1,4 +1,4 @@
-require 'active_support/core_ext/integer/time'
+require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -18,11 +18,11 @@ Rails.application.configure do
 
   # Ensures that a master key has been made available in either ENV["RAILS_MASTER_KEY"]
   # or in config/master.key. This key is used to decrypt credentials (and other encrypted files).
-  config.require_master_key = ENV['SECRET_KEY_BASE'].blank?
+  config.require_master_key = ENV["SECRET_KEY_BASE"].blank?
 
   # Disable serving static files from the `/public` folder by default since
   # Apache or NGINX already handles this.
-  config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present?
+  config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present?
 
   # Do not fallback to assets pipeline if a precompiled asset is missed.
   config.assets.compile = false
@@ -45,7 +45,7 @@ Rails.application.configure do
   end
 
   # Use integration GOV.UK One Login environment for development and staging.
-  if %w[development staging].include?(ENV['ENVIRONMENT'])
+  if %w[development staging].include?(ENV["ENVIRONMENT"])
     config.gov_one_base_uri = credentials.dig(:gov_one, :integration, :base_uri)
     config.gov_one_private_key = credentials.dig(:gov_one, :integration, :private_key)
     config.gov_one_client_id = credentials.dig(:gov_one, :integration, :client_id)
@@ -69,12 +69,12 @@ Rails.application.configure do
   # Prepend all log lines with the following tags.
   config.log_tags = [:request_id]
 
-  if ENV['REDIS_URL'].present?
+  if ENV["REDIS_URL"].present?
     config.cache_store = [
       :redis_cache_store,
       {
-        url: ENV.fetch('REDIS_URL'),
-        namespace: ENV.fetch('CACHE_NAMESPACE', 'early-years-foundation-recovery'),
+        url: ENV.fetch("REDIS_URL"),
+        namespace: ENV.fetch("CACHE_NAMESPACE", "early-years-foundation-recovery"),
         expires_in: 1.hour,
         connect_timeout: 1,
         read_timeout: 1,
@@ -97,7 +97,7 @@ Rails.application.configure do
 
   # Configure default url for email
   # Needs to be set as the URL for the production app.
-  config.action_mailer.default_url_options = { host: ENV['DOMAIN'] }
+  config.action_mailer.default_url_options = { host: ENV["DOMAIN"] }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
@@ -113,15 +113,15 @@ Rails.application.configure do
   # require "syslog/logger"
   # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new "app-name")
 
-  if ENV['RAILS_LOG_TO_STDOUT'].present?
-    require Rails.root.join('lib/opentelemetry_configuration')
+  if ENV["RAILS_LOG_TO_STDOUT"].present?
+    require Rails.root.join("lib/opentelemetry_configuration")
 
     stdout_logger           = ActiveSupport::Logger.new($stdout)
     stdout_logger.formatter = config.log_formatter
     stdout_logger           = ActiveSupport::TaggedLogging.new(stdout_logger)
 
     if OpenTelemetryConfiguration.logs_enabled?
-      require Rails.root.join('lib/telemetry_logger')
+      require Rails.root.join("lib/telemetry_logger")
       telemetry_logger = ActiveSupport::TaggedLogging.new(TelemetryLogger.new)
       config.logger = ActiveSupport::BroadcastLogger.new(stdout_logger, telemetry_logger)
     else

@@ -6,9 +6,9 @@ class ModuleOverviewDecorator < DelegateClass(ModuleProgress)
   # @return [String]
   def description
     if unvisited_count <= 20
-      I18n.t('my_learning.progress.remaining', num: unvisited_count)
+      I18n.t("my_learning.progress.remaining", num: unvisited_count)
     else
-      I18n.t('my_learning.progress.viewed', num: visited_count)
+      I18n.t("my_learning.progress.viewed", num: visited_count)
     end
   end
 
@@ -102,13 +102,13 @@ private
   # @param page [Training::Page, Training::Question, Training::Video]
   # @return [String]
   def heading(page)
-    page.certificate? ? 'Complete module' : page.heading
+    page.certificate? ? "Complete module" : page.heading
   end
 
   # @param pages [Array<Training::Page, Training::Question, Training::Video>]
   # @return [String]
   def page_count(pages)
-    I18n.t('my_learning.page_count', num: pages.size) unless pages.one?
+    I18n.t("my_learning.page_count", num: pages.size) unless pages.one?
   end
 
   # @param submodule [Integer]

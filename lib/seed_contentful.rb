@@ -1,5 +1,5 @@
 # :nocov:
-require 'contentful/management'
+require "contentful/management"
 
 # CMS client and factories with logging
 # @see https://github.com/contentful/contentful-management.rb
@@ -17,9 +17,9 @@ private
   # @param message [String]
   # @return [String, nil]
   def log(message)
-    if ENV['RAILS_LOG_TO_STDOUT'].present?
+    if ENV["RAILS_LOG_TO_STDOUT"].present?
       Rails.logger.info(message)
-    elsif ENV['VERBOSE'].present?
+    elsif ENV["VERBOSE"].present?
       puts message
     end
   end

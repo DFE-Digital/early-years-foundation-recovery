@@ -13,7 +13,7 @@
 #     include_context 'with automated path'
 #     let(:fixture) { 'spec/support/ast/bespoke-module-journey.yml' }
 #
-RSpec.shared_context 'with automated path' do
+RSpec.shared_context "with automated path" do
   let(:mod) { Training::Module.by_name(:alpha) }
   let(:happy) { true }
   # Or

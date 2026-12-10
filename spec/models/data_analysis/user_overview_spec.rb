@@ -1,43 +1,43 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::UserOverview do
-  include_context 'with progress'
+  include_context "with progress"
   let(:headers) do
     [
-      'Registration Complete',
-      'Registration Incomplete',
-      'Reregistered',
-      'Registered Since Private Beta',
-      'Private Beta Only Registration Incomplete',
-      'Private Beta Only Registration Complete',
-      'Registration Events',
-      'Private Beta Registration Events',
-      'Public Beta Registration Events',
-      'Total',
-      'Locked Out',
-      'Confirmed',
-      'Unconfirmed',
-      'GovOne',
-      'User Defined Roles',
-      'Started Learning',
-      'Not Started Learning',
-      'With Notes',
-      'With Notes Percentage',
-      'Without Notes',
-      'Without Notes Percentage',
-      'Training Mail Recipients',
-      'Early Years Recipients',
-      'Complete Registration Mail Recipients',
-      'Start Training Mail Recipients',
-      'Continue Training Mail Recipients',
-      'New Module Mail Recipients',
-      'Pre-prod Test Recipients',
-      'Closed',
-      'Terms and Conditions Agreed',
-      'Received Mail Yesterday',
-      'Received Mail Today',
-      'User Email Success',
-      'User Email Fail',
+      "Registration Complete",
+      "Registration Incomplete",
+      "Reregistered",
+      "Registered Since Private Beta",
+      "Private Beta Only Registration Incomplete",
+      "Private Beta Only Registration Complete",
+      "Registration Events",
+      "Private Beta Registration Events",
+      "Public Beta Registration Events",
+      "Total",
+      "Locked Out",
+      "Confirmed",
+      "Unconfirmed",
+      "GovOne",
+      "User Defined Roles",
+      "Started Learning",
+      "Not Started Learning",
+      "With Notes",
+      "With Notes Percentage",
+      "Without Notes",
+      "Without Notes Percentage",
+      "Training Mail Recipients",
+      "Early Years Recipients",
+      "Complete Registration Mail Recipients",
+      "Start Training Mail Recipients",
+      "Continue Training Mail Recipients",
+      "New Module Mail Recipients",
+      "Pre-prod Test Recipients",
+      "Closed",
+      "Terms and Conditions Agreed",
+      "Received Mail Yesterday",
+      "Received Mail Today",
+      "User Email Success",
+      "User Email Fail",
     ]
   end
 
@@ -83,8 +83,8 @@ RSpec.describe DataAnalysis::UserOverview do
 
   let(:user) do
     create :user, :registered,
-           email: 'user@education.gov.uk', notify_callback: {
-             notification_type: 'email', sent_at: Time.zone.today, status: 'delivered'
+           email: "user@education.gov.uk", notify_callback: {
+             notification_type: "email", sent_at: Time.zone.today, status: "delivered"
            }
   end
 
@@ -101,9 +101,9 @@ RSpec.describe DataAnalysis::UserOverview do
   let(:release) { create(:release) }
 
   before do
-    create :module_release, release_id: release.id, module_position: 1, name: 'alpha'
-    create :module_release, release_id: release.id, module_position: 2, name: 'bravo'
-    create :module_release, release_id: release.id, module_position: 3, name: 'charlie'
+    create :module_release, release_id: release.id, module_position: 1, name: "alpha"
+    create :module_release, release_id: release.id, module_position: 2, name: "bravo"
+    create :module_release, release_id: release.id, module_position: 3, name: "charlie"
 
     # user#1
     complete_module alpha, 1.minute
@@ -112,14 +112,14 @@ RSpec.describe DataAnalysis::UserOverview do
 
     # user#2 user#3 with notes - also create UserModuleProgress records
     create :note, user: user_two
-    UserModuleProgress.create!(user: user_two, module_name: 'alpha', started_at: 2.days.ago, completed_at: 1.day.ago)
-    UserModuleProgress.create!(user: user_two, module_name: 'bravo', started_at: 2.days.ago, completed_at: 1.day.ago)
-    UserModuleProgress.create!(user: user_two, module_name: 'charlie', started_at: 1.day.ago)
+    UserModuleProgress.create!(user: user_two, module_name: "alpha", started_at: 2.days.ago, completed_at: 1.day.ago)
+    UserModuleProgress.create!(user: user_two, module_name: "bravo", started_at: 2.days.ago, completed_at: 1.day.ago)
+    UserModuleProgress.create!(user: user_two, module_name: "charlie", started_at: 1.day.ago)
 
     create :note, user: user_three
-    UserModuleProgress.create!(user: user_three, module_name: 'alpha', started_at: 2.days.ago, completed_at: 1.day.ago)
-    UserModuleProgress.create!(user: user_three, module_name: 'bravo', started_at: 1.day.ago)
-    UserModuleProgress.create!(user: user_three, module_name: 'charlie', started_at: 2.days.ago, completed_at: 1.day.ago)
+    UserModuleProgress.create!(user: user_three, module_name: "alpha", started_at: 2.days.ago, completed_at: 1.day.ago)
+    UserModuleProgress.create!(user: user_three, module_name: "bravo", started_at: 1.day.ago)
+    UserModuleProgress.create!(user: user_three, module_name: "charlie", started_at: 2.days.ago, completed_at: 1.day.ago)
 
     # user#4 complete registration notification
     create :user, :confirmed, confirmed_at: 4.weeks.ago
@@ -132,11 +132,11 @@ RSpec.describe DataAnalysis::UserOverview do
 
     modules.each do |mod|
       allow(mod).to receive(:release_email_requested?)
-        .and_return(mod.name == 'charlie')
+        .and_return(mod.name == "charlie")
     end
 
     allow(Training::Module).to receive(:live).and_return(modules)
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

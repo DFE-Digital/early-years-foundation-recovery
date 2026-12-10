@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe CalculateModuleState do
   subject(:service) { described_class.new(user: user) }
@@ -8,11 +8,11 @@ RSpec.describe CalculateModuleState do
   let(:day_three) { Time.zone.local(2000, 0o1, 0o3) } # complete alpha
   let(:day_five) { Time.zone.local(2000, 0o1, 0o5) } # complete bravo
 
-  include_context 'with events'
+  include_context "with events"
 
-  describe '#call' do
-    context 'when there is no module activity' do
-      it 'records no module state' do
+  describe "#call" do
+    context "when there is no module activity" do
+      it "records no module state" do
         expect(service.call).to eq({})
       end
     end
@@ -23,8 +23,8 @@ RSpec.describe CalculateModuleState do
       end
 
       # @see BackfillModuleState
-      it 'fails to calculate duration' do
-        expect(service.call).to eq('alpha' => nil)
+      it "fails to calculate duration" do
+        expect(service.call).to eq("alpha" => nil)
       end
     end
 
@@ -33,47 +33,47 @@ RSpec.describe CalculateModuleState do
         user.update!(module_time_to_completion: { alpha: 999 })
       end
 
-      it 'does not update duration' do
-        expect(service.call).to eq('alpha' => 999)
+      it "does not update duration" do
+        expect(service.call).to eq("alpha" => 999)
       end
     end
 
-    context 'when a module is started' do
+    context "when a module is started" do
       before do
-        create_event(user, 'module_start', day_one, 'alpha')
+        create_event(user, "module_start", day_one, "alpha")
       end
 
-      it 'records a value of zero' do
-        expect(service.call).to eq('alpha' => 0)
+      it "records a value of zero" do
+        expect(service.call).to eq("alpha" => 0)
       end
     end
 
-    context 'when a module is completed' do
+    context "when a module is completed" do
       before do
-        create_event(user, 'module_start', day_one, 'alpha')
-        create_event(user, 'module_complete', day_three, 'alpha')
+        create_event(user, "module_start", day_one, "alpha")
+        create_event(user, "module_complete", day_three, "alpha")
       end
 
-      it 'records a value greater than zero' do
-        expect(service.call).to eq('alpha' => 172_800)
+      it "records a value greater than zero" do
+        expect(service.call).to eq("alpha" => 172_800)
       end
 
-      context 'and the next module is started' do
+      context "and the next module is started" do
         before do
-          create_event(user, 'module_start', day_two, 'bravo')
+          create_event(user, "module_start", day_two, "bravo")
         end
 
-        it 'appends the module to the state object' do
-          expect(service.call).to eq('alpha' => 172_800, 'bravo' => 0)
+        it "appends the module to the state object" do
+          expect(service.call).to eq("alpha" => 172_800, "bravo" => 0)
         end
 
-        context 'and then completed' do
+        context "and then completed" do
           before do
-            create_event(user, 'module_complete', day_five, 'bravo')
+            create_event(user, "module_complete", day_five, "bravo")
           end
 
-          it 'calculates the delta between named events in seconds' do
-            expect(service.call).to eq('alpha' => 172_800, 'bravo' => 259_200)
+          it "calculates the delta between named events in seconds" do
+            expect(service.call).to eq("alpha" => 172_800, "bravo" => 259_200)
           end
         end
       end

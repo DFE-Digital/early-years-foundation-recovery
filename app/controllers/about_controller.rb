@@ -2,19 +2,19 @@ class AboutController < ApplicationController
   helper_method :mods,
                 :mod
 
-  layout 'hero'
+  layout "hero"
 
   def show
     redirect_to course_overview_path if mod.draft?
-    track('about_module_page', cms: true, mod: mod.name, mod_uid: mod.id)
+    track("about_module_page", cms: true, mod: mod.name, mod_uid: mod.id)
   end
 
   def experts
-    track('experts_page', cms: true)
+    track("experts_page", cms: true)
   end
 
   def course
-    track('course_overview_page', cms: true)
+    track("course_overview_page", cms: true)
   end
 
 private

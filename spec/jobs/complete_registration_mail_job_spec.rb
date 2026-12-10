@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe CompleteRegistrationMailJob do
   # Must have confirmed email 4 weeks ago and not have completed registration
@@ -13,5 +13,5 @@ RSpec.describe CompleteRegistrationMailJob do
     ]
   end
 
-  it_behaves_like 'an email prompt'
+  it_behaves_like "an email prompt"
 end

@@ -1,10 +1,10 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::UserModuleOrder do
   let(:headers) do
     [
-      'Following Linear Sequence',
-      'Not Following Linear Sequence',
+      "Following Linear Sequence",
+      "Not Following Linear Sequence",
     ]
   end
 
@@ -26,5 +26,5 @@ RSpec.describe DataAnalysis::UserModuleOrder do
     create :user, :registered, module_time_to_completion: { alpha: 2, charlie: 1, bravo: 3 }
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

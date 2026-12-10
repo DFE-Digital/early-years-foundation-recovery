@@ -16,7 +16,7 @@ module Caching
 
   # @return [String] default "initial"
   def cache_key
-    cache.get_or_default('cache_key', 'initial')
+    cache.get_or_default("cache_key", "initial")
   end
 
   # memoise latest release timestamp & prevent cache overload
@@ -25,6 +25,6 @@ module Caching
   # @return [String] old key
   def reset_cache_key!
     cache.clear if cache.size > 2_000
-    cache.get_and_set('cache_key', Release.cache_key || cache_key)
+    cache.get_and_set("cache_key", Release.cache_key || cache_key)
   end
 end

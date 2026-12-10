@@ -8,7 +8,7 @@ class CreateResponse < ActiveRecord::Migration[7.0]
       t.boolean :archived, default: false
       t.boolean :correct
       t.references :user_assessment, null: true, foreign_key: true
-      t.index %i[user_id training_module question_name], name: 'user_question'
+      t.index %i[user_id training_module question_name], name: "user_question"
       t.timestamps
     end
   end
