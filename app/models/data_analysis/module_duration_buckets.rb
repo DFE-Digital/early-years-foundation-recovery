@@ -3,21 +3,21 @@ module DataAnalysis
     include ToCsv
 
     BUCKETS = [
-      { label: '0-20 minutes',     range: 0..(20 * 60) },
-      { label: '21-30 minutes',    range: (20 * 60 + 1)..(30 * 60) },
-      { label: '31-45 minutes',    range: (30 * 60 + 1)..(45 * 60) },
-      { label: '46-60 minutes',    range: (45 * 60 + 1)..(60 * 60) },
-      { label: 'Over 60 minutes',  range: (60 * 60 + 1)..Float::INFINITY },
+      { label: "0-20 minutes",     range: 0..(20 * 60) },
+      { label: "21-30 minutes",    range: (20 * 60 + 1)..(30 * 60) },
+      { label: "31-45 minutes",    range: (30 * 60 + 1)..(45 * 60) },
+      { label: "46-60 minutes",    range: (45 * 60 + 1)..(60 * 60) },
+      { label: "Over 60 minutes",  range: (60 * 60 + 1)..Float::INFINITY },
     ].freeze
 
     class << self
       def column_names
         [
-          'Module Name',
-          'Completed Count',
-          'Average Minutes',
-          'Median Minutes',
-          'P90 Minutes',
+          "Module Name",
+          "Completed Count",
+          "Average Minutes",
+          "Median Minutes",
+          "P90 Minutes",
           *BUCKETS.map { |b| b[:label] },
         ]
       end
@@ -92,7 +92,7 @@ module DataAnalysis
       end
 
       def header_key(label)
-        label.downcase.gsub(/[^a-z0-9]+/, '_').gsub(/^_+|_+$/, '').to_sym
+        label.downcase.gsub(/[^a-z0-9]+/, "_").gsub(/^_+|_+$/, "").to_sym
       end
     end
   end

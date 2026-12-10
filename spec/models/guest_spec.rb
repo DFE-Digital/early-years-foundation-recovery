@@ -1,24 +1,24 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Guest, type: :model do
   subject(:guest) { described_class.new(visit: visit) }
 
   let(:visit) { create :visit }
 
-  it 'needs a visit' do
+  it "needs a visit" do
     expect { described_class.new }.to raise_error Dry::Struct::Error
     expect { guest }.not_to raise_error
   end
 
-  describe '#guest?' do
+  describe "#guest?" do
     specify do
       expect(guest).to be_guest
     end
   end
 
-  describe '#response_for_shared' do
+  describe "#response_for_shared" do
     before do
-      create :response, question_name: content.name, training_module: 'course'
+      create :response, question_name: content.name, training_module: "course"
     end
 
     let(:content) { Course.config.pages.first }
@@ -29,7 +29,7 @@ RSpec.describe Guest, type: :model do
     end
   end
 
-  describe '#course_started?' do
+  describe "#course_started?" do
     specify do
       expect(guest).not_to be_course_started
     end

@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Training::Answer, type: :model do
   # Q. Is the Earth flat?
@@ -7,41 +7,41 @@ RSpec.describe Training::Answer, type: :model do
   end
 
   let(:json) do
-    [%w[True], ['False', true]]
+    [%w[True], ["False", true]]
   end
 
-  describe '#options' do
-    it 'can be disabled' do
+  describe "#options" do
+    it "can be disabled" do
       expect(answer.options.first).not_to be_disabled
       expect(answer.options(disabled: true).first).to be_disabled
     end
 
-    it 'can be checked' do
+    it "can be checked" do
       expect(answer.options.first).not_to be_checked
       expect(answer.options(checked: [1]).first).to be_checked
       expect(answer.options(checked: [1]).last).not_to be_checked
     end
   end
 
-  describe '#valid?' do
-    context 'when valid (radio)' do
+  describe "#valid?" do
+    context "when valid (radio)" do
       specify { expect(answer).to be_valid }
     end
 
-    context 'when valid (checkbox)' do
+    context "when valid (checkbox)" do
       # Q. Planets in our solar system?
       let(:json) do
         [
           %w[Kepler-22B],
-          ['Venus', true],
-          ['Mars', true],
+          ["Venus", true],
+          ["Mars", true],
         ]
       end
 
       specify { expect(answer).to be_valid }
     end
 
-    context 'when empty' do
+    context "when empty" do
       let(:json) do
         []
       end
@@ -49,7 +49,7 @@ RSpec.describe Training::Answer, type: :model do
       specify { expect(answer).not_to be_valid }
     end
 
-    context 'when only one option exists' do
+    context "when only one option exists" do
       let(:json) do
         [%w[True]]
       end
@@ -57,7 +57,7 @@ RSpec.describe Training::Answer, type: :model do
       specify { expect(answer).not_to be_valid }
     end
 
-    context 'when no option is correct' do
+    context "when no option is correct" do
       let(:json) do
         [%w[True], %w[False]]
       end
@@ -65,9 +65,9 @@ RSpec.describe Training::Answer, type: :model do
       specify { expect(answer).not_to be_valid }
     end
 
-    context 'when a label is blank' do
+    context "when a label is blank" do
       let(:json) do
-        [%w[True], ['', true]]
+        [%w[True], ["", true]]
       end
 
       specify { expect(answer).not_to be_valid }

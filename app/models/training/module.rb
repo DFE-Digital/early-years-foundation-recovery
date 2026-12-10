@@ -4,13 +4,13 @@ module Training
       # @param mod [Training::Module]
       # @return [Hash]
       def serialize(mod)
-        super('id' => mod.id)
+        super("id" => mod.id)
       end
 
       # @param hash [Hash]
       # @return [Training::Module]
       def deserialize(hash)
-        klass.by_id(hash['id'])
+        klass.by_id(hash["id"])
       end
 
       # @return [Class]
@@ -27,7 +27,7 @@ module Training
 
     # @return [String]
     def self.content_type_id
-      'trainingModule'
+      "trainingModule"
     end
 
     # @return [Array<Training::Module>]
@@ -86,7 +86,7 @@ module Training
 
     # @return [String, nil] cached result
     def thumbnail_url
-      return '//external-image-resource-placeholder' if fields[:image].blank?
+      return "//external-image-resource-placeholder" if fields[:image].blank?
 
       fetch_or_store self.class.to_key(fields[:image].id) do
         ContentfulModel::Asset.find(fields[:image].id).url
@@ -165,17 +165,17 @@ module Training
 
     # @return [Training::Page]
     def content_start
-      pages_by_type('sub_module_intro').first
+      pages_by_type("sub_module_intro").first
     end
 
     # @return [Training::Page]
     def first_intro_page
-      pages_by_type('text_page').first
+      pages_by_type("text_page").first
     end
 
     # @return [Training::Page]
     def first_content_page
-      pages_by_type('topic_intro').first
+      pages_by_type("topic_intro").first
     end
 
     # @return [Training::Page]

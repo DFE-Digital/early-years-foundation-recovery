@@ -23,14 +23,14 @@ module TelemetrySanitizer
   def self.sanitize(value)
     value
       .to_s
-      .scrub('')
+      .scrub("")
       .gsub(SENSITIVE_HEADER, '\1\2\1\3[FILTERED]')
       .gsub(SENSITIVE_ASSIGNMENT) { |assignment| redact_sensitive_assignment(assignment, Regexp.last_match) }
-      .gsub(EMAIL_ADDRESS, '[FILTERED]')
-      .gsub(IP_ADDRESS, '[FILTERED]')
-      .gsub(QUERY_STRING, '?[FILTERED]')
+      .gsub(EMAIL_ADDRESS, "[FILTERED]")
+      .gsub(IP_ADDRESS, "[FILTERED]")
+      .gsub(QUERY_STRING, "?[FILTERED]")
       .byteslice(0, MAX_MESSAGE_BYTES)
-      .scrub('')
+      .scrub("")
   end
 
   def self.redact_sensitive_assignment(assignment, match)

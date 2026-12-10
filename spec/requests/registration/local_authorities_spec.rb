@@ -1,6 +1,6 @@
-require 'rails_helper'
+require "rails_helper"
 
-RSpec.describe 'Registration local authority', type: :request do
+RSpec.describe "Registration local authority", type: :request do
   subject(:user) do
     create :user, :named,
            setting_type_id: Trainee::Setting.with_roles.sample.name
@@ -8,14 +8,14 @@ RSpec.describe 'Registration local authority', type: :request do
 
   before { sign_in user }
 
-  describe 'GET /registration/local_authority/edit' do
-    it 'returns http success' do
+  describe "GET /registration/local_authority/edit" do
+    it "returns http success" do
       get edit_registration_local_authority_path
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe 'PATCH /registration/local_authority' do
+  describe "PATCH /registration/local_authority" do
     let(:update_user) do
       patch registration_local_authority_path, params: {
         user: {
@@ -24,27 +24,27 @@ RSpec.describe 'Registration local authority', type: :request do
       }
     end
 
-    context 'with available option' do
+    context "with available option" do
       let(:local_authority) { Trainee::Authority.all.sample.name }
 
-      it 'updates user' do
+      it "updates user" do
         expect { update_user }.to change { user.reload.local_authority }.to(local_authority)
       end
 
-      it 'redirects to role form' do
+      it "redirects to role form" do
         update_user
         expect(response).to redirect_to(edit_registration_role_type_path)
       end
     end
 
-    context 'with no option' do
-      let(:local_authority) { '' }
+    context "with no option" do
+      let(:local_authority) { "" }
 
-      it 'does not update user' do
+      it "does not update user" do
         expect { update_user }.not_to(change { user.reload.local_authority })
       end
 
-      it 'does not redirect' do
+      it "does not redirect" do
         update_user
         expect(response).not_to redirect_to edit_registration_role_type_path
       end

@@ -1,10 +1,10 @@
 class SettingsController < ApplicationController
   def show
     if template_valid?
-      track('static_page')
+      track("static_page")
       render template
     else
-      render 'errors/not_found'
+      render "errors/not_found"
     end
   end
 
@@ -12,7 +12,7 @@ class SettingsController < ApplicationController
     set_analytics_preference
 
     if settings_params[:settings_updated].present?
-      flash[:notice] = t(:flash, scope: 'cookie_policy', path: root_path)
+      flash[:notice] = t(:flash, scope: "cookie_policy", path: root_path)
     end
 
     redirect_to request_path

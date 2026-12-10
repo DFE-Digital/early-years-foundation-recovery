@@ -2,7 +2,7 @@ FactoryBot.define do
   factory :assessment do
     association :user, :registered
 
-    training_module { 'alpha' }
+    training_module { "alpha" }
     started_at { Time.zone.now }
 
     trait :failed do

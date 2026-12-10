@@ -25,10 +25,10 @@ Devise.setup do |config|
   # Configure the e-mail address which will be shown in Devise::Mailer,
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
-  config.mailer_sender = 'please-change-me-at-config-initializers-devise@example.com'
+  config.mailer_sender = "please-change-me-at-config-initializers-devise@example.com"
 
   # Configure the class responsible to send e-mails.
-  config.mailer = 'NotifyMailer'
+  config.mailer = "NotifyMailer"
 
   # Configure the parent class responsible to send e-mails.
   # config.parent_mailer = 'ActionMailer::Base'
@@ -37,7 +37,7 @@ Devise.setup do |config|
   # Load and configure the ORM. Supports :active_record (default) and
   # :mongoid (bson_ext recommended) by default. Other ORMs may be
   # available as additional gems.
-  require 'devise/orm/active_record'
+  require "devise/orm/active_record"
 
   # ==> Configuration for any authentication mechanism
   # Configure which keys are used when authenticating a user. The default is
@@ -273,14 +273,14 @@ Devise.setup do |config|
     scope: %i[openid email],
     response_type: :code,
     client_options: {
-      scheme: gov_one_uri.scheme || 'https',
+      scheme: gov_one_uri.scheme || "https",
       host: gov_one_uri.host   || Rails.application.config.gov_one_base_uri,
-      port: gov_one_uri.port   || (gov_one_uri.scheme == 'http' ? 80 : 443),
+      port: gov_one_uri.port   || (gov_one_uri.scheme == "http" ? 80 : 443),
       identifier: Rails.application.config.gov_one_client_id,
-      redirect_uri: 'users/auth/openid_connect/callback',
+      redirect_uri: "users/auth/openid_connect/callback",
     },
     authorize_params: {
-      prompt: 'login',
+      prompt: "login",
     },
   }
 

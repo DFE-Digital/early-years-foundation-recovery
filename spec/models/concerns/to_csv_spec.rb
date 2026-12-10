@@ -1,8 +1,8 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe ToCsv do
-  describe '.to_csv' do
-    context 'when .dashboard_headers or .dashboard are undefined' do
+  describe ".to_csv" do
+    context "when .dashboard_headers or .dashboard are undefined" do
       subject(:klass) do
         Class.new do
           include ToCsv
@@ -14,7 +14,7 @@ RSpec.describe ToCsv do
       end
     end
 
-    context 'when .dashboard_headers and .dashboard are empty' do
+    context "when .dashboard_headers and .dashboard are empty" do
       subject(:klass) do
         Class.new do
           include ToCsv
@@ -29,12 +29,12 @@ RSpec.describe ToCsv do
         end
       end
 
-      it 'returns an empty csv string' do
+      it "returns an empty csv string" do
         expect(klass.to_csv).to eq("\n")
       end
     end
 
-    context 'when .dashboard_headers and .dashboard are populated' do
+    context "when .dashboard_headers and .dashboard are populated" do
       subject(:klass) do
         Class.new do
           include ToCsv
@@ -48,11 +48,11 @@ RSpec.describe ToCsv do
           def self.dashboard
             [
               {
-                string: 'A Half',
+                string: "A Half",
                 as_percentage: 0.5,
               },
               {
-                string: 'A Third',
+                string: "A Third",
                 as_percentage: 1.0 / 3,
               },
             ]
@@ -60,7 +60,7 @@ RSpec.describe ToCsv do
         end
       end
 
-      it 'returns a formatted csv string' do
+      it "returns a formatted csv string" do
         expect(klass.to_csv).to eq <<~CSV
           Uncoerced,Coerced
           A Half,50.0%
@@ -69,13 +69,13 @@ RSpec.describe ToCsv do
       end
     end
 
-    describe 'when using a custom batch size' do
+    describe "when using a custom batch size" do
       before do
-        create_list :response, 5, question_type: 'confidence'
-        create_list :event, 5, name: 'module_start'
+        create_list :response, 5, question_type: "confidence"
+        create_list :event, 5, name: "module_start"
       end
 
-      it 'exports all rows' do
+      it "exports all rows" do
         expect(Response.to_csv(batch_size: 2).split("\n").count).to eq(6)
         expect(Event.to_csv(batch_size: 2).split("\n").count).to eq(6)
       end

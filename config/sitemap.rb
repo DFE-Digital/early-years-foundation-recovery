@@ -30,12 +30,12 @@ SitemapGenerator::Sitemap.create do
   end
 
   # settings
-  add setting_path('cookie-policy')
+  add setting_path("cookie-policy")
 
   # errors
-  add '/404'
-  add '/500'
-  add '/503'
+  add "/404"
+  add "/500"
+  add "/503"
 
   add course_overview_path
   add experts_path

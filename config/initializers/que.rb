@@ -17,8 +17,8 @@ end
 #
 Que.error_notifier = proc do |error, job|
   Sentry.with_scope do |scope|
-    scope.set_tags(component: 'que-worker', job_class: job[:job_class], queue: job[:queue])
-    scope.set_context('que_job', job)
+    scope.set_tags(component: "que-worker", job_class: job[:job_class], queue: job[:queue])
+    scope.set_context("que_job", job)
     Sentry.capture_exception(error)
   end
 end

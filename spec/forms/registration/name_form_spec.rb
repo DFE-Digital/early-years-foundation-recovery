@@ -1,11 +1,11 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Registration::NameForm do
   subject(:form) { described_class.new(user: user) }
 
   let(:user) { create(:user) }
 
-  describe '#validate' do
+  describe "#validate" do
     let(:first_name_errors) { form.errors[:first_name] }
     let(:last_name_errors) { form.errors[:last_name] }
 
@@ -15,9 +15,9 @@ RSpec.describe Registration::NameForm do
       form.validate
     end
 
-    context 'without input' do
-      let(:first_name) { '' }
-      let(:last_name) { '' }
+    context "without input" do
+      let(:first_name) { "" }
+      let(:last_name) { "" }
 
       specify do
         expect(first_name_errors).to be_present
@@ -25,9 +25,9 @@ RSpec.describe Registration::NameForm do
       end
     end
 
-    context 'with input' do
-      let(:first_name) { 'foo' }
-      let(:last_name) { 'bar' }
+    context "with input" do
+      let(:first_name) { "foo" }
+      let(:last_name) { "bar" }
 
       specify do
         expect(first_name_errors).not_to be_present

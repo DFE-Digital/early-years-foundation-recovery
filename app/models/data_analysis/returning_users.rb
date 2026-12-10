@@ -5,9 +5,9 @@ module DataAnalysis
     class << self
       # @return [Array<String>]
       def column_names
-        ['Weekly Returning Users',
-         'Monthly Returning Users',
-         'Quarterly Returning Users']
+        ["Weekly Returning Users",
+         "Monthly Returning Users",
+         "Quarterly Returning Users"]
       end
 
       # @return [Array<Hash{Symbol => Mixed}>]
@@ -27,7 +27,7 @@ module DataAnalysis
       # @return [Integer]
       def visits_count(time_range)
         visits = Visit.where(started_at: time_range)
-        visits.group(:user_id).having('count(user_id) > 1').count.size
+        visits.group(:user_id).having("count(user_id) > 1").count.size
       end
 
       # @return [Integer]

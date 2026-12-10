@@ -3,7 +3,7 @@ module SidebarHelper
     items = [
       {
         key: :course,
-        text: t('about.heading'),
+        text: t("about.heading"),
         href: course_overview_path,
       },
     ]
@@ -20,7 +20,7 @@ module SidebarHelper
 
     items << {
       key: :experts,
-      text: t('experts.heading'),
+      text: t("experts.heading"),
       href: experts_path,
     }
 

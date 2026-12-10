@@ -7,10 +7,10 @@ class ApplicationJob < Que::Job
   # @return [void]
   def run(*)
     start_time = Time.zone.now
-    log 'running'
+    log "running"
 
     if duplicate_job_queued?
-      raise DuplicateJobError, 'already queued'
+      raise DuplicateJobError, "already queued"
     elsif block_given?
       yield
     end
@@ -41,9 +41,9 @@ private
     message = "#{self.class.name} in #{ENV['ENVIRONMENT']}: #{message}"
     Sentry.capture_message(message, level: level) if Rails.env.production?
 
-    if ENV['RAILS_LOG_TO_STDOUT'].present?
+    if ENV["RAILS_LOG_TO_STDOUT"].present?
       Rails.logger.info(message)
-    elsif ENV['VERBOSE'].present?
+    elsif ENV["VERBOSE"].present?
       puts message
     end
   end

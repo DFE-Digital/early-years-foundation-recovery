@@ -20,7 +20,7 @@ class CustomPreprocessor < GovukMarkdown::Preprocessor
   #
   # @return [CustomPreprocessor]
   def two_thirds
-    pattern = build_regexp('two_thirds')
+    pattern = build_regexp("two_thirds")
     @output = output.gsub(pattern) do
       text, image = split_content Regexp.last_match(1)
       left_markup = nested_markdown(text)
@@ -36,7 +36,7 @@ class CustomPreprocessor < GovukMarkdown::Preprocessor
   #
   # @return [CustomPreprocessor]
   def button
-    pattern = build_regexp('button')
+    pattern = build_regexp("button")
     @output = output.gsub(pattern) do
       text, link = hyperlink Regexp.last_match(1)
 
@@ -54,7 +54,7 @@ class CustomPreprocessor < GovukMarkdown::Preprocessor
   #
   # @return [CustomPreprocessor]
   def external
-    pattern = build_regexp('external')
+    pattern = build_regexp("external")
     @output = output.gsub(pattern) do
       text, link = hyperlink Regexp.last_match(1)
 
@@ -76,7 +76,7 @@ class CustomPreprocessor < GovukMarkdown::Preprocessor
   #
   # @return [CustomPreprocessor]
   def quote
-    pattern = build_regexp('quote')
+    pattern = build_regexp("quote")
     @output = output.gsub(pattern) do
       quote, citation = split_content Regexp.last_match(1)
       quote_template.render(nil, quote: nested_markdown(quote), citation: citation)
@@ -86,22 +86,22 @@ class CustomPreprocessor < GovukMarkdown::Preprocessor
 
   # @return [CustomPreprocessor]
   def brain
-    pattern = build_regexp('brain')
-    @output = output.gsub(pattern) { learning_prompt 'brain', Regexp.last_match(1) }
+    pattern = build_regexp("brain")
+    @output = output.gsub(pattern) { learning_prompt "brain", Regexp.last_match(1) }
     self
   end
 
   # @return [CustomPreprocessor]
   def book
-    pattern = build_regexp('book')
-    @output = output.gsub(pattern) { learning_prompt 'book', Regexp.last_match(1) }
+    pattern = build_regexp("book")
+    @output = output.gsub(pattern) { learning_prompt "book", Regexp.last_match(1) }
     self
   end
 
   # @return [CustomPreprocessor]
   def info
-    pattern = build_regexp('info')
-    @output = output.gsub(pattern) { learning_prompt 'info', Regexp.last_match(1) }
+    pattern = build_regexp("info")
+    @output = output.gsub(pattern) { learning_prompt "info", Regexp.last_match(1) }
     self
   end
 
@@ -134,17 +134,17 @@ private
 
   # @return [Slim::Template]
   def two_thirds_template
-    @two_thirds_template ||= Slim::Template.new('app/views/markup/_two_thirds.html.slim')
+    @two_thirds_template ||= Slim::Template.new("app/views/markup/_two_thirds.html.slim")
   end
 
   # @return [Slim::Template]
   def prompt_template
-    @prompt_template ||= Slim::Template.new('app/views/markup/_prompt.html.slim')
+    @prompt_template ||= Slim::Template.new("app/views/markup/_prompt.html.slim")
   end
 
   # @return [Slim::Template]
   def quote_template
-    @quote_template ||= Slim::Template.new('app/views/markup/_quote.html.slim')
+    @quote_template ||= Slim::Template.new("app/views/markup/_quote.html.slim")
   end
 end
 
@@ -169,11 +169,11 @@ class CustomRenderer < GovukMarkdown::Renderer
   def header(text, heading_level)
     css_class =
       case heading_level
-      when 1 then 'govuk-heading-l'
-      when 2 then 'govuk-heading-m'
-      else 'govuk-heading-s'
+      when 1 then "govuk-heading-l"
+      when 2 then "govuk-heading-m"
+      else "govuk-heading-s"
       end
-    css_class = 'govuk-heading-l' if text.eql?('Who this training is for') || text.eql?('Modules') || text.eql?('Why you should take this training')
+    css_class = "govuk-heading-l" if text.eql?("Who this training is for") || text.eql?("Modules") || text.eql?("Why you should take this training")
 
     # Use Rails sanitize helper and parameterize for robust slug generation
     sanitized_text = ActionView::Base.full_sanitizer.sanitize(text)
@@ -184,7 +184,7 @@ end
 
 module CustomMarkdown
   def self.render(markdown, **options)
-    renderer = CustomRenderer.new(options, { with_toc_data: true, link_attributes: { class: 'govuk-link' } })
+    renderer = CustomRenderer.new(options, { with_toc_data: true, link_attributes: { class: "govuk-link" } })
     Redcarpet::Markdown.new(renderer, tables: true, no_intra_emphasis: true).render(markdown).strip
   end
 end

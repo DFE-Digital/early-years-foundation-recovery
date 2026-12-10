@@ -1,20 +1,20 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::SettingPassRate do
   let(:headers) do
     [
-      'Setting',
-      'Pass Percentage',
-      'Pass Count',
-      'Fail Percentage',
-      'Fail Count',
+      "Setting",
+      "Pass Percentage",
+      "Pass Count",
+      "Fail Percentage",
+      "Fail Count",
     ]
   end
 
   let(:rows) do
     [
       {
-        setting_type: 'Childminder as part of an agency',
+        setting_type: "Childminder as part of an agency",
         pass_percentage: 0.6666666666666666,
         pass_count: 2,
         fail_percentage: 0.33333333333333337,
@@ -32,5 +32,5 @@ RSpec.describe DataAnalysis::SettingPassRate do
     create :assessment, :passed, user: user_two
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

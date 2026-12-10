@@ -30,7 +30,7 @@ module Registration
     # @param country [String]
     # @return [Boolean]
     def england_selected?(country)
-      country.casecmp('England').zero?
+      country.casecmp("England").zero?
     end
   end
 end

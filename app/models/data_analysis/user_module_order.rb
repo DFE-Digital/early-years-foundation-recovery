@@ -6,8 +6,8 @@ module DataAnalysis
       # @return [Array<String>]
       def column_names
         [
-          'Following Linear Sequence',
-          'Not Following Linear Sequence',
+          "Following Linear Sequence",
+          "Not Following Linear Sequence",
         ]
       end
 

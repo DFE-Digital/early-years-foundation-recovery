@@ -1,5 +1,5 @@
 class ConfidenceCheckProgress < ApplicationRecord
-  self.table_name = 'confidence_check_progress'
+  self.table_name = "confidence_check_progress"
 
   belongs_to :user
 
@@ -7,8 +7,8 @@ class ConfidenceCheckProgress < ApplicationRecord
   validates :check_type, presence: true, inclusion: { in: %w[pre post] }
   validates :module_name, uniqueness: { scope: %i[user_id check_type] }
 
-  scope :pre_check, -> { where(check_type: 'pre') }
-  scope :post_check, -> { where(check_type: 'post') }
+  scope :pre_check, -> { where(check_type: "pre") }
+  scope :post_check, -> { where(check_type: "post") }
   scope :started, -> { where.not(started_at: nil) }
   scope :completed, -> { where.not(completed_at: nil) }
   scope :skipped, -> { where.not(skipped_at: nil).where(completed_at: nil) }
@@ -59,7 +59,7 @@ class ConfidenceCheckProgress < ApplicationRecord
   # @param module_name [String]
   # @return [ConfidenceCheckProgress, nil]
   def self.record_skip(user:, module_name:)
-    progress = find_or_initialize_by(user: user, module_name: module_name, check_type: 'pre')
+    progress = find_or_initialize_by(user: user, module_name: module_name, check_type: "pre")
     return progress if progress.completed_at.present?
 
     progress.skipped_at ||= Time.zone.now

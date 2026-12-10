@@ -10,7 +10,7 @@ class FeedbackPaginationDecorator < PaginationDecorator
 
   # @return [String]
   def heading
-    'Additional feedback'
+    "Additional feedback"
   end
 
 private

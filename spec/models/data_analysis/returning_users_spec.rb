@@ -1,10 +1,10 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe DataAnalysis::ReturningUsers do
   let(:headers) do
-    ['Weekly Returning Users',
-     'Monthly Returning Users',
-     'Quarterly Returning Users']
+    ["Weekly Returning Users",
+     "Monthly Returning Users",
+     "Quarterly Returning Users"]
   end
 
   let(:rows) do
@@ -28,5 +28,5 @@ RSpec.describe DataAnalysis::ReturningUsers do
     Visit.create!(id: 6, user_id: 1, started_at: Time.zone.today.beginning_of_quarter)
   end
 
-  it_behaves_like 'a data export model'
+  it_behaves_like "a data export model"
 end

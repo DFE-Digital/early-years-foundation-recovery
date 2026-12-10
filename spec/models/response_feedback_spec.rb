@@ -1,22 +1,22 @@
-require 'rails_helper'
+require "rails_helper"
 
-RSpec.describe Response, '#feedback', type: :model do
+RSpec.describe Response, "#feedback", type: :model do
   let(:user) { create :user }
   let(:params) do
     {
-      training_module: 'alpha',
+      training_module: "alpha",
       correct: true,
       user: user,
-      question_type: 'feedback',
+      question_type: "feedback",
     }
   end
 
   # validate answers array
-  describe '#answers' do
+  describe "#answers" do
     subject(:response) do
       build :response,
             **params,
-            question_name: 'feedback-skippable',
+            question_name: "feedback-skippable",
             answers: [1]
     end
 

@@ -10,7 +10,7 @@ class MailJob < ApplicationJob
 
   # @return [Symbol]
   def self.template
-    name.underscore.delete_suffix('_mail_job').to_sym
+    name.underscore.delete_suffix("_mail_job").to_sym
   end
 
   # @return [String]
@@ -20,7 +20,7 @@ class MailJob < ApplicationJob
 
   # @return [Boolean]
   def self.enqueue?
-    Types::Params::Bool[ENV.fetch('DELIVERY_QUEUE', Rails.env.production?)]
+    Types::Params::Bool[ENV.fetch("DELIVERY_QUEUE", Rails.env.production?)]
   end
 
   def run(*)

@@ -31,7 +31,7 @@ module DataAnalysis
           not_completed_modules(user).map do |module_name|
             {
               module_name: module_name,
-              experience: user.early_years_experience || 'Unknown',
+              experience: user.early_years_experience || "Unknown",
             }
           end
         end

@@ -6,10 +6,10 @@ module Registration
       form.where_you_live = user_params[:where_you_live]
 
       if form.save
-        track('user_where_you_live_change', success: true)
+        track("user_where_you_live_change", success: true)
         redirect_to(reviewing? ? resume_registration_path : edit_registration_setting_type_path)
       else
-        track('user_where_you_live_change', success: false)
+        track("user_where_you_live_change", success: false)
         render :edit, status: :unprocessable_content
       end
     end

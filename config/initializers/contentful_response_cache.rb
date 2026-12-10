@@ -1,4 +1,4 @@
-require 'digest'
+require "digest"
 
 # Cache HTTP data rather than SDK models so each worker hydrates its own entries.
 module ContentfulResponseCache
@@ -26,9 +26,9 @@ private
 
   def response_cache_key(url, query, headers)
     query = Array(query).sort_by { |key, _value| key.to_s }
-    fingerprint = Digest::SHA256.hexdigest([url, query, headers['Authorization']].to_json)
+    fingerprint = Digest::SHA256.hexdigest([url, query, headers["Authorization"]].to_json)
 
-    ['contentful', 'responses', 'v1', Page.cache_key, fingerprint]
+    ["contentful", "responses", "v1", Page.cache_key, fingerprint]
   end
 end
 

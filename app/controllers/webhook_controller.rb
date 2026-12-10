@@ -11,11 +11,11 @@ private
   end
 
   def webhook_auth_scope
-    'contentful-webhook'
+    "contentful-webhook"
   end
 
   def webhook_token?
-    token = request.headers['BOT'].to_s
+    token = request.headers["BOT"].to_s
     expected = Rails.configuration.contentful_webhook_token.to_s
 
     token.present? && expected.present? &&
