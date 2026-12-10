@@ -94,4 +94,34 @@ namespace :eyfs do
       end
     end
   end
+
+  namespace :unsubscribe do
+    desc "Unsubscribe a list of users from all emails"
+    task :user, [:emails] => :environment do |_task, args|
+      email_list = args.to_a.join(",").presence || ENV["UNSUBSCRIBE_USER_EMAILS"]
+      raise ArgumentError, "Provide a list of user emails as eyfs:unsubscribe:user[emails] or UNSUBSCRIBE_USER_EMAILS" if email_list.blank?
+
+      emails = email_list.split(",").map(&:strip).reject(&:blank?)
+      users = User.where(email: emails)
+
+      puts "Unsubscribing the following users from all emails:"
+      users.each do |user|
+        puts "- id: #{user.id}, email: #{user.email}, subscribed: #{user.training_emails_recipient? ? 'yes' : 'no'}"
+      end
+
+      $stdout.puts "Continue? (y/n)"
+      input = $stdin.gets&.strip
+
+      if input == "y"
+        puts "Continuing..."
+        users.each do |user|
+          user.update!(training_emails: false)
+          puts "User #{user.email} unsubscribed from all emails"
+        end
+      else
+        puts "Aborting..."
+        exit 1
+      end
+    end
+  end
 end
