@@ -53,6 +53,8 @@ locals {
     "OTEL_EXPORTER_OTLP_ENDPOINT"            = "http://localhost:4318/v1/traces"
     "WEB_CONCURRENCY"                        = var.webapp_config_web_concurrency
     "WEBSITES_CONTAINER_START_TIME_LIMIT"    = 720
+    "BASIC_AUTH_USERNAME"                    = var.webapp_config_basic_auth_username
+    "BASIC_AUTH_PASSWORD"                    = var.webapp_config_basic_auth_password
   }, local.redis_app_settings)
 
   webapp_slot_app_settings = merge({
@@ -142,5 +144,7 @@ locals {
     "OTEL_EXPORTER_OTLP_ENDPOINT"            = "http://localhost:4318/v1/traces"
     "WEB_CONCURRENCY"                        = var.webapp_config_web_concurrency
     "WEBSITES_CONTAINER_START_TIME_LIMIT"    = 720
+    "BASIC_AUTH_USERNAME"                    = var.webapp_config_basic_auth_username
+    "BASIC_AUTH_PASSWORD"                    = var.webapp_config_basic_auth_password
   }
 }

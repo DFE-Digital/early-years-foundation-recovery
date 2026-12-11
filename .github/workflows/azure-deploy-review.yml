@@ -123,6 +123,8 @@ jobs:
         if: steps.state.outputs.action == 'deploy'
         env:
           REVIEW_APP_URL: ${{ steps.resources.outputs.url }}
+          BASIC_AUTH_USERNAME: ${{ secrets.WEBAPP_CONFIG_BASIC_AUTH_USERNAME }}
+          BASIC_AUTH_PASSWORD: ${{ secrets.WEBAPP_CONFIG_BASIC_AUTH_PASSWORD }}
         run: bash .github/scripts/smoke_sign_in.sh "$REVIEW_APP_URL" review
 
       - name: Setup Node
@@ -136,6 +138,8 @@ jobs:
         env:
           REVIEW_APP_URL: ${{ steps.resources.outputs.url }}
           GOV_ONE_CLIENT_ID: review-${{ env.PR_NUMBER }}
+          BASIC_AUTH_USERNAME: ${{ secrets.WEBAPP_CONFIG_BASIC_AUTH_USERNAME }}
+          BASIC_AUTH_PASSWORD: ${{ secrets.WEBAPP_CONFIG_BASIC_AUTH_PASSWORD }}
         run: |
           corepack enable
           yarn install --immutable

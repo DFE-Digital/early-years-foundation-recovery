@@ -10,6 +10,8 @@ database and uses a GOV.UK One Login simulator instead of real One Login account
    development environment still apply.
 3. Open the URL in the PR's **Review app verified** comment. The comment includes
    the commit that was tested.
+4. The review app is behind basic authentication. Use the credentials from the [Confluence project documentation][confluence]. Share credentials with people who need access
+   through an approved secure channel; do not put them in the PR or issues.
 
 New commits update the same app, including documentation-only changes. Review apps
 are only available for PRs from this repository, not forks.
@@ -171,3 +173,5 @@ confirm Azure support arrangements with the platform owner.
 Before wider use, agree a concurrent-app capacity limit and verify two apps running
 together, commit updates, and label-removal/PR-close cleanup. Record those results,
 the team demo and technical/product review in the PR or ticket.
+
+[confluence]: https://dfedigital.atlassian.net/wiki/spaces/EYCDTKHEYP/pages/6806110211/Staging+and+Development+environments

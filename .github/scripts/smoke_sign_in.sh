@@ -12,8 +12,28 @@ fi
 health_url="${base_url}/health"
 sign_in_url="${base_url}/users/sign-in"
 
+if [ "${BASIC_AUTH_USERNAME+x}" != "${BASIC_AUTH_PASSWORD+x}" ]; then
+  echo "BASIC_AUTH_USERNAME and BASIC_AUTH_PASSWORD must be set together" >&2
+  exit 1
+fi
+
 max_attempts=30
 sleep_seconds=10
+
+curl_sign_in() {
+  if [ -n "${BASIC_AUTH_USERNAME+x}" ]; then
+    local credentials="${BASIC_AUTH_USERNAME}:${BASIC_AUTH_PASSWORD}"
+    if [[ "$credentials" == *$'\n'* || "$credentials" == *$'\r'* ]]; then
+      echo "Basic auth credentials must not contain newline characters" >&2
+      return 1
+    fi
+    credentials="${credentials//\\/\\\\}"
+    credentials="${credentials//\"/\\\"}"
+    curl --config <(printf 'user = "%s"\n' "$credentials") "$@"
+  else
+    curl "$@"
+  fi
+}
 
 echo "Running smoke checks against ${base_url}"
 
@@ -35,7 +55,7 @@ done
 for attempt in $(seq 1 "${max_attempts}"); do
   echo "Waiting for sign-in page (${attempt}/${max_attempts})"
 
-  if page="$(curl --silent --show-error --fail --location --max-time 20 "${sign_in_url}")"; then
+  if page="$(curl_sign_in --silent --show-error --fail --location --max-time 20 "${sign_in_url}")"; then
     if grep -q "Continue to GOV.UK One Login" <<<"${page}"; then
       echo "Sign-in page includes GOV.UK One Login CTA"
 
