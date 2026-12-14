@@ -19,6 +19,15 @@ updates:
     labels:
       - dependencies
       - ruby
+    groups:
+      development-minor:
+        dependency-type: development
+        update-types:
+          - minor
+      production-minor:
+        dependency-type: production
+        update-types:
+          - minor
   -
     package-ecosystem: npm
     directory: "/"
@@ -30,3 +39,12 @@ updates:
     labels:
       - dependencies
       - frontend
+    groups:
+      development-minor:
+        dependency-type: development
+        update-types:
+          - minor
+      production-minor:
+        dependency-type: production
+        update-types:
+          - minor
