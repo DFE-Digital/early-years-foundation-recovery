@@ -207,7 +207,7 @@ resource "azurerm_application_gateway" "agw" {
 
   identity {
     type         = "UserAssigned"
-    identity_ids = [var.kv_mi_id]
+    identity_ids = [var.kv_reader_identity_id]
   }
 
   ssl_certificate {
