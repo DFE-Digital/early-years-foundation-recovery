@@ -67,6 +67,7 @@ module "network" {
   kv_certificate_authority_admin_phone_no   = var.kv_certificate_authority_admin_phone_no
   kv_certificate_label                      = var.kv_certificate_label
   kv_certificate_subject                    = var.kv_certificate_subject
+  as_service_principal_object_id            = var.as_service_principal_object_id
   # Key Vault role assignments are deferred until the principals are available.
   # kv_officer_object_id       = var.kv_officer_object_id
   # kv_administrator_object_id = var.kv_administrator_object_id
@@ -101,7 +102,6 @@ module "webapp" {
   location                                 = var.azure_region
   resource_group                           = azurerm_resource_group.rg.name
   resource_name_prefix                     = var.resource_name_prefix
-  as_service_principal_object_id           = var.as_service_principal_object_id
   asp_sku                                  = var.asp_sku
   webapp_admin_email_address               = var.admin_email_address
   webapp_worker_count                      = var.webapp_worker_count
@@ -119,9 +119,7 @@ module "webapp" {
   webapp_health_check_eviction_time_in_min = 10
   agw_subnet_id                            = module.network.agw_subnet_id
   agw_pip_id                               = module.network.agw_pip_id
-  kv_id                                    = module.network.kv_id
   kv_cert_secret_id                        = module.network.kv_cert_secret_id
-  kv_mi_id                                 = module.network.kv_mi_id
   kv_reader_identity_id                    = module.network.kv_reader_identity_id
   insights_connection_string               = module.monitor.insights_connection_string
   instrumentation_key                      = module.monitor.insights_instrumentation_key
