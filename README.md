@@ -50,11 +50,14 @@ It is recommended to install Ruby, Postgres and Nodejs using asdf (see instructi
 
 ## Release Deployments
 
-The staging and production deployment workflows push release tags. They use the
-repository secret `RELEASE_TOKEN`, which must be a fine-grained personal access
-token limited to this repository with **Contents: read and write** and
-**Workflows: read and write** permissions. Configure it under
-**Settings > Secrets and variables > Actions > Repository secrets**.
+The staging and production deployment workflows use the repository secret
+`RELEASE_TOKEN` to push release tags. It must be a fine-grained personal access
+token with **Contents: read and write** and **Workflows: read and write**
+permissions.
+
+For an emergency production deployment without that token, disable the
+**Create Git release tag** input. The Docker image still receives the supplied
+version tag, but no matching Git tag is created.
 
 ## Rails Credentials
 
