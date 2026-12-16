@@ -48,6 +48,14 @@ It is recommended to install Ruby, Postgres and Nodejs using asdf (see instructi
 - [Prototype App][prototype-app]
 - [Flow Diagram][figma]
 
+## Release Deployments
+
+The staging and production deployment workflows push release tags. They use the
+repository secret `RELEASE_TOKEN`, which must be a fine-grained personal access
+token limited to this repository with **Contents: read and write** and
+**Workflows: read and write** permissions. Configure it under
+**Settings > Secrets and variables > Actions > Repository secrets**.
+
 ## Rails Credentials
 
 We use rails credentials to manage secrets; obtain the encryption keys from the dev team.
