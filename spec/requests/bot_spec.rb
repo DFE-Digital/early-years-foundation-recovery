@@ -26,6 +26,19 @@ RSpec.describe "Automated bot", type: :request do
     end
   end
 
+  context "when basic auth is enabled" do
+    include_context "when basic auth is enabled"
+
+    before do
+      get "/audit", headers: { "BOT" => "audit_token" }
+    end
+
+    it "can access the audit endpoint" do
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include "BOT ACCESS GRANTED"
+    end
+  end
+
   context "without header" do
     before do
       get "/audit"

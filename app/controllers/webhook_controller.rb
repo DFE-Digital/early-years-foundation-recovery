@@ -4,6 +4,9 @@ class WebhookController < ApplicationController
   # Contentful won't send a CSRF token, so skip this check for webhooks
   skip_before_action :verify_authenticity_token
 
+  # Skip basic auth for webhooks in dev and staging apps
+  skip_before_action :add_basic_auth
+
 private
 
   def authenticate_webhook!

@@ -24,12 +24,15 @@ resource "azurerm_key_vault" "rbackv" {
   soft_delete_retention_days = 90
   purge_protection_enabled   = true
 
-  enable_rbac_authorization     = true
-  public_network_access_enabled = false
+  enable_rbac_authorization = true
+  # Public endpoint stays firewalled (default Deny). App Gateway and App Service read the
+  # TLS certificate as trusted Azure services, and the deploy workflow temporarily allows
+  # the runner IP so Terraform can manage the certificate.
+  public_network_access_enabled = true
 
   network_acls {
     default_action = "Deny"
-    bypass         = "None"
+    bypass         = "AzureServices"
   }
 
   tags = {
@@ -37,8 +40,11 @@ resource "azurerm_key_vault" "rbackv" {
   }
 
   lifecycle {
-    ignore_changes = [tags]
+    # ip_rules are managed temporarily by the deploy workflow
+    ignore_changes = [tags, network_acls[0].ip_rules]
   }
+
+  #checkov:skip=CKV_AZURE_189:Firewalled (default Deny); public endpoint needed for trusted services and the deploy runner to manage the TLS certificate
 }
 
 resource "azurerm_private_endpoint" "rbackv" {
@@ -84,6 +90,24 @@ resource "azurerm_role_assignment" "kv_officer" {
   skip_service_principal_aad_check = true
 }
 
+resource "azurerm_role_assignment" "kv_app_service_certificate_user" {
+  provider = azurerm.keyvault_rbac
+
+  scope                            = azurerm_key_vault.rbackv.id
+  role_definition_name             = "Key Vault Certificate User"
+  principal_id                     = var.as_service_principal_object_id
+  skip_service_principal_aad_check = true
+}
+
+resource "azurerm_role_assignment" "kv_certificate_officer" {
+  provider = azurerm.keyvault_rbac
+
+  scope                            = azurerm_key_vault.rbackv.id
+  role_definition_name             = "Key Vault Certificates Officer"
+  principal_id                     = data.azurerm_client_config.az_config.object_id
+  skip_service_principal_aad_check = true
+}
+
 
 # The reader identity is attached to runtime workloads; keep the administrator identity separate.
 resource "azurerm_user_assigned_identity" "cl-identity-reader" {
@@ -100,6 +124,73 @@ resource "azurerm_user_assigned_identity" "cl-identity-administrator" {
   resource_group_name = var.resource_group
 
   # tags = local.common_tags
+}
+
+resource "azurerm_key_vault_certificate_issuer" "rbackv_ca" {
+  provider = azurerm.keyvault_rbac
+  count    = var.environment != "development" ? 1 : 0
+
+  name          = var.kv_certificate_authority_label
+  key_vault_id  = azurerm_key_vault.rbackv.id
+  provider_name = var.kv_certificate_authority_name
+  account_id    = var.kv_certificate_authority_username
+  password      = var.kv_certificate_authority_password
+
+  admin {
+    email_address = var.kv_certificate_authority_admin_email
+    first_name    = var.kv_certificate_authority_admin_first_name
+    last_name     = var.kv_certificate_authority_admin_last_name
+    phone         = var.kv_certificate_authority_admin_phone_no
+  }
+
+  depends_on = [azurerm_role_assignment.kv_certificate_officer]
+}
+
+resource "azurerm_key_vault_certificate" "rbackv_cert" {
+  provider = azurerm.keyvault_rbac
+  count    = var.environment != "development" ? 1 : 0
+
+  name         = var.kv_certificate_label
+  key_vault_id = azurerm_key_vault.rbackv.id
+
+  certificate_policy {
+    issuer_parameters {
+      name = var.kv_certificate_authority_label
+    }
+
+    key_properties {
+      exportable = true
+      key_size   = 2048
+      key_type   = "RSA"
+      reuse_key  = true
+    }
+
+    lifetime_action {
+      action {
+        action_type = "AutoRenew"
+      }
+
+      trigger {
+        days_before_expiry = 30
+      }
+    }
+
+    secret_properties {
+      content_type = "application/x-pkcs12"
+    }
+
+    x509_certificate_properties {
+      extended_key_usage = ["1.3.6.1.5.5.7.3.1", "1.3.6.1.5.5.7.3.2"]
+      key_usage          = ["digitalSignature", "keyEncipherment"]
+      subject            = var.kv_certificate_subject
+      validity_in_months = 12
+    }
+  }
+
+  depends_on = [
+    azurerm_key_vault_certificate_issuer.rbackv_ca,
+    azurerm_role_assignment.kv_certificate_officer,
+  ]
 }
 
 # Secrets

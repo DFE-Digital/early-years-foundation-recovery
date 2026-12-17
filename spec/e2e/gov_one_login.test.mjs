@@ -44,6 +44,11 @@ test('signs in through One Login and reuses the account in a fresh browser sessi
     page.on('requestfailed', request => diagnostics.push(`${new URL(request.url()).pathname}: ${request.failure()?.errorText}`));
 
     try {
+      await page.authenticate({
+        'username': process.env.BASIC_AUTH_USERNAME, 
+        'password': process.env.BASIC_AUTH_PASSWORD
+      });
+
       const protectedResponse = await page.goto(`${appUrl}${termsPath}`);
       assert.equal(protectedResponse.status(), 200);
       assert.equal(new URL(page.url()).pathname, '/users/sign-in', 'Registration requires a signed-in session');

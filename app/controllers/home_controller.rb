@@ -1,5 +1,6 @@
 class HomeController < ApplicationController
   before_action :authenticate_audit_bot!, only: %i[audit]
+  skip_before_action :add_basic_auth, only: %i[show audit]
 
   layout "hero"
 

@@ -77,6 +77,43 @@ RSpec.describe "Webhooks", type: :request do
     end
   end
 
+  context "when basic auth is enabled" do
+    include_context "when basic auth is enabled"
+
+    describe "POST /release" do
+      it "persists the latest release event without requiring basic auth" do
+        post "/release", params: release, as: :json, headers: { "BOT" => "contentful_token" }
+
+        expect(response).to have_http_status(:ok)
+        expect(Release.last.name).to eql "release"
+      end
+    end
+
+    describe "POST /change" do
+      it "persists the latest change event without requiring basic auth" do
+        post "/change", params: change, as: :json, headers: { "BOT" => "contentful_token" }
+
+        expect(response).to have_http_status(:ok)
+        expect(Release.last.name).to eql "change"
+      end
+    end
+
+    describe "POST /notify" do
+      let(:user) { create :user }
+
+      before do
+        user.mail_events.create!(template: "foo")
+      end
+
+      it "persists the callback without requiring basic auth" do
+        post "/notify", params: notify, as: :json, headers: { "Authorization" => "Bearer notify_token" }
+
+        expect(response).to have_http_status(:ok)
+        expect(User.email_status("delivered")).to include user.reload
+      end
+    end
+  end
+
   context "when unauthenticated" do
     describe "POST /release" do
       it "is denied" do

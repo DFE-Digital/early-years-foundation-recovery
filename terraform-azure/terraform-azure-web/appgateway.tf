@@ -207,7 +207,7 @@ resource "azurerm_application_gateway" "agw" {
 
   identity {
     type         = "UserAssigned"
-    identity_ids = [var.kv_mi_id]
+    identity_ids = [var.kv_reader_identity_id]
   }
 
   ssl_certificate {
@@ -217,7 +217,7 @@ resource "azurerm_application_gateway" "agw" {
 
   ssl_policy {
     policy_type = "Predefined"
-    policy_name = "AppGwSslPolicy20220101"
+    policy_name = "AppGwSslPolicy20220101S"
   }
 
   probe {

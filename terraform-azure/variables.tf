@@ -309,6 +309,15 @@ variable "webapp_config_web_concurrency" {
   type = string
 }
 
+variable "webapp_config_basic_auth_username" {
+  type      = string
+  sensitive = true
+}
+
+variable "webapp_config_basic_auth_password" {
+  type      = string
+  sensitive = true
+}
 
 # Key Vault role assignments are deferred until the principals are available.
 # variable "kv_officer_object_id" {

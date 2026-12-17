@@ -51,6 +51,12 @@ Rails.application.configure do
     config.gov_one_client_id = credentials.dig(:gov_one, :integration, :client_id)
   end
 
+  # Add basic auth in dev, staging and review apps
+  if %w[development staging review].include?(ENV["ENVIRONMENT"])
+    config.basic_auth_username = ENV["BASIC_AUTH_USERNAME"]
+    config.basic_auth_password = ENV["BASIC_AUTH_PASSWORD"]
+  end
+
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 

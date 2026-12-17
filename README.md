@@ -48,6 +48,17 @@ It is recommended to install Ruby, Postgres and Nodejs using asdf (see instructi
 - [Prototype App][prototype-app]
 - [Flow Diagram][figma]
 
+## Release Deployments
+
+The staging and production deployment workflows use the repository secret
+`RELEASE_TOKEN` to push release tags. It must be a fine-grained personal access
+token with **Contents: read and write** and **Workflows: read and write**
+permissions.
+
+For an emergency production deployment without that token, disable the
+**Create Git release tag** input. The Docker image still receives the supplied
+version tag, but no matching Git tag is created.
+
 ## Rails Credentials
 
 We use rails credentials to manage secrets; obtain the encryption keys from the dev team.
@@ -204,6 +215,29 @@ We intend to use [semantic versioning](https://semver.org/).
 [Staging][staging] is deployed from this [workflow][staging-workflow].
 [Production][production] is deployed from this [workflow][production-workflow].
 
+## Basic Auth for development and staging
+
+The development and staging apps are protected by HTTP Basic Auth. Their
+credentials are stored as GitHub Actions environment secrets, not in this
+repository:
+
+1. In the repository, open **Settings → Environments** and select `development`
+   or `staging`.
+2. Under **Environment secrets**, add or update
+   `WEBAPP_CONFIG_BASIC_AUTH_USERNAME` and
+   `WEBAPP_CONFIG_BASIC_AUTH_PASSWORD`. Set them separately in each environment
+   if the apps should use different credentials.
+3. Apply the changes to the app by running the **Terraform Deploy [Azure]**
+   workflow. Select the matching environment and **plan and apply**. The app
+   deployment workflows use the same secrets for their post-deployment smoke
+   checks, but do not update the app's configuration.
+
+Terraform passes these values to the app as `BASIC_AUTH_USERNAME` and
+`BASIC_AUTH_PASSWORD`. Share credentials with people who need access through an
+approved secure channel; do not put them in the README, issues, or pull requests.
+
+The current usernames and passwords are stored in the [Confluence][confluence-passwords] project documentation - make sure these are updated if they are ever changed!
+
 
 ## Smoke Tests
 
@@ -221,6 +255,10 @@ For example:
 ```sh
 $ .github/scripts/smoke_sign_in.sh https://eyrecovery-dev.azurewebsites.net
 ```
+
+For environments protected by HTTP Basic Auth, set `BASIC_AUTH_USERNAME` and
+`BASIC_AUTH_PASSWORD`. The credentials are used only for the sign-in page request
+and are not printed by the script.
 
 The script will:
 1. Poll `GET /health` until the app responds (up to 30 attempts, 10 seconds apart)
@@ -472,6 +510,7 @@ files can be found within tmp/<current date>
 [rails-template]: https://github.com/DFE-Digital/rails-template
 [ghcr]: https://github.com/dfe-digital/early-years-foundation-recovery/pkgs/container/early-years-foundation-recovery
 [confluence]: https://dfedigital.atlassian.net/wiki/spaces/ER/overview
+[confluence-passwords]: https://dfedigital.atlassian.net/wiki/spaces/ER/pages/6806110211/Staging+and+Development+environments
 [notify]: https://www.notifications.service.gov.uk
 [figma]: https://www.figma.com/file/FGW1NJJwnYRqoZ2DV0l5wW/Training-content?node-id=1%3A19
 [docker]: https://www.docker.com

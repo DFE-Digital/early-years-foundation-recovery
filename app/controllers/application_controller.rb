@@ -15,6 +15,7 @@ class ApplicationController < ActionController::Base
   include Auditing
   include Logging
   include Tracking
+  include BasicAuth
 
   def authenticate_registered_user!
     authenticate_user! unless user_signed_in?
