@@ -58,8 +58,8 @@ export default class extends Controller {
     event.preventDefault();
 
     const marker = this.activeMarker;
-    marker.focus({ preventScroll: true });
     this.reset();
+    marker.focus();
   }
 
   closeOutside(event) {
@@ -69,7 +69,7 @@ export default class extends Controller {
 
     const marker = this.activeMarker;
     this.reset();
-    marker.focus({ preventScroll: true });
+    marker.focus();
   }
 
   reset() {
@@ -92,13 +92,24 @@ export default class extends Controller {
     const desktopViewport = window.matchMedia(
       `(min-width: ${DESKTOP_BREAKPOINT}px)`,
     );
+    let isBelowImage = false;
     this.stopPositioning = autoUpdate(marker, popover, async () => {
       if (!desktopViewport.matches) {
         popover.style.removeProperty("left");
         popover.style.removeProperty("top");
+
+        // Reveal the panel once on opening or reflow, then allow manual scrolling.
+        if (!isBelowImage) {
+          isBelowImage = true;
+          const target = popover.offsetHeight > window.innerHeight
+            ? popover.querySelector(".hotspot-image__close")
+            : popover;
+          target.scrollIntoView({ block: "nearest", behavior: "instant" });
+        }
         return;
       }
 
+      isBelowImage = false;
       const placement = marker.dataset.desktopPlacement || "top";
       const bounds = {
         boundary: this.element.querySelector(".hotspot-image__canvas"),
