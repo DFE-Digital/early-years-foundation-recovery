@@ -7,8 +7,10 @@ import {
 } from "@floating-ui/dom";
 import { Controller } from "@hotwired/stimulus";
 
+const DESKTOP_BREAKPOINT = 769;
+
 export default class extends Controller {
-  static targets = ["fallback", "marker", "popover", "descriptions"];
+  static targets = ["fallback", "marker", "popover"];
 
   connect() {
     this.fallbackTargets.forEach((link) => {
@@ -19,12 +21,12 @@ export default class extends Controller {
       button.hidden = false;
     });
 
-    this.descriptionsTarget.hidden = true;
     this.reset();
   }
 
   toggle(event) {
     const marker = event.currentTarget;
+    marker.focus({ preventScroll: true });
     const wasOpen = marker.getAttribute("aria-expanded") === "true";
 
     this.reset();
@@ -38,9 +40,10 @@ export default class extends Controller {
 
     if (!popover) return;
 
-    marker.setAttribute("aria-expanded", "true");
     popover.hidden = false;
+    marker.setAttribute("aria-expanded", "true");
     this.activeMarker = marker;
+    this.activePopover = popover;
     this.positionPopover(marker, popover);
   }
 
@@ -50,12 +53,13 @@ export default class extends Controller {
     event.preventDefault();
 
     const marker = this.activeMarker;
-    marker.focus({ preventScroll: true });
     this.reset();
+    marker.focus();
   }
 
   closeOutside(event) {
-    if (this.element.contains(event.target)) return;
+    if (!this.activePopover || this.activePopover.contains(event.target)) return;
+    if (this.activeMarker.contains(event.target)) return;
 
     this.reset();
   }
@@ -73,18 +77,59 @@ export default class extends Controller {
     });
 
     this.activeMarker = null;
+    this.activePopover = null;
   }
 
   positionPopover(marker, popover) {
+    const desktopViewport = window.matchMedia(
+      `(min-width: ${DESKTOP_BREAKPOINT}px)`,
+    );
+    let isBelowImage = false;
     this.stopPositioning = autoUpdate(marker, popover, async () => {
+      if (!desktopViewport.matches) {
+        popover.style.removeProperty("left");
+        popover.style.removeProperty("top");
+
+        // Reveal the panel once on opening or reflow, then allow manual scrolling.
+        if (!isBelowImage) {
+          isBelowImage = true;
+          if (popover.contains(document.activeElement)) {
+            document.activeElement.scrollIntoView({ block: "nearest", behavior: "instant" });
+            return;
+          }
+
+          const markerTop = marker.getBoundingClientRect().top - 4;
+          const overflow =
+            popover.getBoundingClientRect().bottom - window.innerHeight;
+          // Keep the focused marker visible even if the panel cannot fit.
+          if (overflow > 0 && markerTop > 0) {
+            window.scrollBy({ top: Math.min(overflow, markerTop), behavior: "instant" });
+          }
+        }
+        return;
+      }
+
+      isBelowImage = false;
+      const placement = marker.dataset.desktopPlacement || "top";
+      const bounds = {
+        boundary: this.element.querySelector(".hotspot-image__canvas"),
+        rootBoundary: "document",
+        padding: 8,
+      };
+
       const { x, y } = await computePosition(marker, popover, {
-        placement: "top",
+        placement,
         strategy: "absolute",
-        middleware: [offset(12), flip({ padding: 16 }), shift({ padding: 16 })],
+        middleware: [offset(12), flip(bounds), shift(bounds)],
       });
 
-      // Ignore a result if this popover was closed while calculating.
-      if (this.activeMarker !== marker || popover.hidden) return;
+      // Ignore results after closing the popover or leaving the desktop layout.
+      if (
+        this.activeMarker !== marker ||
+        popover.hidden ||
+        !desktopViewport.matches
+      )
+        return;
 
       Object.assign(popover.style, {
         left: `${x}px`,

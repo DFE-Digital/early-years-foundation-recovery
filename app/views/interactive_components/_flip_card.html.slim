@@ -1,53 +1,47 @@
-.flip-card(
+li.flip-card(
   data-controller="flip-card"
   data-action="turbo:before-cache@document->flip-card#reset"
 )
   .flip-card__inner data-action="click->flip-card#toggle"
     .flip-card__face.flip-card__face--front(
       data-flip-card-target="front"
-      role="group"
-      tabindex="-1"
-      aria-labelledby="#{id}-question-heading"
-      aria-describedby="#{id}-question"
     )
       .flip-card__content
         i.fa-regular.fa-lightbulb.flip-card__icon aria-hidden="true"
         .flip-card__body
-          h2.govuk-heading-m id="#{id}-question-heading"
+          strong.govuk-heading-m id="#{id}-question-heading"
             | Question
+            span.govuk-visually-hidden= " #{position} of #{total}"
 
           p.govuk-body id="#{id}-question"
             = question
 
       button.flip-card__button(
         type="button"
-        aria-label="Click to reveal answer"
+        aria-labelledby="#{id}-question-heading #{id}-question #{id}-reveal-label"
       )
-        span.flip-card__button-text
+        span.flip-card__button-text id="#{id}-reveal-label"
           | Reveal answer
         i.fa-solid.flip-card__button__icon.fa-repeat aria-hidden="true"
 
     .flip-card__face.flip-card__face--back(
       data-flip-card-target="back"
-      role="group"
-      tabindex="-1"
-      aria-labelledby="#{id}-answer-heading"
-      aria-describedby="#{id}-answer"
     )
       .flip-card__content
         i.fa-regular.fa-lightbulb.flip-card__icon aria-hidden="true"
         .flip-card__body
-          h2.govuk-heading-m id="#{id}-answer-heading"
+          strong.govuk-heading-m id="#{id}-answer-heading"
             | Answer
+            span.govuk-visually-hidden= " to question #{position} of #{total}"
 
           p.govuk-body id="#{id}-answer"
             = answer
 
       button.flip-card__button(
         type="button"
-        aria-label="Click to return to question"
+        aria-labelledby="#{id}-answer-heading #{id}-answer #{id}-return-label"
       )
-        span.flip-card__button-text
+        span.flip-card__button-text id="#{id}-return-label"
           | Return to question
         i.fa-solid.flip-card__button__icon.fa-repeat aria-hidden="true"
 
@@ -56,8 +50,9 @@
       i.fa-regular.fa-lightbulb.flip-card__icon aria-hidden="true"
 
       .flip-card__body
-        h2.govuk-heading-m
+        strong.govuk-heading-m
           | Question
+          span.govuk-visually-hidden= " #{position} of #{total}"
 
         p.govuk-body 
           = question

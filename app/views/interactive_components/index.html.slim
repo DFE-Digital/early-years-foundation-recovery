@@ -7,18 +7,22 @@ h2.govuk-heading-l Flip cards
 
 p.govuk-body Consider each question, then select “Reveal answer”.
 
-.flip-card-grid
+ol.flip-card-grid role="list" aria-label="Questions"
   = render 'flip_card',
+      position: 1,
+      total: 2,
       id: 'partnerships',
       question: 'What is a possible barrier to building effective partnerships with parents and carers?',
       answer: 'Different work schedules can make it difficult to find a convenient time to communicate.'
 
   = render 'flip_card',
+      position: 2,
+      total: 2,
       id: 'communication',
       question: 'How could you make communication more accessible to parents and carers?',
       answer: 'Ask families about their preferred ways to communicate and offer suitable alternatives.'
 
-section aria-labelledby="hotspot-demo-heading"
+section.hotspot-image-demo aria-labelledby="hotspot-demo-heading"
   h2.govuk-heading-l id="hotspot-demo-heading"
     | Image hotspots
 
