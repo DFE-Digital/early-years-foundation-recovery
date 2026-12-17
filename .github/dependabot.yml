@@ -9,6 +9,13 @@ updates:
     labels:
       - pipeline
   -
+    package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: daily
+    labels:
+      - docker
+  -
     package-ecosystem: bundler
     directory: "/"
     schedule:
