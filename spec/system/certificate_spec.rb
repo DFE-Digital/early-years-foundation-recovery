@@ -10,7 +10,7 @@ RSpec.describe "Certificate" do
     end
 
     it "does not show completion date" do
-      expect(page).not_to have_text "Date completed:"
+      expect(page).to have_no_text "Date completed:"
     end
 
     it "shows as not completed" do
@@ -18,8 +18,8 @@ RSpec.describe "Certificate" do
     end
 
     it "omits their name" do
-      expect(page).not_to have_text user.first_name
-      expect(page).not_to have_text user.last_name
+      expect(page).to have_no_text user.first_name
+      expect(page).to have_no_text user.last_name
     end
   end
 

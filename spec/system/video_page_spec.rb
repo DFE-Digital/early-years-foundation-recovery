@@ -9,28 +9,28 @@ RSpec.describe "Video page" do
   end
 
   it "renders the page header" do
-    expect(page).to have_content("1-2-1-2")
+    expect(page).to have_text("1-2-1-2")
   end
 
   it "renders the page body" do
-    expect(page).to have_content("In this video an early years expert explains")
+    expect(page).to have_text("In this video an early years expert explains")
   end
 
   it "renders the embedded video" do
-    expect(page).to have_selector("iframe")
+    expect(page).to have_css("iframe")
   end
 
   it "renders the transcript dropdown" do
-    expect(page).to have_selector(".govuk-details__summary-text", text: "Transcript")
+    expect(page).to have_css(".govuk-details__summary-text", text: "Transcript")
   end
 
   it "shows the transcript body after the dropdown has been clicked" do
     find("span", text: "Transcript").click
-    expect(page).to have_selector(".govuk-details__text", text: "The children have gone outside and started a bug hunt.", visible: :visible)
+    expect(page).to have_css(".govuk-details__text", text: "The children have gone outside and started a bug hunt.", visible: :visible)
   end
 
   it "collapses the transcript dropdown and hides the transcript body after being clicked twice" do
     2.times { find("span", text: "Transcript").click }
-    expect(page).not_to have_selector(".govuk-details__text", text: "The children have gone outside and started a bug hunt.", visible: :visible)
+    expect(page).to have_no_css(".govuk-details__text", text: "The children have gone outside and started a bug hunt.", visible: :visible)
   end
 end

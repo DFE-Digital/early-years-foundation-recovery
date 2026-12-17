@@ -29,7 +29,7 @@ RSpec.describe "Feedback" do
         expect(Event.last.name).to eq "feedback_intro"
         expect(page).to have_link "Previous", href: "/feedback"
         expect(page).to have_button "Next"
-        expect(page).not_to have_button "Save"
+        expect(page).to have_no_button "Save"
       end
 
       context "when updated from account profile" do
@@ -38,8 +38,8 @@ RSpec.describe "Feedback" do
           click_on "Change research preferences"
           expect(page).to have_current_path "/registration/research-participant/edit"
           expect(Event.last.name).to eq "profile_page"
-          expect(page).not_to have_link "Previous"
-          expect(page).not_to have_button "Next"
+          expect(page).to have_no_link "Previous"
+          expect(page).to have_no_button "Next"
           expect(page).to have_button "Save"
         end
       end

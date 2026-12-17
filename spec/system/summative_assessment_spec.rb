@@ -16,8 +16,8 @@ RSpec.describe "Summative assessment", type: :system do
     end
 
     it "uses generic content" do
-      expect(page).to have_content("End of module test")
-        .and have_content("This end of module test is here to revisit what you have learned")
+      expect(page).to have_text("End of module test")
+        .and have_text("This end of module test is here to revisit what you have learned")
     end
   end
 
@@ -47,7 +47,7 @@ RSpec.describe "Summative assessment", type: :system do
       end
 
       it "displays error message" do
-        expect(page).to have_content "Please select an answer"
+        expect(page).to have_text "Please select an answer"
       end
     end
   end
@@ -63,21 +63,21 @@ RSpec.describe "Summative assessment", type: :system do
       end
 
       it "displays score with no wrong answers" do
-        expect(page).to have_content "You scored 100%"
+        expect(page).to have_text "You scored 100%"
 
-        expect(page).to have_content("Congratulations")
-          .and have_content("you have scored highly enough to receive a certificate of achievement for this module.")
+        expect(page).to have_text("Congratulations")
+          .and have_text("you have scored highly enough to receive a certificate of achievement for this module.")
 
-        expect(page).not_to have_content "Question One"
-        expect(page).not_to have_content "Question Two"
-        expect(page).not_to have_content "Question Three"
-        expect(page).not_to have_content "Question Four"
-        expect(page).not_to have_content "Question Five"
-        expect(page).not_to have_content "Question Six"
-        expect(page).not_to have_content "Question Seven"
-        expect(page).not_to have_content "Question Eight"
-        expect(page).not_to have_content "Question Nine"
-        expect(page).not_to have_content "Question Ten"
+        expect(page).to have_no_text "Question One"
+        expect(page).to have_no_text "Question Two"
+        expect(page).to have_no_text "Question Three"
+        expect(page).to have_no_text "Question Four"
+        expect(page).to have_no_text "Question Five"
+        expect(page).to have_no_text "Question Six"
+        expect(page).to have_no_text "Question Seven"
+        expect(page).to have_no_text "Question Eight"
+        expect(page).to have_no_text "Question Nine"
+        expect(page).to have_no_text "Question Ten"
       end
 
       it "links to the confidence check from module overview page" do
@@ -89,7 +89,7 @@ RSpec.describe "Summative assessment", type: :system do
       it "is not able to be retaken" do
         visit first_question_path
 
-        expect(page).to have_selector ".govuk-checkboxes__input:disabled"
+        expect(page).to have_css ".govuk-checkboxes__input:disabled"
       end
     end
 
@@ -99,36 +99,36 @@ RSpec.describe "Summative assessment", type: :system do
       let(:fixture) { "spec/support/ast/alpha-fail-response.yml" }
 
       it "displays score with wrong answers" do
-        expect(page).to have_content "You scored 0%"
+        expect(page).to have_text "You scored 0%"
 
-        expect(page).to have_content("Revisit the module")
-          .and have_content("Unfortunately you have not scored highly enough to receive a certificate.")
+        expect(page).to have_text("Revisit the module")
+          .and have_text("Unfortunately you have not scored highly enough to receive a certificate.")
 
         # Lookup AST question labels
-        expect(page).to have_content("Question One")
-          .and have_content("Question Two")
-          .and have_content("Question Three")
-          .and have_content("Question Four")
-          .and have_content("Question Five")
-          .and have_content("Question Six")
-          .and have_content("Question Seven")
-          .and have_content("Question Eight")
-          .and have_content("Question Nine")
-          .and have_content("Question Ten")
+        expect(page).to have_text("Question One")
+          .and have_text("Question Two")
+          .and have_text("Question Three")
+          .and have_text("Question Four")
+          .and have_text("Question Five")
+          .and have_text("Question Six")
+          .and have_text("Question Seven")
+          .and have_text("Question Eight")
+          .and have_text("Question Nine")
+          .and have_text("Question Ten")
       end
 
       it "does not link to confidence check from the module overview page" do
         visit "/modules/alpha"
 
-        expect(page).to have_content "Reflect on your learning"
-        expect(page).not_to have_link "Reflect on your learning"
+        expect(page).to have_text "Reflect on your learning"
+        expect(page).to have_no_link "Reflect on your learning"
       end
 
       it "can be retaken" do
         click_on "Retake test"
         click_on "Start test"
 
-        expect(page).not_to have_selector ".govuk-checkboxes__input:disabled"
+        expect(page).to have_no_css ".govuk-checkboxes__input:disabled"
       end
 
       it "links back to content" do

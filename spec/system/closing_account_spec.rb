@@ -21,8 +21,8 @@ RSpec.describe "Closing account" do
       end
 
       it "cannot progress to confirmation page" do
-        expect(page).to have_content("There is a problem")
-          .and have_content("Select a reason for closing your account")
+        expect(page).to have_text("There is a problem")
+          .and have_text("Select a reason for closing your account")
       end
     end
 

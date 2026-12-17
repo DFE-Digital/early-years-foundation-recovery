@@ -27,7 +27,7 @@ RSpec.describe "Formative question" do
     it "is not able to be changed" do
       visit "/modules/alpha/questionnaires/1-1-4-1"
 
-      expect(page).to have_selector(".govuk-radios__input:disabled")
+      expect(page).to have_css(".govuk-radios__input:disabled")
     end
   end
 
@@ -41,7 +41,7 @@ RSpec.describe "Formative question" do
 
     it "is not able to be changed" do
       visit "/modules/alpha/questionnaires/1-1-4-1"
-      expect(page).to have_selector(".govuk-radios__input:disabled")
+      expect(page).to have_css(".govuk-radios__input:disabled")
     end
   end
 
@@ -56,7 +56,7 @@ RSpec.describe "Formative question" do
     it "displays an error message" do
       visit "modules/alpha/questionnaires/1-1-4-1"
       click_on "Check answer"
-      expect(page).to have_content "Please select an answer"
+      expect(page).to have_text "Please select an answer"
       expect(page).to have_button "Check answer"
     end
 

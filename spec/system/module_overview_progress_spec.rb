@@ -11,25 +11,25 @@ RSpec.describe "Module overview page progress" do
 
     it 'all the indicators are "not started"' do
       within "#section-content-1" do
-        expect(page).to have_content "not started", count: 4
-        expect(page).to have_content("1-1-1")
-        expect(page).not_to have_link("1-1-1")
+        expect(page).to have_text "not started", count: 4
+        expect(page).to have_text("1-1-1")
+        expect(page).to have_no_link("1-1-1")
       end
 
       within "#section-content-2" do
-        expect(page).to have_content "not started", count: 1
+        expect(page).to have_text "not started", count: 1
       end
 
       within "#section-content-3" do
-        expect(page).to have_content "not started", count: 3
-        expect(page).not_to have_link "Recap"
-        expect(page).not_to have_link "End of module test"
-        expect(page).not_to have_link "Reflect on your learning"
+        expect(page).to have_text "not started", count: 3
+        expect(page).to have_no_link "Recap"
+        expect(page).to have_no_link "End of module test"
+        expect(page).to have_no_link "Reflect on your learning"
       end
 
       within "#section-content-4" do
-        expect(page).to have_content "not started", count: 1
-        expect(page).not_to have_link "Download your certificate"
+        expect(page).to have_text "not started", count: 1
+        expect(page).to have_no_link "Download your certificate"
       end
     end
 
@@ -39,13 +39,13 @@ RSpec.describe "Module overview page progress" do
 
     it "shows the end of module test has not been attempted" do
       within "#section-content-3" do
-        expect(page).not_to have_content("in progress")
-        expect(page).not_to have_content("completed")
+        expect(page).to have_no_text("in progress")
+        expect(page).to have_no_text("completed")
       end
     end
 
     it "shows the module recap is not clickable" do
-      expect(page).not_to have_link("Reflect on your learning", href: "/modules/alpha/content-pages/1-3-3")
+      expect(page).to have_no_link("Reflect on your learning", href: "/modules/alpha/content-pages/1-3-3")
     end
   end
 
@@ -70,19 +70,19 @@ RSpec.describe "Module overview page progress" do
 
     it 'the submodule indicator is "not started"' do
       within "#section-content-1" do
-        expect(page).to have_content "not started"
+        expect(page).to have_text "not started"
       end
     end
 
     it "the first topic cannot be clicked" do
       within "#section-content-1 .module-section--container .module-section--item:nth-child(1)" do
-        expect(page).not_to have_link("1-1-1", href: "/modules/alpha/content-pages/1-1-1")
+        expect(page).to have_no_link("1-1-1", href: "/modules/alpha/content-pages/1-1-1")
       end
     end
 
     it 'the first topic indicator is "not started"' do
       within "#section-content-1 .module-section--container .module-section--item:nth-child(1) .progress-indicator" do
-        expect(page).to have_content "not started"
+        expect(page).to have_text "not started"
       end
     end
 
@@ -105,19 +105,19 @@ RSpec.describe "Module overview page progress" do
 
     it 'the first topic indicator is "complete"' do
       within "#section-content-1 .module-section--container .module-section--item:nth-child(1) .progress-indicator" do
-        expect(page).to have_content "complete"
+        expect(page).to have_text "complete"
       end
     end
 
     it "the second topic cannot be clicked" do
       within "#section-content-1 .module-section--container .module-section--item:nth-child(2)" do
-        expect(page).not_to have_link("1-1-1", href: "/modules/alpha/content-pages/1-1-1")
+        expect(page).to have_no_link("1-1-1", href: "/modules/alpha/content-pages/1-1-1")
       end
     end
 
     it 'the second topic indicator is "not started"' do
       within "#section-content-1 .module-section--container .module-section--item:nth-child(2) .progress-indicator" do
-        expect(page).to have_content "not started"
+        expect(page).to have_text "not started"
       end
     end
 
@@ -134,13 +134,13 @@ RSpec.describe "Module overview page progress" do
 
     it 'the progress indicator is "in progress"' do
       within "#section-content-1 .module-section--container .module-section--item:nth-child(3) .progress-indicator" do
-        expect(page).to have_content "in progress"
+        expect(page).to have_text "in progress"
       end
     end
 
     it "the topic is not a link" do
       within "#section-content-1 .module-section--container .module-section--item:nth-child(3)" do
-        expect(page).not_to have_link("1-1-3", href: "/modules/alpha/content-pages/1-1-3")
+        expect(page).to have_no_link("1-1-3", href: "/modules/alpha/content-pages/1-1-3")
       end
     end
   end
@@ -165,7 +165,7 @@ RSpec.describe "Module overview page progress" do
 
     it 'all the indicators in the submodule are "complete"' do
       within "#section-content-1" do
-        expect(page).to have_content "complete", count: 4
+        expect(page).to have_text "complete", count: 4
       end
     end
 
@@ -190,7 +190,7 @@ RSpec.describe "Module overview page progress" do
       visit "/modules/alpha"
     end
 
-    specify { expect(page).not_to have_link "Retake test" }
+    specify { expect(page).to have_no_link "Retake test" }
   end
 
   context "with just a completion event" do
@@ -201,19 +201,19 @@ RSpec.describe "Module overview page progress" do
 
     it 'all the indicators are "complete"' do
       within "#section-content-1" do
-        expect(page).to have_content "complete", count: 4
+        expect(page).to have_text "complete", count: 4
       end
 
       within "#section-content-2" do
-        expect(page).to have_content "complete", count: 1
+        expect(page).to have_text "complete", count: 1
       end
 
       within "#section-content-3" do
-        expect(page).to have_content "complete", count: 3
+        expect(page).to have_text "complete", count: 3
       end
 
       within "#section-content-4" do
-        expect(page).to have_content "complete", count: 1
+        expect(page).to have_text "complete", count: 1
       end
     end
 
@@ -230,12 +230,12 @@ RSpec.describe "Module overview page progress" do
     end
 
     it "displays the correct number of decorated progress indicators" do
-      expect(page).to have_selector(".progress-indicator", minimum: 9) # Adjust this if needed
+      expect(page).to have_css(".progress-indicator", minimum: 9) # Adjust this if needed
     end
 
     it 'shows "not started" progress pulled from decorator logic' do
       within "#section-content-1" do
-        expect(page).to have_content "not started"
+        expect(page).to have_text "not started"
       end
     end
   end
@@ -248,7 +248,7 @@ RSpec.describe "Module overview page progress" do
 
     it 'shows "in progress" state, proving controller calculated progress' do
       within "#section-content-1" do
-        expect(page).to have_content "in progress"
+        expect(page).to have_text "in progress"
       end
     end
 

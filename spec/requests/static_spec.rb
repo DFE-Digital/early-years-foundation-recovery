@@ -22,19 +22,40 @@ RSpec.describe "Static page", :cms, type: :request do
   end
 
   context "when public" do
-    specify { expect("/settings/cookie-policy").to be_successful }
+    specify do
+      get "/settings/cookie-policy"
+      expect(response).to be_successful
+    end
 
-    specify { expect("/new-registration").to be_successful }
+    specify do
+      get "/new-registration"
+      expect(response).to be_successful
+    end
 
-    specify { expect("/other-problems-signing-in").to be_successful }
+    specify do
+      get "/other-problems-signing-in"
+      expect(response).to be_successful
+    end
 
-    specify { expect("/promotional-materials").to be_successful }
+    specify do
+      get "/promotional-materials"
+      expect(response).to be_successful
+    end
 
-    specify { expect("/sitemap").to be_successful }
+    specify do
+      get "/sitemap"
+      expect(response).to be_successful
+    end
 
-    specify { expect("/terms-and-conditions").to be_successful }
+    specify do
+      get "/terms-and-conditions"
+      expect(response).to be_successful
+    end
 
-    specify { expect("/wifi-and-data").to be_successful }
+    specify do
+      get "/wifi-and-data"
+      expect(response).to be_successful
+    end
 
     specify "does not disclose server software" do
       get "/accessibility-statement"
