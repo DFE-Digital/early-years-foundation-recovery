@@ -4,7 +4,7 @@ RSpec.describe "Service unavailable" do
   shared_examples "down for maintenance" do
     it "makes the service unavailable" do
       expect(page).to have_title "Early years child development training : Sorry, the service is unavailable"
-      expect(page).to have_content "Sorry, the service is unavailable"
+      expect(page).to have_text "Sorry, the service is unavailable"
     end
   end
 

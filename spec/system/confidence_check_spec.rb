@@ -12,7 +12,7 @@ RSpec.describe "Confidence check" do
   end
 
   it "is not multi-select" do
-    expect(page).to have_selector ".govuk-radios__input"
+    expect(page).to have_css ".govuk-radios__input"
   end
 
   context "when started" do

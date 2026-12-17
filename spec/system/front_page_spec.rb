@@ -9,12 +9,12 @@ RSpec.describe "Front page" do
 
       expect(page).to have_text "Learn more"
 
-      expect(page).not_to have_text "Learn more about this training"
-      expect(page).not_to have_text "Start your training now"
+      expect(page).to have_no_text "Learn more about this training"
+      expect(page).to have_no_text "Start your training now"
 
       # banner
-      expect(page).not_to have_text "Access to this website is changing"
-      expect(page).not_to have_link href: "https://www.gov.uk/using-your-gov-uk-one-login"
+      expect(page).to have_no_text "Access to this website is changing"
+      expect(page).to have_no_link href: "https://www.gov.uk/using-your-gov-uk-one-login"
     end
   end
 
@@ -26,8 +26,8 @@ RSpec.describe "Front page" do
       expect(page).to have_text "Register or sign in"
 
       # banner
-      expect(page).not_to have_text "Access to this website is changing"
-      expect(page).not_to have_link href: "https://www.gov.uk/using-your-gov-uk-one-login"
+      expect(page).to have_no_text "Access to this website is changing"
+      expect(page).to have_no_link href: "https://www.gov.uk/using-your-gov-uk-one-login"
     end
   end
 end

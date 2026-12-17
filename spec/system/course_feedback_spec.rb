@@ -7,7 +7,7 @@ describe "Course feedback" do
 
     it "returns to homepage once completed" do
       expect(page).to have_current_path "/feedback/thank-you"
-      expect(page).to have_content "Thank you"
+      expect(page).to have_text "Thank you"
       click_on "Go to home"
       expect(page).to have_current_path "/"
     end
@@ -53,10 +53,10 @@ describe "Course feedback" do
 
     it "returns to modules page once completed" do
       expect(page).to have_current_path "/feedback/thank-you"
-      expect(page).to have_content "Thank you"
+      expect(page).to have_text "Thank you"
       click_on "Go to my modules"
       expect(page).to have_current_path "/my-modules"
-      expect(page).to have_content "My modules"
+      expect(page).to have_text "My modules"
     end
 
     it "saves all answers" do

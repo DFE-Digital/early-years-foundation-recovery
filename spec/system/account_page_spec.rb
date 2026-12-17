@@ -11,9 +11,9 @@ RSpec.describe "Account page", type: :system do
     expect(page).to have_text "Manage your account"
     expect(page).to have_link "Change name"
 
-    expect(page).not_to have_link "Change password"
-    expect(page).to have_content "This is the name that will appear on your end of module certificate"
-    expect(page).to have_content "Changing your name on this account will not affect your GOV.UK One Login"
+    expect(page).to have_no_link "Change password"
+    expect(page).to have_text "This is the name that will appear on your end of module certificate"
+    expect(page).to have_text "Changing your name on this account will not affect your GOV.UK One Login"
 
     expect(page).to have_link "Change setting details"
     expect(page).to have_link "Change", href: edit_registration_where_you_live_path
@@ -40,7 +40,7 @@ RSpec.describe "Account page", type: :system do
     visit "/my-account"
     expect(page).to have_text "Scotland"
     expect(page).to have_text "Not applicable"
-    expect(page).not_to have_text "Multiple"
+    expect(page).to have_no_text "Multiple"
   end
 
   describe "edit details" do

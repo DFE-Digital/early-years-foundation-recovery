@@ -7,7 +7,7 @@ RSpec.describe "Errors page", type: :feature do
     end
 
     it 'displays a "Page not found" message' do
-      expect(page).to have_content "Page not found"
+      expect(page).to have_text "Page not found"
       expect(page.status_code).to eq(404)
     end
   end
@@ -18,7 +18,7 @@ RSpec.describe "Errors page", type: :feature do
     end
 
     it 'displays a "Sorry, there is a problem with the service" message' do
-      expect(page).to have_content "Sorry, there is a problem with the service"
+      expect(page).to have_text "Sorry, there is a problem with the service"
       expect(page.status_code).to eq(500)
     end
   end
@@ -29,7 +29,7 @@ RSpec.describe "Errors page", type: :feature do
     end
 
     it 'displays a "Service Unavailable" message' do
-      expect(page).to have_content "Service Unavailable"
+      expect(page).to have_text "Service Unavailable"
       expect(page.status_code).to eq(503)
     end
   end

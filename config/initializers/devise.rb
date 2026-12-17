@@ -274,8 +274,8 @@ Devise.setup do |config|
     response_type: :code,
     client_options: {
       scheme: gov_one_uri.scheme || "https",
-      host: gov_one_uri.host   || Rails.application.config.gov_one_base_uri,
-      port: gov_one_uri.port   || (gov_one_uri.scheme == "http" ? 80 : 443),
+      host: gov_one_uri.host || Rails.application.config.gov_one_base_uri,
+      port: gov_one_uri.port || (gov_one_uri.scheme == "http" ? 80 : 443),
       identifier: Rails.application.config.gov_one_client_id,
       redirect_uri: "users/auth/openid_connect/callback",
     },

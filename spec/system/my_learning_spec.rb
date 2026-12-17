@@ -14,10 +14,10 @@ RSpec.describe "Learning activity" do
           expect(page).to have_text "Modules in progress"
           expect(page).to have_text "You have not started any modules."
 
-          expect(page).not_to have_text "First Training Module"
-          expect(page).not_to have_text "Third Training Module"
-          expect(page).not_to have_text "Second Training Module"
-          expect(page).not_to have_text "Brain development in early years"
+          expect(page).to have_no_text "First Training Module"
+          expect(page).to have_no_text "Third Training Module"
+          expect(page).to have_no_text "Second Training Module"
+          expect(page).to have_no_text "Brain development in early years"
         end
       end
     end
@@ -30,7 +30,7 @@ RSpec.describe "Learning activity" do
           expect(page).to have_text "Second Training Module"
           expect(page).to have_text "Third Training Module"
 
-          expect(page).not_to have_text "Fourth Training Module"
+          expect(page).to have_no_text "Fourth Training Module"
         end
       end
     end
@@ -39,13 +39,13 @@ RSpec.describe "Learning activity" do
       it "shows unreleased modules" do
         within "#upcoming" do
           expect(page).to have_text "Future modules in this course"
-          expect(page).not_to have_text "First Training Module"
-          expect(page).not_to have_text "Second Training Module"
-          expect(page).not_to have_text "Third Training Module"
+          expect(page).to have_no_text "First Training Module"
+          expect(page).to have_no_text "Second Training Module"
+          expect(page).to have_no_text "Third Training Module"
 
           within "#delta" do
             expect(page).to have_text "Fourth Training Module"
-            expect(page).not_to have_link "View more information about this module", href: "/about-training#module-4-fourth-training-module"
+            expect(page).to have_no_link "View more information about this module", href: "/about-training#module-4-fourth-training-module"
           end
         end
       end
@@ -53,7 +53,7 @@ RSpec.describe "Learning activity" do
 
     describe "Completed modules" do
       it "is hidden" do
-        expect(page).not_to have_selector "#completed"
+        expect(page).to have_no_css "#completed"
       end
     end
   end
@@ -68,7 +68,7 @@ RSpec.describe "Learning activity" do
       within "#started" do
         expect(page).to have_text "Modules in progress"
         expect(page).to have_text "First Training Module"
-        expect(page).not_to have_text "You have not started any modules."
+        expect(page).to have_no_text "You have not started any modules."
 
         expect(page).to have_text "You have read 1 pages" # FIXME: plurality
         expect(page).to have_text "Your progress: 2%"
