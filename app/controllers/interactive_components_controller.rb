@@ -93,7 +93,7 @@ class InteractiveComponentsController < ApplicationController
     @hotspot_example = {
       id: "learning-room",
       image: "interactive-components/learning-room.jpg",
-      alt: "Image of a play room set up. In the centre of the room there is an activities table, on the right role play equipment and on the left a reading corner. Tab to find out more about these areas.",
+      alt: "A play room set up. In the centre of the room there is an activities table, on the right role play equipment and on the left a reading corner.",
       hotspots: [
         {
           id: "reading-corner",
