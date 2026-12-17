@@ -16,7 +16,7 @@ section.hotspot-image(
           a.hotspot-image__marker(
             href="##{id}-#{hotspot[:id]}"
             style="left: #{hotspot[:x]}%; top: #{hotspot[:y]}%;"
-            aria-label="#{hotspot[:label]}, hotspot #{index + 1} of #{hotspots.length}"
+            aria-label="Hotspot #{index + 1}"
             data-hotspot-image-target="fallback"
           )
             = index + 1
@@ -25,7 +25,7 @@ section.hotspot-image(
             type="button"
             hidden=true
             style="left: #{hotspot[:x]}%; top: #{hotspot[:y]}%;"
-            aria-label="#{hotspot[:label]}, hotspot #{index + 1} of #{hotspots.length}"
+            aria-label="Hotspot #{index + 1}"
             aria-describedby=(index.zero? ? "#{id}-instructions" : nil)
             aria-expanded="false"
             aria-controls="#{id}-#{hotspot[:id]}-popover"
@@ -51,7 +51,7 @@ section.hotspot-image(
 
       button.hotspot-image__close(
         type="button"
-        aria-describedby="#{id}-#{hotspot[:id]}-description"
+        aria-describedby="#{id}-#{hotspot[:id]}-title #{id}-#{hotspot[:id]}-description"
         data-action="click->hotspot-image#dismiss keydown.tab->hotspot-image#keepFocusOnClose keydown.shift+tab->hotspot-image#keepFocusOnClose"
       )
         span.hotspot-image__close-text Close
