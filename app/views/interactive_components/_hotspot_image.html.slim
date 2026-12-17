@@ -8,8 +8,7 @@ section.hotspot-image(
   .hotspot-image__canvas
     = image_tag image,
         alt: alt,
-        class: 'hotspot-image__image',
-        aria: { describedby: "#{id}-instructions" }
+        class: 'hotspot-image__image'
 
     ol.hotspot-image__markers role="list" aria-label="Image hotspots"
       - hotspots.each_with_index do |hotspot, index|
@@ -27,6 +26,7 @@ section.hotspot-image(
             hidden=true
             style="left: #{hotspot[:x]}%; top: #{hotspot[:y]}%;"
             aria-label="#{hotspot[:label]}, hotspot #{index + 1} of #{hotspots.length}"
+            aria-describedby=(index.zero? ? "#{id}-instructions" : nil)
             aria-expanded="false"
             aria-controls="#{id}-#{hotspot[:id]}-popover"
             data-hotspot-image-target="marker"
