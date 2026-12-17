@@ -6,7 +6,7 @@ FROM otel/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922
 # ------------------------------------------------------------------------------
 # Runtime base - AMD64 & ARM64 compatible
 # ------------------------------------------------------------------------------
-FROM ruby:3.4.10-alpine3.23 AS base
+FROM ruby:4.0.10-alpine3.23 AS base
 
 RUN apk upgrade --no-cache --no-progress \
     && apk add --no-cache --no-progress \
