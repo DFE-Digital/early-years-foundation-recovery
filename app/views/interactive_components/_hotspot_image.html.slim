@@ -1,10 +1,8 @@
 section.hotspot-image(
   aria-label="Interactive image hotspots"
   data-controller="hotspot-image"
-  data-action="keydown.esc@document->hotspot-image#dismiss click@document->hotspot-image#closeOutside turbo:before-cache@document->hotspot-image#reset"
+  data-action="keydown.esc@document->hotspot-image#dismiss click@document->hotspot-image#closeOutside focusin@document->hotspot-image#closeOutside turbo:before-cache@document->hotspot-image#reset"
 )
-  p.govuk-visually-hidden id="#{id}-instructions"
-    | Navigate to a numbered hotspot and activate it to explore the image. When the popup opens, focus moves to Close. Activate Close or press Escape to return to the hotspot.
   .hotspot-image__canvas
     = image_tag image,
         alt: alt,
@@ -26,7 +24,6 @@ section.hotspot-image(
             hidden=true
             style="left: #{hotspot[:x]}%; top: #{hotspot[:y]}%;"
             aria-label="Hotspot #{index + 1}"
-            aria-describedby=(index.zero? ? "#{id}-instructions" : nil)
             aria-expanded="false"
             aria-controls="#{id}-#{hotspot[:id]}-popover"
             data-hotspot-image-target="marker"
@@ -35,27 +32,25 @@ section.hotspot-image(
           )
             = index + 1
 
-  - hotspots.each do |hotspot|
-    .hotspot-image__popover(
-      id="#{id}-#{hotspot[:id]}-popover"
-      hidden=true
-      role="region"
-      aria-labelledby="#{id}-#{hotspot[:id]}-title"
-      data-hotspot-image-target="popover"
-    )
-      h3.govuk-heading-s id="#{id}-#{hotspot[:id]}-title"
-        = hotspot[:label]
+          .hotspot-image__popover(
+            id="#{id}-#{hotspot[:id]}-popover"
+            hidden=true
+            data-hotspot-image-target="popover"
+          )
+            h3.govuk-heading-s id="#{id}-#{hotspot[:id]}-title"
+              = hotspot[:label]
 
-      p.govuk-body id="#{id}-#{hotspot[:id]}-description"
-        = hotspot[:description]
+            p.govuk-body id="#{id}-#{hotspot[:id]}-description"
+              = hotspot[:description]
 
-      button.hotspot-image__close(
-        type="button"
-        aria-describedby="#{id}-#{hotspot[:id]}-title #{id}-#{hotspot[:id]}-description"
-        data-action="click->hotspot-image#dismiss keydown.tab->hotspot-image#keepFocusOnClose keydown.shift+tab->hotspot-image#keepFocusOnClose"
-      )
-        span.hotspot-image__close-text Close
-        i.fa-solid.fa-xmark aria-hidden="true"
+            button.hotspot-image__close(
+              type="button"
+              aria-labelledby="#{id}-#{hotspot[:id]}-title #{id}-#{hotspot[:id]}-description #{id}-#{hotspot[:id]}-close"
+              data-action="click->hotspot-image#dismiss"
+            )
+              span.hotspot-image__close-text id="#{id}-#{hotspot[:id]}-close"
+                | Close
+              i.fa-solid.fa-xmark aria-hidden="true"
 
   details.govuk-details.hotspot-image__descriptions open=true
     summary.govuk-details__summary

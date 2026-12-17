@@ -26,6 +26,7 @@ export default class extends Controller {
 
   toggle(event) {
     const marker = event.currentTarget;
+    marker.focus({ preventScroll: true });
     const wasOpen = marker.getAttribute("aria-expanded") === "true";
 
     this.reset();
@@ -39,16 +40,11 @@ export default class extends Controller {
 
     if (!popover) return;
 
-    marker.setAttribute("aria-expanded", "true");
     popover.hidden = false;
+    marker.setAttribute("aria-expanded", "true");
     this.activeMarker = marker;
     this.activePopover = popover;
     this.positionPopover(marker, popover);
-    popover.querySelector(".hotspot-image__close").focus({ preventScroll: true });
-  }
-
-  keepFocusOnClose(event) {
-    event.preventDefault();
   }
 
   dismiss(event) {
@@ -63,12 +59,9 @@ export default class extends Controller {
 
   closeOutside(event) {
     if (!this.activePopover || this.activePopover.contains(event.target)) return;
-    // Marker clicks are handled by toggle, including the click that opens a popup.
-    if (this.markerTargets.some((marker) => marker.contains(event.target))) return;
+    if (this.activeMarker.contains(event.target)) return;
 
-    const marker = this.activeMarker;
     this.reset();
-    marker.focus();
   }
 
   reset() {
@@ -100,10 +93,18 @@ export default class extends Controller {
         // Reveal the panel once on opening or reflow, then allow manual scrolling.
         if (!isBelowImage) {
           isBelowImage = true;
-          const target = popover.offsetHeight > window.innerHeight
-            ? popover.querySelector(".hotspot-image__close")
-            : popover;
-          target.scrollIntoView({ block: "nearest", behavior: "instant" });
+          if (popover.contains(document.activeElement)) {
+            document.activeElement.scrollIntoView({ block: "nearest", behavior: "instant" });
+            return;
+          }
+
+          const markerTop = marker.getBoundingClientRect().top - 4;
+          const overflow =
+            popover.getBoundingClientRect().bottom - window.innerHeight;
+          // Keep the focused marker visible even if the panel cannot fit.
+          if (overflow > 0 && markerTop > 0) {
+            window.scrollBy({ top: Math.min(overflow, markerTop), behavior: "instant" });
+          }
         }
         return;
       }
