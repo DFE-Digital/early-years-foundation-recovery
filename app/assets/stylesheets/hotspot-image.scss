@@ -59,7 +59,8 @@
     outline: 4px solid govuk-colour('white');
   }
 
-  &:focus-visible {
+  &:focus-visible,
+  &[aria-expanded="true"]:focus {
     outline: 4px solid govuk-colour('yellow');
   }
   
