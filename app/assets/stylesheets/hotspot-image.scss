@@ -58,6 +58,10 @@
     color: govuk-colour('white');
   }
 
+  &:hover {
+    outline: 4px solid govuk-colour('white');
+  }
+
   &:focus-visible {
     outline: 4px solid govuk-colour('yellow');
   }
@@ -211,7 +215,6 @@
     max-width: 836px;
   }
 
-  .js-available .hotspot-image__descriptions,
   .js-available .hotspot-image__marker[data-hotspot-image-target="fallback"] {
     display: none;
   }

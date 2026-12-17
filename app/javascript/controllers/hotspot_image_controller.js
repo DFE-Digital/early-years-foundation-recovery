@@ -10,7 +10,7 @@ import { Controller } from "@hotwired/stimulus";
 const DESKTOP_BREAKPOINT = 769;
 
 export default class extends Controller {
-  static targets = ["fallback", "marker", "popover", "descriptions"];
+  static targets = ["fallback", "marker", "popover"];
 
   connect() {
     this.fallbackTargets.forEach((link) => {
@@ -21,7 +21,6 @@ export default class extends Controller {
       button.hidden = false;
     });
 
-    this.descriptionsTarget.hidden = true;
     this.reset();
   }
 
