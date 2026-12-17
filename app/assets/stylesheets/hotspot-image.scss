@@ -51,15 +51,15 @@
     color: $color_dfe-blue;
   }
 
-  &:hover {
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] {
     background: $color_dfe-blue;
     color: govuk-colour('white');
   }
 
-  &:focus-visible, &[aria-expanded="true"] {
+  &:focus-visible {
     outline: 4px solid govuk-colour('yellow');
-    background: $color_dfe-blue;
-    color: govuk-colour('white');
   }
   
   @include govuk-media-query($until: tablet) {
