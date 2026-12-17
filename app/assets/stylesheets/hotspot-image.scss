@@ -5,12 +5,6 @@
   margin-bottom: govuk-spacing(6);
 }
 
-.hotspot-image__image:focus-visible {
-  box-shadow: 0 0 0 4px $color_dfe-blue;
-  outline: 4px solid govuk-colour('yellow');
-  outline-offset: 4px;
-}
-
 .hotspot-image__canvas {
   position: relative;
   margin-bottom: govuk-spacing(5);
