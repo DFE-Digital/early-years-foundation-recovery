@@ -1,9 +1,15 @@
 require "rails_helper"
 
 RSpec.describe "Homes", type: :request do
-  specify { expect("/").to be_successful }
+  specify do
+    get "/"
+    expect(response).to be_successful
+  end
 
-  specify { expect("/health").to be_successful }
+  specify do
+    get "/health"
+    expect(response).to be_successful
+  end
 
   it "shows the number of live modules" do
     get root_path
@@ -18,8 +24,14 @@ RSpec.describe "Homes", type: :request do
   context "when basic auth is enabled" do
     include_context "when basic auth is enabled"
 
-    specify { expect("/").not_to be_successful }
+    specify do
+      get "/"
+      expect(response).not_to be_successful
+    end
 
-    specify { expect("/health").to be_successful }
+    specify do
+      get "/health"
+      expect(response).to be_successful
+    end
   end
 end

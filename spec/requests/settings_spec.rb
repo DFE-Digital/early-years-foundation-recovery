@@ -1,7 +1,10 @@
 require "rails_helper"
 
 RSpec.describe "Settings", type: :request do
-  specify { expect("/settings/cookie-policy").to be_successful }
+  specify do
+    get "/settings/cookie-policy"
+    expect(response).to be_successful
+  end
 
   describe "POST /settings" do
     it "redirects back to a local page" do
