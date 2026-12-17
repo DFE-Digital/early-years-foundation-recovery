@@ -51,7 +51,6 @@ section.hotspot-image(
 
       button.hotspot-image__close(
         type="button"
-        aria-label="Click to close #{hotspot[:label]}"
         aria-describedby="#{id}-#{hotspot[:id]}-description"
         data-action="click->hotspot-image#dismiss keydown.tab->hotspot-image#keepFocusOnClose keydown.shift+tab->hotspot-image#keepFocusOnClose"
       )
