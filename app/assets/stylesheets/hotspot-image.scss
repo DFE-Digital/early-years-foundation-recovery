@@ -56,9 +56,6 @@
   &[aria-expanded="true"] {
     background: $color_dfe-blue;
     color: govuk-colour('white');
-  }
-
-  &:hover {
     outline: 4px solid govuk-colour('white');
   }
 
