@@ -621,7 +621,7 @@ GEM
       actionpack (>= 7.0)
       railties (>= 7.0)
     retriable (3.1.2)
-    rexml (3.4.4)
+    rexml (3.4.8)
     rouge (4.6.0)
     rspec-core (3.13.7)
       rspec-support (~> 3.13.0)
