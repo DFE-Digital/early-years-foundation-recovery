@@ -8,8 +8,8 @@ Restore the training site quickly with as little data loss as possible. There ar
 
 | Component | Protection |
 | --- | --- |
-| Database (`s187p01-eyrecovery-psqlfs`) | Azure automated backups, 7 days, point-in-time restore, geo-redundant. High availability is **same-zone** only: it covers server failure, not a zone or region outage. |
-| Web app (`eyrecovery-prod`) | Azure App Service automatic backups, hourly (shown on the app's **Backups** page). The **green** slot normally holds the previous release, so swapping back is the fastest rollback for a bad release. It shares the App Service Plan and region, so it does not cover loss of either. |
+| Production database | Azure automated backups, 7 days, point-in-time restore, geo-redundant. High availability is **same-zone** only: it covers server failure, not a zone or region outage. |
+| Production web app | Azure App Service automatic backups, hourly (shown on the app's **Backups** page). The **green** slot normally holds the previous release, so swapping back is the fastest rollback for a bad release. It shares the App Service Plan and region, so it does not cover loss of either. |
 | Worker and releases | The worker has no backup. Both run from versioned images in GHCR and can be redeployed. |
 | Infrastructure | Terraform in `terraform-azure/`. |
 | Content | Contentful. Only one manual restore point exists (see below). |
@@ -18,7 +18,7 @@ Restore the training site quickly with as little data loss as possible. There ar
 
 If the server fails, the standby takes over automatically. Otherwise restore manually:
 
-1. In the Azure portal open the Production Postgres Flexible Server **s187p01-eyrecovery-psqlfs**.
+1. In the Azure portal open the Production Postgres Flexible Server.
 2. Select **Backup and restore**, choose the restore point (usually the latest) and run **Fast restore**. A restore creates a **new server**. Note its name.
 3. For a regional outage choose **Geo-redundant restore** into another region. The database is private (delegated subnet, private DNS zone, no public access), so a virtual network, a delegated subnet and a private DNS zone must exist in that region first.
 4. Check the restored server is reachable from the application subnet.
@@ -27,7 +27,7 @@ If the server fails, the standby takes over automatically. Otherwise restore man
 
 A PIM request is needed for elevated privileges.
 
-The web app (`eyrecovery-prod`), the **green** slot and the background worker (`eyrecovery-worker`) each have their own `DATABASE_URL`. The web app and worker use the production database. The green slot uses the separate `-psqldb-slot` database on the same server.
+The production web app, the **green** slot and the background worker each have their own `DATABASE_URL`. The web app and worker use the production database. The green slot uses the separate `-psqldb-slot` database on the same server.
 
 1. Update `DATABASE_URL` for the web app, the green slot and the worker to use the restored server name.
 2. Update the GitHub secrets `WEBAPP_DATABASE_URL` and `WEBAPP_SLOT_DATABASE_URL` too. Terraform sets these values, so a later `terraform apply` would otherwise revert the change.
@@ -41,7 +41,7 @@ For a bad release, swap the **green** slot back into production. Check it is the
 
 To restore the web app from backup:
 
-1. In App Service open **eyrecovery-prod** and select **Backups**. Hourly backups are listed.
+1. In App Service open the production web app and select **Backups**. Hourly backups are listed.
 2. Choose the last known good backup and select **Restore**.
 3. Restore into the **green** slot with **Restore site configuration** ticked.
 4. Under **Deployment slots**, swap green into production.
